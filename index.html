@@ -12,90 +12,104 @@
 <meta name="apple-mobile-web-app-title" content="محمد عباس">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6f8;color:#1f2933}
-header{background:#0f766e;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
-header h1{font-size:18px;margin:0;flex:1}header small{display:block;font-weight:normal;opacity:.85;font-size:12px}
-header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:8px 10px;font-size:15px}
-main{max-width:760px;margin:0 auto;padding:14px}
-.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.sum .card b{display:block;font-size:20px;margin-top:4px}
-.pos{color:#15803d}.neg{color:#b91c1c}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd2d9;border-radius:8px;font:inherit;background:#fff}
-.btn{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:bold;cursor:pointer}
-.btn.sec{background:#e4e7eb;color:#1f2933}.btn.red{background:#b91c1c}
-.row{display:flex;gap:8px;margin:10px 0}.row>*{flex:1}
-.party{display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:8px}
-.party span{font-size:12px;color:#616e7c;display:block}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
-th,td{border:1px solid #d9dee3;padding:7px;text-align:right}th{background:#eef1f4}
-td.n{text-align:left;direction:ltr;white-space:nowrap}
-.fab{position:fixed;bottom:18px;left:18px;width:58px;height:58px;border-radius:50%;font-size:30px;padding:0;box-shadow:0 3px 8px rgba(0,0,0,.3)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
-.modal.on{display:flex}.sheet{background:#fff;width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:16px;max-height:92vh;overflow:auto}
-label{display:block;font-size:13px;margin:10px 0 4px;color:#52606d}
-#st{font-size:12px;opacity:.9}
-.hint{font-size:12px;color:#616e7c;margin:6px 0}
-.stmt-head{display:none}
+:root{--g:#16a34a;--gb:#e8f7ee;--r:#dc2626;--rb:#fdecec;--t:#0f766e;--ink:#1b2430;--mut:#6b7684}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#f3f5f7;color:var(--ink);font-size:17px}
+.top{background:linear-gradient(135deg,#0f766e,#14958a);color:#fff;padding:18px 16px 70px}
+.top .bar{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+.top h1{margin:0;font-size:24px;flex:1}
+.ib{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:12px;width:44px;height:44px;font-size:20px}
+#st{font-size:13px;opacity:.9}
+main{max-width:640px;margin:-52px auto 0;padding:0 14px 150px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{border-radius:18px;padding:14px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.sc small{color:var(--mut);font-size:14px}.sc b{display:block;font-size:26px;margin-top:2px}
+.sc.g b{color:var(--g)}.sc.r b{color:var(--r)}
+.search{width:100%;margin:14px 0 8px;padding:15px 16px;border:0;border-radius:16px;font:inherit;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.pc{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:14px;margin-top:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
+.av{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;flex:none}
+.av.g{background:var(--gb);color:var(--g)}.av.r{background:var(--rb);color:var(--r)}.av.z{background:#eceff2;color:var(--mut)}
+.pc .nm{flex:1;min-width:0}.pc .nm b{display:block;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc .nm span{font-size:13px;color:var(--mut)}
+.bal{text-align:left;direction:ltr}.bal b{display:block;font-size:20px}.bal span{font-size:13px}
+.g{color:var(--g)}.r{color:var(--r)}
+.empty{text-align:center;color:var(--mut);padding:50px 20px;line-height:1.9}
+.dock{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.1);padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+.dock .bt{max-width:300px}
+.bt{flex:1;border:0;border-radius:16px;padding:17px 8px;font:inherit;font-size:18px;font-weight:bold;color:#fff;cursor:pointer}
+.bt.g{background:var(--g);color:#fff}.bt.r{background:var(--r);color:#fff}.bt.t{background:var(--t);color:#fff}.bt.s{background:#e5e9ee;color:var(--ink)}
+.bt small{display:block;font-size:12px;font-weight:normal;opacity:.9}
+.back{background:rgba(255,255,255,.22);border:0;font:inherit;font-size:17px;color:#fff;padding:9px 16px;font-weight:bold;border-radius:12px;margin-bottom:6px}
+.hero{background:#fff;border-radius:20px;padding:18px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.08);margin-top:6px}
+.hero h2{margin:0;font-size:22px}.hero .big{font-size:36px;font-weight:bold;margin:6px 0}
+.row2{display:flex;gap:10px;margin:12px 0}
+.tx{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:13px 14px;margin-top:8px;box-shadow:0 1px 5px rgba(0,0,0,.05);cursor:pointer}
+.tx .d{flex:1;min-width:0}.tx .d b{display:block;font-weight:600}.tx .d span{font-size:13px;color:var(--mut)}
+.tx .a{text-align:left;direction:ltr}.tx .a b{display:block;font-size:18px}.tx .a span{font-size:12px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:21px}
+.seg{display:flex;gap:8px;margin:10px 0}.seg button{flex:1;border:2px solid #dfe4ea;background:#fff;border-radius:14px;padding:12px 6px;font:inherit;font-size:15px;font-weight:bold;color:var(--mut)}
+.seg button.on.g{border-color:var(--g);background:var(--gb);color:var(--g)}.seg button.on.r{border-color:var(--r);background:var(--rb);color:var(--r)}
+label{display:block;font-size:14px;margin:12px 0 5px;color:var(--mut)}
+input{width:100%;padding:15px;border:2px solid #dfe4ea;border-radius:14px;font:inherit;background:#fff}
+input:focus{outline:0;border-color:var(--t)}
+#eAmt{font-size:32px;font-weight:bold;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips span{background:#eef1f4;border-radius:20px;padding:7px 13px;font-size:14px;cursor:pointer}
+.hint{font-size:13px;color:var(--mut);margin:6px 0}
+.pt{display:none}.stmt-head{display:none}
 @media print{
- header,.fab,.noprint,#home,.modal{display:none!important}
- body{background:#fff}main{max-width:none;padding:0}
- .stmt-head{display:block;text-align:center;margin-bottom:10px}
- #party{display:block!important}.fab{display:none!important}.card{box-shadow:none;padding:0}
+ .top,.dock,.noprint,#home,.modal,#plist{display:none!important}
+ body{background:#fff;font-size:14px}main{margin:0;max-width:none;padding:0}
+ .stmt-head{display:block;text-align:center;margin-bottom:12px}
+ .hero{box-shadow:none;padding:0 0 10px}.pt{display:table;width:100%;border-collapse:collapse}
+ .pt th,.pt td{border:1px solid #bbb;padding:6px;text-align:right}.pt th{background:#eee}.pt td.n{direction:ltr;text-align:left}
 }
 </style>
 </head>
 <body>
-<header>
- <h1>محمد عباس<small>دفتر الديون</small></h1>
- <span id="st"></span>
- <button id="bSync" title="تحديث">🔄</button>
- <button id="bSet" title="إعدادات">⚙</button>
-</header>
+<div class="top noprint"><div class="bar"><h1>محمد عباس</h1><span id="st"></span><button class="ib" id="bSync" title="تحديث">⟳</button><button class="ib" id="bSet" title="الكود السري">🔒</button></div></div>
 <main>
  <section id="home">
   <div class="sum">
-   <div class="card">إجمالي المدينين لي<b class="pos" id="tIn">0</b></div>
-   <div class="card">إجمالي الدائنين (عليّ)<b class="neg" id="tOut">0</b></div>
+   <div class="sc g"><small>ليّ عند الناس</small><b id="tIn">0</b></div>
+   <div class="sc r"><small>عليّ للناس</small><b id="tOut">0</b></div>
   </div>
-  <input id="q" placeholder="🔍 ابحث باسم الطرف">
-  <div id="list" style="margin-top:10px"></div>
+  <input class="search" id="q" placeholder="🔍  دوّر على اسم">
+  <div id="list"></div>
  </section>
  <section id="party" style="display:none">
-  <div class="row noprint">
-   <button class="btn sec" id="bBack">→ رجوع</button>
-   <button class="btn" id="bAddP">+ قيد</button>
-   <button class="btn sec" id="bPrint">🖨 طباعة / PDF</button>
-  </div>
+  <button class="back noprint" id="bBack">→ رجوع</button>
   <div class="stmt-head"><h2 style="margin:0">كشف حساب</h2><div>محمد عباس</div></div>
-  <div class="card">
-   <h2 id="pName" style="margin:0 0 4px"></h2>
-   <div id="pRange" class="hint"></div>
-   <div id="pBal" style="font-size:18px;font-weight:bold;margin-bottom:10px"></div>
-   <table><thead><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th><th class="noprint"></th></tr></thead><tbody id="rows"></tbody></table>
-  </div>
+  <div class="hero"><h2 id="pName"></h2><div class="big" id="pBal"></div><div class="hint" id="pRange"></div></div>
+  <div class="row2 noprint"><button class="bt s" id="bPrint">🖨 كشف حساب PDF</button></div>
+  <div id="plist"></div>
+  <table class="pt"><thead><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody id="rows"></tbody></table>
  </section>
 </main>
-<button class="btn fab" id="bAdd">+</button>
+<div class="dock noprint" id="dock">
+ <button class="bt g" id="bLend">➕ سلّفت<small>ليّ عنده</small></button>
+ <button class="bt r" id="bBorrow">➖ استلفت<small>عليّ له</small></button>
+</div>
 
 <div class="modal" id="mEntry"><div class="sheet">
- <h3 id="eTitle" style="margin:0">قيد جديد</h3>
- <label>اسم الطرف</label><input id="eParty" list="dl" autocomplete="off"><datalist id="dl"></datalist>
+ <h3 id="eTitle">قيد جديد</h3>
+ <div class="seg"><button id="tD" class="g">سلّفته · ليّ عنده</button><button id="tC" class="r">استلفت منه · عليّ له</button></div>
+ <label>الاسم</label><input id="eParty" list="dl" autocomplete="off" placeholder="اسم الشخص أو الشركة"><datalist id="dl"></datalist>
+ <div class="chips" id="chips"></div>
+ <label>المبلغ</label><input id="eAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+ <label>البيان (اختياري)</label><input id="eText" placeholder="مثلًا: سلفة، بضاعة، سداد">
  <label>التاريخ</label><input id="eDate" type="date">
- <label>البيان</label><input id="eText">
- <label>النوع</label>
- <select id="eType"><option value="d">مدين: الطرف عليه لي (أنا سلّفته / ليّ عنده)</option><option value="c">دائن: أنا عليّ له (استلمت منه / له عندي)</option></select>
- <label>المبلغ</label><input id="eAmt" type="number" inputmode="decimal" min="0" step="any">
- <div class="row"><button class="btn" id="eSave">حفظ</button><button class="btn sec" id="eCancel">إلغاء</button></div>
- <button class="btn red" id="eDel" style="width:100%;display:none">حذف القيد</button>
+ <div style="display:flex;gap:10px;margin-top:16px"><button class="bt t" id="eSave" style="flex:2">حفظ</button><button class="bt s" id="eCancel">إلغاء</button></div>
+ <button class="bt s" id="eDel" style="width:100%;margin-top:10px;display:none;color:var(--r)">🗑 حذف القيد</button>
 </div></div>
 
 <div class="modal" id="mLock"><div class="sheet">
- <h3 style="margin:0" id="lTitle">الكود السري</h3>
+ <h3 id="lTitle">الكود السري</h3>
  <div class="hint" id="lMsg"></div>
  <label>الكود السري</label><input id="lPin" type="password" autocomplete="off">
- <div class="row"><button class="btn" id="lOk">دخول</button><button class="btn sec" id="lClose">إغلاق</button></div>
+ <div style="display:flex;gap:10px;margin-top:16px"><button class="bt t" id="lOk" style="flex:2">دخول</button><button class="bt s" id="lClose">إغلاق</button></div>
 </div></div>
 
 <script>
@@ -111,41 +125,49 @@ const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function parties(){const m={};E.forEach(e=>{const p=m[e.party]||(m[e.party]={name:e.party,d:0,c:0,last:''});p.d+=e.debit;p.c+=e.credit;if(e.date>p.last)p.last=e.date});return Object.values(m)}
-function balTxt(b){return b>=0?`<span class="pos">مدين لي ${fmt(b)}</span>`:`<span class="neg">دائن له ${fmt(-b)}</span>`}
+function balHtml(b){return b>0?`<b class="g">${fmt(b)}</b><span class="g">ليك</span>`:b<0?`<b class="r">${fmt(-b)}</b><span class="r">عليك</span>`:`<b>0</b><span>خالص</span>`}
 function home(){
  const ps=parties(),q=$('q').value.trim();let ti=0,to=0;
  ps.forEach(p=>{const b=p.d-p.c;b>=0?ti+=b:to-=b});
  $('tIn').textContent=fmt(ti);$('tOut').textContent=fmt(to);
- $('list').innerHTML=ps.filter(p=>p.name.includes(q)).sort((a,b)=>Math.abs(b.d-b.c)-Math.abs(a.d-a.c)).map(p=>
-  `<div class="card party" data-p="${esc(p.name)}"><div><b>${esc(p.name)}</b><span>آخر حركة ${p.last}</span></div><div>${balTxt(p.d-p.c)}</div></div>`).join('')||'<div class="hint">مفيش أطراف لسه. اضغط + لإضافة أول قيد.</div>';
+ $('list').innerHTML=ps.filter(p=>p.name.includes(q)).sort((a,b)=>(b.last||'').localeCompare(a.last||'')).map(p=>{const b=p.d-p.c;
+  return `<div class="pc" data-p="${esc(p.name)}"><div class="av ${b>0?'g':b<0?'r':'z'}">${esc(p.name.trim().charAt(0))}</div><div class="nm"><b>${esc(p.name)}</b><span>آخر حركة ${p.last}</span></div><div class="bal">${balHtml(b)}</div></div>`}).join('')
+  ||'<div class="empty">لسه مفيش حد.<br>اضغط «سلّفت» أو «استلفت» تحت وسجّل أول قيد.</div>';
  $('dl').innerHTML=ps.map(p=>`<option value="${esc(p.name)}">`).join('');
 }
 function showParty(name){
  cur=name;$('home').style.display='none';$('party').style.display='block';
  const L=E.filter(e=>e.party===name).sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)));
- let b=0;$('rows').innerHTML=L.map(e=>{b+=e.debit-e.credit;
-  return `<tr><td style="white-space:nowrap">${e.date}</td><td>${esc(e.text)}</td><td class="n">${e.debit?fmt(e.debit):''}</td><td class="n">${e.credit?fmt(e.credit):''}</td><td class="n">${fmt(b)}</td><td class="noprint"><a href="#" data-e="${e.id}">✏</a></td></tr>`}).join('');
+ let b=0;const bal=[];L.forEach(e=>{b+=e.debit-e.credit;bal.push(b)});
+ $('plist').innerHTML=L.map((e,i)=>({e,b:bal[i]})).reverse().map(({e,b})=>{const out=e.debit>0;
+  return `<div class="tx" data-e="${e.id}"><div class="d"><b>${esc(e.text||(out?'سلّفته':'استلفت منه'))}</b><span>${e.date}</span></div><div class="a"><b class="${out?'g':'r'}">${out?'+':'−'}${fmt(e.debit||e.credit)}</b><span>الرصيد ${fmt(b)}</span></div></div>`}).join('');
  const sd=L.reduce((s,e)=>s+e.debit,0),sc=L.reduce((s,e)=>s+e.credit,0);
- $('rows').innerHTML+=`<tr style="font-weight:bold"><td colspan="2">الإجمالي</td><td class="n">${fmt(sd)}</td><td class="n">${fmt(sc)}</td><td class="n">${fmt(sd-sc)}</td><td class="noprint"></td></tr>`;
- $('pName').textContent=name;$('pRange').textContent=L.length?`من ${L[0].date} إلى ${L[L.length-1].date} · تاريخ الطباعة ${today()}`:'';
- $('pBal').innerHTML='الرصيد النهائي: '+balTxt(sd-sc);scrollTo(0,0);
+ $('rows').innerHTML=L.map((e,i)=>`<tr><td>${e.date}</td><td>${esc(e.text)}</td><td class="n">${e.debit?fmt(e.debit):''}</td><td class="n">${e.credit?fmt(e.credit):''}</td><td class="n">${fmt(bal[i])}</td></tr>`).join('')+`<tr style="font-weight:bold"><td colspan="2">الإجمالي</td><td class="n">${fmt(sd)}</td><td class="n">${fmt(sc)}</td><td class="n">${fmt(sd-sc)}</td></tr>`;
+ $('pName').textContent=name;
+ $('pBal').innerHTML=sd-sc>0?`<span class="g">ليك ${fmt(sd-sc)}</span>`:sd-sc<0?`<span class="r">عليك ${fmt(sc-sd)}</span>`:'خالص ✓';
+ $('pRange').textContent=L.length?`من ${L[0].date} إلى ${L[L.length-1].date} · تاريخ الكشف ${today()}`:'';
+ scrollTo(0,0);
 }
 function back(){cur=null;$('party').style.display='none';$('home').style.display='block';home()}
-function openE(id,party){
+let eT='d';
+function setT(t){eT=t;$('tD').classList.toggle('on',t==='d');$('tC').classList.toggle('on',t==='c')}
+function openE(id,party,type){
  editId=id||null;const e=id?E.find(x=>x.id===id):null;
  $('eTitle').textContent=e?'تعديل قيد':'قيد جديد';
  $('eParty').value=e?e.party:(party||'');$('eDate').value=e?e.date:today();$('eText').value=e?e.text:'';
- $('eType').value=e&&e.credit?'c':'d';$('eAmt').value=e?(e.debit||e.credit):'';
+ setT(e?(e.credit?'c':'d'):(type||'d'));$('eAmt').value=e?(e.debit||e.credit):'';
+ $('chips').innerHTML=party||e?'':parties().sort((a,b)=>(b.last||'').localeCompare(a.last||'')).slice(0,6).map(p=>`<span data-n="${esc(p.name)}">${esc(p.name)}</span>`).join('');
  $('eDel').style.display=e?'block':'none';$('mEntry').classList.add('on');
+ setTimeout(()=>(party||e?$('eAmt'):$('eParty')).focus(),150);
 }
 function saveE(){
  const party=$('eParty').value.trim(),amt=parseFloat($('eAmt').value);
- if(!party||!(amt>0)){alert('اكتب اسم الطرف والمبلغ');return}
+ if(!party){$('eParty').focus();return}if(!(amt>0)){$('eAmt').focus();return}
  const e={id:editId||(Date.now().toString(36)+Math.random().toString(36).slice(2,5)),party,date:$('eDate').value||today(),text:$('eText').value.trim(),
-  debit:$('eType').value==='d'?amt:0,credit:$('eType').value==='c'?amt:0};
+  debit:eT==='d'?amt:0,credit:eT==='c'?amt:0};
  const i=E.findIndex(x=>x.id===e.id);i>=0?E[i]=e:E.push(e);
  Q=Q.filter(o=>!(o.a==='up'&&o.e.id===e.id));Q.push({a:'up',e});save();
- $('mEntry').classList.remove('on');cur?showParty(party):home();if(cur&&party!==cur)back();sync();
+ $('mEntry').classList.remove('on');cur?showParty(party):home();sync();
 }
 function delE(){
  if(!confirm('تأكيد حذف القيد؟'))return;
@@ -189,9 +211,11 @@ async function lockOk(){
  }catch(e){$('lMsg').textContent='الكود غير صحيح'}
 }
 $('list').onclick=e=>{const c=e.target.closest('[data-p]');if(c)showParty(c.dataset.p)};
-$('rows').onclick=e=>{const a=e.target.closest('[data-e]');if(a){e.preventDefault();openE(a.dataset.e)}};
+$('plist').onclick=e=>{const a=e.target.closest('[data-e]');if(a)openE(a.dataset.e)};
+$('chips').onclick=e=>{const c=e.target.closest('[data-n]');if(c){$('eParty').value=c.dataset.n;$('eAmt').focus()}};
 $('q').oninput=home;$('bBack').onclick=back;$('bPrint').onclick=()=>print();
-$('bAdd').onclick=()=>openE(null,cur);$('bAddP').onclick=()=>openE(null,cur);
+$('bLend').onclick=()=>openE(null,cur,'d');$('bBorrow').onclick=()=>openE(null,cur,'c');
+$('tD').onclick=()=>setT('d');$('tC').onclick=()=>setT('c');
 $('eSave').onclick=saveE;$('eCancel').onclick=()=>$('mEntry').classList.remove('on');$('eDel').onclick=delE;
 $('bSync').onclick=sync;$('bSet').onclick=()=>openLock();
 $('lClose').onclick=()=>$('mLock').classList.remove('on');$('lOk').onclick=lockOk;
