@@ -235,6 +235,25 @@ body.led .tools .tabs{display:none}
  #menu{width:84px;flex:0 0 84px;padding:12px 6px 0 0}#menu .mt{display:none}
  .mi{flex-direction:column;gap:3px;font-size:12px;padding:10px 4px;text-align:center;line-height:1.3}.mi span{font-size:22px}
 }
+
+/* ===== RULE (owner): EVERYTHING IS CENTERED in every section, present and future =====
+   text, headings, labels, cards, tables (headers + cells), buttons, inputs, dialogs, toolbar, menu.
+   New sections must keep this block untouched and not add left/right-aligned content. */
+body,.wrap,.card,.kc,.kpi div,.sheet,.empty,.hint,.stmt-title,#menu,.tools{text-align:center}
+.card h3,.gg .card h3,.gc .card h3{justify-content:center;text-align:center;width:100%}
+.kh{justify-content:center;flex-wrap:wrap}.kh b{flex:0 0 auto}
+.kp{margin:0;justify-content:center;flex-direction:row}
+.kc{align-items:center;text-align:center}.kc .ks{width:100%}
+.ks>div,.kpi div{text-align:center}
+.lu{text-align:center;align-self:stretch}
+.tools{justify-content:center!important}.tools .tr{justify-content:center!important;flex:0 1 auto!important}
+.mi{justify-content:center;text-align:center}#menu .mt{text-align:center}
+.grid th,.grid td,.grid td.t,.gg .grid td.t,.gg .grid th{text-align:center!important}
+input,select,textarea,label{text-align:center}
+.acts{justify-content:center}.chips{justify-content:center}
+.gm,.gc{justify-items:stretch}
+.gg .grid{min-width:0!important}
+.grid td.t{unicode-bidi:plaintext}
 </style>
 </head>
 <body>
@@ -339,7 +358,7 @@ function renderGold(){
   <div class="ks"><div><small>الجرامات</small><b>${fmt(g)}</b></div><div><small>التكلفة</small><b>${fmt(c)}</b></div><div><small>القيمة الحالية</small><b>${fmt(v)}</b></div><div><small>الربح / الخسارة</small><b>${plx(v-c)}</b></div></div>${(()=>{const d=lastOf(k);if(!d)return '<div class="lu old">⚠ لسه ما اتسجلش سعر</div>';const n=ago(d);return `<div class="lu${n>0?' old':''}"><b>آخر تحديث للسعر: ${fd(d)}</b> ${n===0?'(النهاردة)':n===1?'(من يوم)':'(من '+n+' يوم، حدّثه)'}</div>`})()}</div>`}).join('');
  const nm=x=>`<span class="kb k${x.k}">${x.k}</span> `+esc(x.t||'قطعة ذهب');
  const c3=`<div class="card c3"><h3>قطع الذهب <span>${held.length}</span></h3><div class="scr"><table class="grid"><thead><tr><th>التاريخ</th><th>القطعة</th><th>الجرامات</th><th>التكلفة</th><th class="hm">القيمة اليوم</th><th>الربح / الخسارة</th><th></th></tr></thead><tbody>`+(held.map(x=>`<tr data-gl="${x.id}"><td>${fd(x.d)}</td><td class="t">${nm(x)}</td><td class="n">${fmt(x.g)}</td><td class="n">${fmt(x.c)}</td><td class="n hm">${fmt(x.g*(P[x.k]||0))}</td><td class="n">${plx(x.g*(P[x.k]||0)-x.c)}</td><td><span class="lk" data-sell="${x.id}">بيع</span></td></tr>`).join('')||'<tr><td colspan="7" class="empty">مفيش قطع. اضغط «+ شراء ذهب».</td></tr>')+`</tbody><tfoot><tr><td colspan="2">الإجمالي</td><td class="n">${fmt(tg)}</td><td class="n">${fmt(cost)}</td><td class="n hm">${fmt(val)}</td><td class="n">${plx(val-cost)}</td><td></td></tr></tfoot></table></div></div>`;
- const c4=!sold.length?'':`<div class="card c4"><h3>المبيعات <span>${sold.length}</span></h3><div class="scr"><table class="grid"><thead><tr><th>التاريخ</th><th>القطعة</th><th>الجرامات</th><th class="hw">التكلفة</th><th>اتباعت بـ</th><th>الربح</th></tr></thead><tbody>`+sold.sort((a,b)=>a.sd.localeCompare(b.sd)).map(x=>`<tr class="sold" data-gl="${x.id}"><td>${fd(x.sd)}</td><td class="t">${nm(x)}</td><td class="n">${fmt(x.g)}</td><td class="n hw">${fmt(x.c)}</td><td class="n">${fmt(x.sp||0)}</td><td class="n">${plx((x.sp||0)-x.c)}</td></tr>`).join('')+`</tbody><tfoot><tr><td colspan="2">الإجمالي</td><td class="n">${fmt(sold.reduce((s,x)=>s+x.g,0))}</td><td class="n hw">${fmt(sold.reduce((s,x)=>s+x.c,0))}</td><td class="n">${fmt(sold.reduce((s,x)=>s+(x.sp||0),0))}</td><td class="n">${plx(real)}</td></tr></tfoot></table></div></div>`;
+ const c4=!sold.length?'':`<div class="card c4"><h3>المبيعات <span>${sold.length}</span></h3><div class="scr"><table class="grid"><thead><tr><th>التاريخ</th><th>القطعة</th><th class="hw">الجرامات</th><th class="hw">التكلفة</th><th>اتباعت بـ</th><th>الربح</th></tr></thead><tbody>`+sold.sort((a,b)=>a.sd.localeCompare(b.sd)).map(x=>`<tr class="sold" data-gl="${x.id}"><td>${fd(x.sd)}</td><td class="t">${nm(x)}</td><td class="n hw">${fmt(x.g)}</td><td class="n hw">${fmt(x.c)}</td><td class="n">${fmt(x.sp||0)}</td><td class="n">${plx((x.sp||0)-x.c)}</td></tr>`).join('')+`</tbody><tfoot><tr><td colspan="2">الإجمالي</td><td class="n hw">${fmt(sold.reduce((s,x)=>s+x.g,0))}</td><td class="n hw">${fmt(sold.reduce((s,x)=>s+x.c,0))}</td><td class="n">${fmt(sold.reduce((s,x)=>s+(x.sp||0),0))}</td><td class="n">${plx(real)}</td></tr></tfoot></table></div></div>`;
  const html=`<div class="gg"><div class="gm" style="--n:${kar.length}">${c1}</div><div class="gc${sold.length?'':' one'}">${c3}${c4}</div></div>`;
  $('bar').style.display='none';$('view').innerHTML=html;
 }
