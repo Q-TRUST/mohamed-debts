@@ -18,29 +18,29 @@
 body.locked .wrap,body.locked header .ib,body.locked #st{visibility:hidden}
 body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#eef1f5;color:var(--ink);font-size:15px}
 header{background:var(--navy);color:#fff;padding:10px 14px}
-.hb{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.hb h1{margin:0;font-size:20px;flex:1}.hb h1 small{font-weight:normal;font-size:12px;opacity:.8;margin-right:8px}
+.hb{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px}.hb h1 small{display:block;margin:0}
+.hb h1{margin:0;font-size:20px;flex:1;text-align:center}.hb h1 small{font-weight:normal;font-size:12px;opacity:.8;margin-right:8px}
 .ib{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:8px;width:38px;height:38px;font-size:17px;cursor:pointer}
 #st{font-size:12px;opacity:.9}
 .wrap{max-width:1100px;margin:0 auto;padding:12px}
 .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 .kpi div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;border-top:3px solid var(--line)}
-.kpi small{color:var(--mut);font-size:12px}.kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.kpi div{text-align:center}.kpi small{color:var(--mut);font-size:12px}.kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
 .kpi .d{border-top-color:var(--g)}.kpi .c{border-top-color:var(--r)}.kpi .n{border-top-color:var(--navy)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center;justify-content:center}
 .tools .tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .tabs button{border:0;background:#fff;padding:10px 16px;font:inherit;font-weight:bold;color:var(--mut);cursor:pointer}
 .tabs button.on{background:var(--navy);color:#fff}
-.tools input{flex:1;min-width:140px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.tools input{text-align:center;flex:1;min-width:140px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
 .bt{border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:bold;cursor:pointer;background:#e2e8f0;color:var(--ink)}
 .bt.p{background:var(--navy);color:#fff}.bt.g{background:var(--g);color:#fff}.bt.r{background:var(--r);color:#fff}
 .sheetbox{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:calc(100vh - 250px);min-height:200px}
 table.grid{border-collapse:separate;border-spacing:0;width:100%;min-width:600px;font-variant-numeric:tabular-nums}
 .grid th{position:sticky;top:0;background:#e9eef4;color:#334155;font-size:13px;z-index:2}
-.grid th,.grid td{border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:9px 10px;text-align:right;white-space:nowrap}
+.grid th,.grid td{border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:9px 10px;text-align:center;white-space:nowrap}
 .grid th:last-child,.grid td:last-child{border-left:0}
 .grid td.t{white-space:normal;min-width:120px}
-.grid td.n{direction:ltr;text-align:left;font-weight:600}
+.grid td.n{direction:ltr;text-align:center;font-weight:600}
 .grid tbody tr:nth-child(even){background:#f7f9fb}
 .grid tbody tr[data-e]:hover,.grid tbody tr[data-p]:hover{background:#e8f0fa;cursor:pointer}
 .grid tfoot td{position:sticky;bottom:0;background:#dde6f0;font-weight:bold;border-top:2px solid var(--navy);z-index:2}
@@ -51,7 +51,7 @@ table.grid{border-collapse:separate;border-spacing:0;width:100%;min-width:600px;
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
 .modal.on{display:flex}
 .sheet{background:#fff;width:100%;max-width:480px;border-radius:12px;padding:18px;max-height:94vh;overflow:auto}
-.sheet h3{margin:0 0 6px;font-size:19px}
+.sheet{text-align:center}.sheet input{text-align:center}.sheet h3{margin:0 0 6px;font-size:19px}.chips{justify-content:center}
 label{display:block;font-size:13px;margin:11px 0 4px;color:var(--mut)}
 .sheet input{width:100%;padding:12px;border:1px solid #c3ccd8;border-radius:8px;font:inherit;background:#fff}
 .sheet input:focus{outline:0;border-color:var(--navy)}
@@ -89,7 +89,7 @@ label{display:block;font-size:13px;margin:11px 0 4px;color:var(--mut)}
   <button class="bt g" id="bD">+ مدين</button><button class="bt r" id="bC">+ دائن</button>
   <button class="bt" id="bCsv">تصدير Excel</button><button class="bt" id="bPrint">طباعة / PDF</button>
  </div>
- <div id="bar" class="tools" style="display:none"><button class="bt" id="bBack">→ كل الأسماء</button><b id="bName" style="flex:1"></b></div>
+ <div id="bar" class="tools" style="display:none"><button class="bt" id="bBack">→ كل الأسماء</button><b id="bName" style="flex:1;text-align:center"></b></div>
  <div class="stmt-title"><h2 id="sT">كشف حساب</h2><div id="sS"></div></div>
  <div class="sheetbox"><div id="view"></div></div>
 </div>
@@ -156,11 +156,11 @@ function render(){
    `</tbody><tfoot><tr><td colspan="${cs(2)}">الإجمالي (${ps.length})</td><td class="n">${ps.reduce((s,p)=>s+p.n,0)}</td><td class="n">${fmt(ps.reduce((s,p)=>s+p.d,0))}</td><td class="n">${fmt(ps.reduce((s,p)=>s+p.c,0))}</td><td class="n">${bl(ps.reduce((s,p)=>s+p.d-p.c,0))}</td><td></td></tr></tfoot></table>`:'<div class="empty">مفيش أسماء</div>';
  }else{
   $('sT').textContent='سجل القيود';$('sS').textContent='محمد عباس · تاريخ الكشف '+today();
-  const L=withBal().filter(x=>!q||x.e.party.includes(q)||(x.e.text||'').includes(q)).sort((a,b)=>key(b.e).localeCompare(key(a.e)));
+  const L=withBal().filter(x=>!q||x.e.party.includes(q)||(x.e.text||'').includes(q)).sort((a,b)=>key(a.e).localeCompare(key(b.e)));
   const sd=L.reduce((s,x)=>s+x.e.debit,0),sc=L.reduce((s,x)=>s+x.e.credit,0);
-  html=L.length?`<table class="grid"><thead><tr><th>#</th><th>التاريخ</th><th>الاسم</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody>`+
-   L.map((x,i)=>`<tr data-e="${x.e.id}"><td class="idx">${L.length-i}</td><td>${fd(x.e.date)}</td><td><b>${esc(x.e.party)}</b></td><td class="t">${esc(x.e.text||'')}</td><td class="n g">${x.e.debit?fmt(x.e.debit):''}</td><td class="n r">${x.e.credit?fmt(x.e.credit):''}</td><td class="n">${bl(x.b)}</td></tr>`).join('')+
-   `</tbody><tfoot><tr><td colspan="${cs(4)}">الإجمالي (${L.length} قيد)</td><td class="n">${fmt(sd)}</td><td class="n">${fmt(sc)}</td><td class="n">${bl(sd-sc)}</td></tr></tfoot></table>`:
+  html=L.length?`<table class="grid"><thead><tr><th>#</th><th>التاريخ</th><th>الاسم</th><th>البيان</th><th>مدين</th><th>دائن</th></tr></thead><tbody>`+
+   L.map((x,i)=>`<tr data-e="${x.e.id}"><td class="idx">${i+1}</td><td>${fd(x.e.date)}</td><td><b>${esc(x.e.party)}</b></td><td class="t">${esc(x.e.text||'')}</td><td class="n g">${x.e.debit?fmt(x.e.debit):''}</td><td class="n r">${x.e.credit?fmt(x.e.credit):''}</td></tr>`).join('')+
+   `</tbody><tfoot><tr><td colspan="${cs(4)}">الإجمالي (${L.length} قيد)</td><td class="n">${fmt(sd)}</td><td class="n">${fmt(sc)}</td></tr></tfoot></table>`:
    `<div class="empty">${E.length?'مفيش نتائج':'لسه مفيش قيود.<br>اضغط «+ مدين» أو «+ دائن» وسجّل أول قيد.'}</div>`;
  }
  $('view').innerHTML=html;
@@ -228,7 +228,7 @@ function csv(){
  let rows;
  if(cur){rows=[['#','التاريخ','البيان','مدين','دائن','الرصيد']].concat(withBal().filter(x=>x.e.party===cur).map((x,i)=>[i+1,x.e.date,x.e.text,x.e.debit||'',x.e.credit||'',x.b]))}
  else if(tab==='S'){rows=[['الاسم','عدد القيود','مدين','دائن','الرصيد']].concat(parties().map(p=>[p.name,p.n,p.d,p.c,p.d-p.c]))}
- else{rows=[['التاريخ','الاسم','البيان','مدين','دائن','الرصيد']].concat(withBal().map(x=>[x.e.date,x.e.party,x.e.text,x.e.debit||'',x.e.credit||'',x.b]))}
+ else{rows=[['#','التاريخ','الاسم','البيان','مدين','دائن']].concat(withBal().map((x,i)=>[i+1,x.e.date,x.e.party,x.e.text,x.e.debit||'',x.e.credit||'']))}
  const s='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));
  a.download=(cur?'كشف-حساب-'+cur:tab==='S'?'الأرصدة':'القيود')+'-'+today()+'.csv';a.click();
