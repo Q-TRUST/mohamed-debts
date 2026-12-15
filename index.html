@@ -480,7 +480,7 @@ async function sync(){
    else await rpc('md_upsert',{p:pin(),e:o.e});
    Q.shift();save()}
   const rows=await rpc('md_list',{p:pin()});
-  E=rows.map(r=>({id:r.id,party:r.party,date:r.entry_date,text:r.statement,debit:+r.debit,credit:+r.credit}));save();
+  E=rows.map(r=>({id:r.id,party:r.party,date:r.entry_date,text:r.statement,debit:+r.debit,credit:+r.credit}));save();render();
   const g=await rpc('md_gold_list',{p:pin()});G={lots:(g.lots||[]).filter(x=>!x.deleted),prices:g.prices||[]};
   const lg=await rpc('md_ledger_list',{p:pin()});LG=lg.map(r=>({id:r.id,book:r.book,date:r.entry_date,text:r.statement,debit:+r.debit,credit:+r.credit}));save();
   if(cur&&!E.some(x=>x.party===cur))cur=null;render();$('st').textContent='✓';
