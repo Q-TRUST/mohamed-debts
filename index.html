@@ -231,7 +231,7 @@ label{display:block;font-size:13px;margin:11px 0 4px;color:var(--mut)}
  <h3 id="eTitle">قيد جديد</h3>
  <label>الاسم</label><input id="eParty" list="dl" autocomplete="off"><datalist id="dl"></datalist>
  <div class="chips" id="chips"></div>
- <div class="two"><div><label>مدين</label><input id="eD" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div><div><label>دائن</label><input id="eC" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div></div>
+ <div class="two"><div><label>مدين</label><input id="eD" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" placeholder="0"></div><div><label>دائن</label><input id="eC" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" placeholder="0"></div></div>
  <label>البيان</label><input id="eText">
  <label>التاريخ</label><input id="eDate" type="date">
  <div class="acts"><button class="bt p" id="eSave" style="flex:2">حفظ</button><button class="bt" id="eCancel">إلغاء</button></div>
@@ -241,10 +241,10 @@ label{display:block;font-size:13px;margin:11px 0 4px;color:var(--mut)}
 <div class="modal" id="mGold"><div class="sheet">
  <h3 id="gTitle">شراء ذهب</h3>
  <div class="two"><div><label>تاريخ الشراء</label><input id="gD" type="date"></div><div><label>العيار</label><select id="gK"><option>24</option><option selected>21</option><option>18</option></select></div></div>
- <div class="two"><div><label>الجرامات</label><input id="gG" type="number" inputmode="decimal" step="any"></div><div><label>التكلفة (إجمالي ما دفعته)</label><input id="gC" type="number" inputmode="decimal" step="any"></div></div>
+ <div class="two"><div><label>الجرامات</label><input id="gG" type="text" autocomplete="off" inputmode="decimal" step="any"></div><div><label>التكلفة (إجمالي ما دفعته)</label><input id="gC" type="text" autocomplete="off" inputmode="decimal" step="any"></div></div>
  <div class="hint" id="gPg"></div><label>القطعة</label><input id="gT" placeholder="مثلًا: جنيه، سبيكة 5 جرام">
  <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:2px"><div class="hint">لو اتباعت، املا بيانات البيع (وإلا سيبها فاضية)</div>
- <div class="two"><div><label>تاريخ البيع</label><input id="gSD" type="date"></div><div><label>اتباعت بكام (إجمالي)</label><input id="gSP" type="number" inputmode="decimal" step="any"></div></div></div>
+ <div class="two"><div><label>تاريخ البيع</label><input id="gSD" type="date"></div><div><label>اتباعت بكام (إجمالي)</label><input id="gSP" type="text" autocomplete="off" inputmode="decimal" step="any"></div></div></div>
  <div class="acts"><button class="bt p" id="gSave" style="flex:2">حفظ</button><button class="bt" id="gCancel">إلغاء</button></div>
  <button class="bt" id="gDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف القطعة</button>
 </div></div>
@@ -298,7 +298,7 @@ function renderGold(){
  const lastOf=k=>{const r=G.prices.filter(p=>p.karat===k).map(p=>p.price_date).sort().reverse()[0];return r||''};
  const ago=d=>Math.round((new Date(today())-new Date(d))/864e5);
  const c1=kar.map(k=>{const hh=held.filter(x=>x.k===k),g=hh.reduce((s,x)=>s+x.g,0),c=hh.reduce((s,x)=>s+x.c,0),v=g*(P[k]||0);
-  return `<div class="kc k${k}"><div class="kh"><span class="kb k${k}">${k}</span><b>عيار ${k}</b><div class="kp"><input class="gp" data-k="${k}" type="number" inputmode="decimal" step="any" value="${P[k]||''}" aria-label="سعر الجرام عيار ${k}"><span>سعر الجرام</span></div><button class="bt gpSave">حفظ السعر</button></div>
+  return `<div class="kc k${k}"><div class="kh"><span class="kb k${k}">${k}</span><b>عيار ${k}</b><div class="kp"><input class="gp" data-k="${k}" type="text" autocomplete="off" inputmode="decimal" step="any" value="${P[k]||''}" aria-label="سعر الجرام عيار ${k}"><span>سعر الجرام</span></div><button class="bt gpSave">حفظ السعر</button></div>
   <div class="ks"><div><small>الجرامات</small><b>${fmt(g)}</b></div><div><small>التكلفة</small><b>${fmt(c)}</b></div><div><small>القيمة الحالية</small><b>${fmt(v)}</b></div><div><small>الربح / الخسارة</small><b>${plx(v-c)}</b></div></div>${(()=>{const d=lastOf(k);if(!d)return '<div class="lu old">⚠ لسه ما اتسجلش سعر</div>';const n=ago(d);return `<div class="lu${n>0?' old':''}"><b>آخر تحديث للسعر: ${fd(d)}</b> ${n===0?'(النهاردة)':n===1?'(من يوم)':'(من '+n+' يوم، حدّثه)'}</div>`})()}</div>`}).join('');
  const nm=x=>`<span class="kb k${x.k}">${x.k}</span> `+esc(x.t||'قطعة ذهب');
  const c3=`<div class="card c3"><h3>قطع الذهب <span>${held.length}</span></h3><div class="scr"><table class="grid"><thead><tr><th>التاريخ</th><th>القطعة</th><th>الجرامات</th><th>التكلفة</th><th class="hm">القيمة اليوم</th><th>الربح / الخسارة</th><th></th></tr></thead><tbody>`+(held.map(x=>`<tr data-gl="${x.id}"><td>${fd(x.d)}</td><td class="t">${nm(x)}</td><td class="n">${fmt(x.g)}</td><td class="n">${fmt(x.c)}</td><td class="n hm">${fmt(x.g*(P[x.k]||0))}</td><td class="n">${plx(x.g*(P[x.k]||0)-x.c)}</td><td><span class="lk" data-sell="${x.id}">بيع</span></td></tr>`).join('')||'<tr><td colspan="7" class="empty">مفيش قطع. اضغط «+ شراء ذهب».</td></tr>')+`</tbody><tfoot><tr><td colspan="2">الإجمالي</td><td class="n">${fmt(tg)}</td><td class="n">${fmt(cost)}</td><td class="n hm">${fmt(val)}</td><td class="n">${plx(val-cost)}</td><td></td></tr></tfoot></table></div></div>`;
@@ -488,6 +488,12 @@ $('eSave').onclick=saveE;$('eCancel').onclick=closeE;$('eDel').onclick=delE;
 $('bSync').onclick=sync;$('bSet').onclick=()=>lockApp();
 $('lOk').onclick=lockOk;$('lPin').onkeydown=e=>{if(e.key==='Enter')lockOk()};
 addEventListener('online',sync);setInterval(sync,60000);
+
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('input[inputmode="decimal"]'))return;
+ let v=t.value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٫٬,،]/g,'.').replace(/[^0-9.]/g,'');
+ const i=v.indexOf('.');if(i>=0)v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'');
+ if(v!==t.value)t.value=v});
+document.addEventListener('wheel',()=>{if(document.activeElement&&document.activeElement.type==='number')document.activeElement.blur()},{passive:true});
 openLock();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
