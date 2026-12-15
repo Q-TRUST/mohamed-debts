@@ -203,6 +203,11 @@ label{display:block;font-size:13px;margin:11px 0 4px;color:var(--mut)}
  <button class="bt" id="gDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف القطعة</button>
 </div></div>
 
+<div class="modal" id="mAsk" style="z-index:40"><div class="sheet">
+ <h3 id="aT"></h3><div id="aB" style="line-height:1.9;margin:8px 0"></div>
+ <div class="acts"><button class="bt" id="aNo" style="flex:1">لا، ارجع</button><button class="bt p" id="aYes" style="flex:1"></button></div>
+</div></div>
+
 <div class="modal" id="mLock"><div class="sheet">
  <h3 id="lTitle">الكود السري</h3>
  <div class="hint" id="lMsg"></div>
@@ -296,7 +301,7 @@ function openE(id,type){
  $('eParty').value=e?e.party:(cur||'');$('eDate').value=e?e.date:today();$('eText').value=e?e.text:'';
  $('eD').value=e?(e.debit||''):'';$('eC').value=e?(e.credit||''):'';
  $('chips').innerHTML=(cur||e)?'':parties().sort((a,b)=>b.last.localeCompare(a.last)).slice(0,6).map(p=>`<span data-n="${esc(p.name)}">${esc(p.name)}</span>`).join('');
- $('eDel').style.display=e?'block':'none';$('mEntry').classList.add('on');
+ $('eDel').style.display=e?'block':'none';$('mEntry').classList.add('on');eSnap=eVals();
  setTimeout(()=>$((cur||e)?(type==='c'?'eC':'eD'):'eParty').focus(),120);
 }
 function saveE(){
@@ -307,8 +312,19 @@ function saveE(){
  Q=Q.filter(o=>!(o.a==='up'&&o.e.id===e.id));Q.push({a:'up',e});save();
  $('mEntry').classList.remove('on');if(cur)cur=party;render();sync();
 }
-function delE(){
- if(!confirm('تأكيد حذف القيد؟'))return;
+function ask(title,body,yes,danger){return new Promise(res=>{
+ $('aT').textContent=title;$('aB').innerHTML=body;const y=$('aYes');y.textContent=yes;y.style.background=danger?'var(--r)':'var(--navy)';
+ $('mAsk').classList.add('on');const done=v=>{$('mAsk').classList.remove('on');$('aYes').onclick=$('aNo').onclick=null;res(v)};
+ $('aYes').onclick=()=>done(true);$('aNo').onclick=()=>done(false)})}
+const box=rows=>'<div style="background:#f3f6fa;border-radius:10px;padding:10px 12px;text-align:center">'+rows.join('<br>')+'</div>';
+let eSnap='',gSnap='';
+const eVals=()=>[$('eParty').value,$('eDate').value,$('eText').value,$('eD').value,$('eC').value].join('|');
+const gVals=()=>[$('gD').value,$('gK').value,$('gG').value,$('gC').value,$('gT').value,$('gSD').value,$('gSP').value].join('|');
+async function closeE(){if(eVals()!==eSnap&&!(await ask('تتجاهل التعديلات؟','فيه بيانات اتكتبت ومتحفظتش. لو رجعت من غير حفظ هتضيع.','اه، تجاهل',true)))return;$('mEntry').classList.remove('on')}
+async function closeG(){if(gVals()!==gSnap&&!(await ask('تتجاهل التعديلات؟','فيه بيانات اتكتبت ومتحفظتش. لو رجعت من غير حفظ هتضيع.','اه، تجاهل',true)))return;$('mGold').classList.remove('on')}
+async function delE(){
+ const e=E.find(x=>x.id===editId);if(!e)return;
+ if(!(await ask('تأكيد حذف القيد','هتحذف القيد ده:'+box(['<b>'+esc(e.party)+'</b> · '+fd(e.date),esc(e.text||'(من غير بيان)'),(e.debit?'مدين '+fmt(e.debit):'دائن '+fmt(e.credit))]),'احذف القيد',true)))return;
  E=E.filter(x=>x.id!==editId);Q=Q.filter(o=>!(o.a==='up'&&o.e.id===editId));Q.push({a:'del',id:editId});save();
  $('mEntry').classList.remove('on');if(cur&&!E.some(x=>x.party===cur))cur=null;render();sync();
 }
@@ -371,27 +387,32 @@ function openG(id,sell){
  $('gTitle').textContent=x?(sell?'بيع قطعة ذهب':'تعديل قطعة'):'شراء ذهب';
  $('gD').value=x?x.buy_date:today();$('gK').value=x?x.karat:21;$('gG').value=x?x.grams:'';$('gC').value=x?x.cost:'';$('gT').value=x?(x.descr||''):'';
  $('gSD').value=x?(x.sold_date||(sell?today():'')):'';$('gSP').value=x&&x.sold_price!=null?x.sold_price:'';
- $('gDel').style.display=x?'block':'none';$('mGold').classList.add('on');
+ $('gDel').style.display=x?'block':'none';$('mGold').classList.add('on');gSnap=gVals();
  setTimeout(()=>$(sell?'gSP':x?'gC':'gG').focus(),120);
 }
-function saveG(){
+async function saveG(){
  const g=parseFloat($('gG').value)||0,c=parseFloat($('gC').value)||0;
  if(!(g>0)){$('gG').focus();return}if(!(c>0)){$('gC').focus();return}
  const sd=$('gSD').value,sp=$('gSP').value===''?null:parseFloat($('gSP').value);
  if(sd&&sp==null){$('gSP').focus();return}
+ if(sd&&!(gEdit&&G.lots.find(x=>x.id===gEdit&&x.sold_date===sd&&+x.sold_price===sp))&&!(await ask('تأكيد البيع','هتسجّل بيع القطعة دي:'+box([esc($('gT').value||'قطعة ذهب')+' · عيار '+$('gK').value,fmt(g)+' جرام','تاريخ البيع '+fd(sd)+' · اتباعت بـ '+fmt(sp),'التكلفة '+fmt(c)+' → '+(sp-c>=0?'ربح ':'خسارة ')+fmt(Math.abs(sp-c))]),'اه، سجّل البيع',false)))return;
  const id=gEdit||('g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
  const l={id,buy_date:$('gD').value||today(),karat:+$('gK').value,grams:g,descr:$('gT').value.trim(),cost:c,sold_date:sd||null,sold_price:sd?sp:null};
  const i=G.lots.findIndex(x=>x.id===id);i>=0?G.lots[i]=l:G.lots.push(l);
  Q=Q.filter(o=>!(o.a==='gup'&&o.e.id===id));Q.push({a:'gup',e:{id,d:l.buy_date,k:l.karat,g:l.grams,t:l.descr,c:l.cost,sd:l.sold_date||'',sp:l.sold_price}});save();
  $('mGold').classList.remove('on');render();sync();
 }
-function delG(){
- if(!confirm('تأكيد حذف القطعة؟'))return;
+async function delG(){
+ const x=G.lots.find(l=>l.id===gEdit);if(!x)return;
+ if(!(await ask('تأكيد حذف القطعة','هتحذف القطعة دي:'+box(['<b>'+esc(x.descr||'قطعة ذهب')+'</b> · عيار '+x.karat,fmt(x.grams)+' جرام · التكلفة '+fmt(x.cost),'تاريخ الشراء '+fd(x.buy_date)+(x.sold_date?' · اتباعت '+fmt(x.sold_price||0):'')]),'احذف القطعة',true)))return;
  G.lots=G.lots.filter(x=>x.id!==gEdit);Q=Q.filter(o=>!(o.a==='gup'&&o.e.id===gEdit));Q.push({a:'gdel',id:gEdit});save();
  $('mGold').classList.remove('on');render();sync();
 }
-function savePrices(){
+async function savePrices(){
  const d=today();let n=0;
+ const chg=[...document.querySelectorAll('.gp')].filter(i=>parseFloat(i.value)>0&&parseFloat(i.value)!==latestPrice(+i.dataset.k)).map(i=>'عيار '+i.dataset.k+': '+fmt(latestPrice(+i.dataset.k))+' ← <b>'+fmt(parseFloat(i.value))+'</b>');
+ if(!chg.length)return;
+ if(!(await ask('تأكيد تحديث السعر','هيتغيّر سعر الجرام لليوم ويتحسب بيه القيمة الحالية:'+box(chg),'حفظ السعر',false)))return;
  document.querySelectorAll('.gp').forEach(i=>{const v=parseFloat(i.value);if(!(v>0))return;const k=+i.dataset.k;
   if(latestPrice(k)===v&&G.prices.some(p=>p.karat===k&&p.price_date===d))return;
   G.prices=G.prices.filter(p=>!(p.karat===k&&p.price_date===d));G.prices.push({price_date:d,karat:k,price:v});
@@ -404,13 +425,13 @@ $('view').onclick=e=>{
   const s=e.target.closest('[data-sell]');if(s){openG(s.dataset.sell,true);return}
   const r=e.target.closest('tr[data-gl]');if(r)openG(r.dataset.gl);return}
  const r=e.target.closest('tr');if(!r)return;if(r.dataset.e)openE(r.dataset.e);else if(r.dataset.p){cur=r.dataset.p;render();scrollTo(0,0)}};
-$('tG').onclick=()=>{tab='G';cur=null;render();scrollTo(0,0)};$('bGold').onclick=()=>openG();$('gSave').onclick=saveG;$('gCancel').onclick=()=>$('mGold').classList.remove('on');$('gDel').onclick=delG;
+$('tG').onclick=()=>{tab='G';cur=null;render();scrollTo(0,0)};$('bGold').onclick=()=>openG();$('gSave').onclick=saveG;$('gCancel').onclick=closeG;$('gDel').onclick=delG;
 $('tL').onclick=()=>{tab='L';cur=null;render()};$('tS').onclick=()=>{tab='S';cur=null;render()};
 $('bBack').onclick=()=>{cur=null;render()};$('q').oninput=render;addEventListener('resize',()=>{if(PIN)render()});
 $('bD').onclick=()=>openE(null,'d');$('bC').onclick=()=>openE(null,'c');
 $('bPrint').onclick=()=>print();$('bCsv').onclick=csv;
 $('chips').onclick=e=>{const c=e.target.closest('[data-n]');if(c){$('eParty').value=c.dataset.n;$('eD').focus()}};
-$('eSave').onclick=saveE;$('eCancel').onclick=()=>$('mEntry').classList.remove('on');$('eDel').onclick=delE;
+$('eSave').onclick=saveE;$('eCancel').onclick=closeE;$('eDel').onclick=delE;
 $('bSync').onclick=sync;$('bSet').onclick=()=>lockApp();
 $('lOk').onclick=lockOk;$('lPin').onkeydown=e=>{if(e.key==='Enter')lockOk()};
 addEventListener('online',sync);setInterval(sync,60000);
