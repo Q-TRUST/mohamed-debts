@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,viewport-fit=cover">
 <title>محمد عباس</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -231,10 +231,6 @@ body.gold .tools .tabs{display:none}
 
 body.led .dbonly,body.led .gonly{display:none}body:not(.led) .lonly{display:none}
 body.led .tools .tabs{display:none}
-@media(min-width:900px) and (max-width:1499px){
- #menu{width:84px;flex:0 0 84px;padding:12px 6px 0 0}#menu .mt{display:none}
- .mi{flex-direction:column;gap:3px;font-size:12px;padding:10px 4px;text-align:center;line-height:1.3}.mi span{font-size:22px}
-}
 
 /* ===== RULE (owner): EVERYTHING IS CENTERED in every section, present and future =====
    text, headings, labels, cards, tables (headers + cells), buttons, inputs, dialogs, toolbar, menu.
@@ -254,6 +250,67 @@ input,select,textarea,label{text-align:center}
 .gm,.gc{justify-items:stretch}
 .gg .grid{min-width:0!important}
 .grid td.t{unicode-bidi:plaintext}
+
+/* ===== toolbar v2 (desktop): one tidy row ===== */
+.tools{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center!important;gap:12px;margin-bottom:12px}
+.tools .tabs{flex:0 0 auto}
+.tools #q{flex:1 1 220px;max-width:420px;min-width:160px;height:44px;margin:0}
+.tools .grp{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.tools .bt{height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.tools .tabs button{height:44px;padding:0 18px}
+.tools .grp.out{padding-right:12px;border-right:1px solid #d5dbe3}
+.tools .grp.out .bt{background:#fff;border:1px solid #d5dbe3;color:#334155;font-weight:600}
+.tools .grp.out .bt:hover{background:#eef2f7}
+body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:0}
+.tools .grp .bt.g,.tools .grp .bt.r{min-width:104px}
+/* ===== side menu v2 ===== */
+#menu{background:#fff}
+@media(min-width:900px){#menu{background:#fff;border-radius:14px;margin:12px 12px 0 0;padding:14px 10px;width:206px;flex:0 0 206px;box-shadow:0 1px 3px rgba(15,23,42,.08),0 0 0 1px rgba(15,23,42,.04);gap:4px;top:12px}}
+#menu .mt{font-size:13px;font-weight:700;color:var(--navy);padding:4px 6px 10px;border-bottom:1px solid #e6ebf1;margin-bottom:6px}
+#menu .mg{font-size:11.5px;color:#8a97a8;padding:10px 8px 3px;letter-spacing:.3px}
+.mi{gap:10px;padding:9px 10px;min-height:50px;font-size:14.5px;font-weight:600;color:#334155;border-radius:11px;justify-content:flex-start;text-align:right}
+.mi .ic{width:34px;height:34px;border-radius:10px;background:#eef2f7;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 34px}
+.mi b{font-weight:inherit;flex:1;text-align:right;line-height:1.35}
+.mi:hover{background:#f3f6fa}
+.mi.on{background:var(--navy);color:#fff;box-shadow:0 2px 6px rgba(30,58,95,.3)}
+.mi.on .ic{background:rgba(255,255,255,.18)}
+@media(min-width:900px) and (max-width:1199px){
+ #menu{width:78px;flex:0 0 78px;padding:10px 6px}#menu .mt,#menu .mg{display:none}
+ .mi{flex-direction:column;gap:3px;font-size:11.5px;padding:8px 2px;text-align:center;justify-content:center;min-height:64px}.mi b{text-align:center;flex:none}
+ .tools{flex-wrap:wrap}
+}
+@media(min-width:900px) and (max-width:1399px){.tools #q{max-width:280px}.tools .bt{padding:0 12px;font-size:14px}.tools .grp.out{padding-right:8px}}
+
+/* ===== mobile polish (phones only, desktop untouched) ===== */
+@media(max-width:640px){
+ header{position:sticky;top:0;z-index:15;padding-top:max(10px,env(safe-area-inset-top))}
+ .wrap{padding:10px 12px max(16px,env(safe-area-inset-bottom))}
+ body{font-size:15px}
+ .kpi{gap:8px}.kpi div{display:flex;flex-direction:column;justify-content:center;padding:10px 6px}
+ .kpi b{font-size:19px;line-height:1.25;white-space:nowrap}.kpi small{font-size:12.5px}.kpi em{font-size:12px}
+ .kpi:not(.k4) b{font-size:17px}
+ .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+ .tools .tabs,.tools #q,.tools .grp{grid-column:1/-1}
+ .tabs button{min-height:46px;font-size:16px}
+ .tools #q{height:48px;max-width:none}
+ .tools .grp{display:flex;gap:8px;padding:0;border:0!important}.tools .grp .bt{flex:1;min-width:0;padding:0 6px}
+ .tools .grp.out .bt{font-size:13.5px}
+ .tools .bt,.bt{min-height:46px;font-size:15px}
+ .ib{width:44px;height:44px}
+ input,select,textarea,.sheet input,.sheet select,.tools input,.kp input,.gg .pr input{font-size:16px!important}
+ .modal{align-items:flex-end;padding:0}
+ .sheet{max-width:none;border-radius:18px 18px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));max-height:92vh}
+ .acts .bt{min-height:50px}.sheet input,.sheet select{min-height:48px}
+ #menu{margin:0;border-radius:0;top:0;width:240px;flex:none;padding:max(70px,calc(env(safe-area-inset-top) + 60px)) 12px max(12px,env(safe-area-inset-bottom))}
+ .mi{min-height:56px;font-size:16.5px}
+ .kc{padding:14px 12px}.kh{gap:8px}.kp input{width:120px}.kh .bt{min-height:44px}
+ .gg .scr{overflow-x:auto}.grid th,.grid td{padding:10px 4px}
+ .gg .grid td{font-size:14px;padding:11px 4px}.gg .grid th{font-size:12px;padding:9px 4px}
+ .lk{min-height:30px;display:inline-flex;align-items:center}
+}
+.mo{display:none;font-size:12px;color:var(--mut);margin-top:3px}
+@media(max-width:640px){.mo{display:block}.hm{display:none!important}}
+@media(max-width:640px){.kh{display:grid!important;grid-template-columns:1fr auto;gap:10px;align-items:center}.kh .kb{display:none}.kh b{grid-column:1/-1;text-align:center}.kh .kp{display:flex;align-items:center;gap:8px;min-width:0}.kh .kp .gp{flex:1 1 auto;min-width:0}.kh .kp span{white-space:nowrap}.kh .gpSave{padding:12px 14px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -262,11 +319,11 @@ input,select,textarea,label{text-align:center}
 <div class="wrap">
  <div class="kpi" id="kpi"></div>
  <div class="tools">
-  <div class="tabs"><button id="tL" class="on">القيود</button><button id="tS">الأرصدة</button></div><div class="tr">
-  <input id="q" class="dbonly" placeholder="بحث بالاسم أو البيان">
-  <button class="bt g dbonly" id="bD">+ مدين</button><button class="bt r dbonly" id="bC">+ دائن</button><button class="bt g lonly" id="bLD">+ مدين</button><button class="bt r lonly" id="bLC">+ دائن</button><button class="bt g gonly" id="bGold">+ شراء ذهب</button><button class="bt gonly" id="bHist">تاريخ الأسعار</button>
-  <button class="bt" id="bCsv">تصدير Excel</button><button class="bt" id="bPrint">طباعة / PDF</button>
- </div></div>
+  <div class="tabs"><button id="tL" class="on">القيود</button><button id="tS">الأرصدة</button></div>
+  <input id="q" class="dbonly" placeholder="🔍  بحث بالاسم أو البيان">
+  <div class="grp add"><button class="bt g dbonly" id="bD">+ مدين</button><button class="bt r dbonly" id="bC">+ دائن</button><button class="bt g lonly" id="bLD">+ مدين</button><button class="bt r lonly" id="bLC">+ دائن</button><button class="bt g gonly" id="bGold">+ شراء ذهب</button></div>
+  <div class="grp out"><button class="bt gonly" id="bHist">📈 تاريخ الأسعار</button><button class="bt" id="bCsv">⬇ تصدير Excel</button></div>
+ </div>
  <div id="bar" class="tools" style="display:none"><button class="bt" id="bBack">→ كل الأسماء</button><b id="bName" style="flex:1;text-align:center"></b></div>
  <div class="stmt-title"><h2 id="sT">كشف حساب</h2><div id="sS"></div></div>
  <div class="sheetbox"><div id="view"></div></div>
@@ -362,6 +419,19 @@ function renderGold(){
  const html=`<div class="gg"><div class="gm" style="--n:${kar.length}">${c1}</div><div class="gc${sold.length?'':' one'}">${c3}${c4}</div></div>`;
  $('bar').style.display='none';$('view').innerHTML=html;
 }
+/* elapsed since a date until today (Excel DATEDIF y / ym / md), computed live; updates daily */
+const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function elapsed(ds,now){
+ now=now||new Date();const p=ds.split('-').map(Number),sy=p[0],sm=p[1],sd=p[2];
+ const ty=now.getFullYear(),tm=now.getMonth()+1,td=now.getDate();
+ let y=ty-sy,m=tm-sm,d=td-sd;
+ if(d<0){m--;d+=new Date(ty,tm-1,0).getDate()}
+ if(m<0){y--;m+=12}
+ if(y<0)return{y:0,m:0,d:0,neg:true};
+ return{y,m,d};
+}
+const wday=ds=>WD[new Date(ds+'T12:00:00').getDay()];
+const elTxt=ds=>{const e=elapsed(ds);return e.neg?'':'مضى: '+e.y+' سنة '+e.m+' شهر '+e.d+' يوم'};
 function ledRows(book){let run=0;return LG.filter(x=>x.book===book).sort((a,b)=>(a.date+a.id).localeCompare(b.date+b.id)).map(x=>{run+=x.debit-x.credit;return{x,b:run}})}
 function renderLedger(book){
  const s=SECTIONS.find(x=>x.book===book),L=ledRows(book);
@@ -370,9 +440,9 @@ function renderLedger(book){
  setKpi([['إجمالي مدين',fmt(td),'d',L.length+' قيد'],['إجمالي دائن',fmt(tc),'c',''],['الرصيد',bl(td-tc),'n',last?'آخر قيد '+fd(last):'']]);
  $('sT').textContent=s.t;$('sS').textContent='محمد عباس · تاريخ الكشف '+today();
  $('bar').style.display='none';
- $('view').innerHTML=L.length?`<table class="grid"><thead><tr><th>#</th><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody>`+
-  L.map((r,i)=>`<tr data-le="${r.x.id}"><td class="idx">${i+1}</td><td>${fd(r.x.date)}</td><td class="t">${esc(r.x.text||'')}</td><td class="n g">${r.x.debit?fmt(r.x.debit):''}</td><td class="n r">${r.x.credit?fmt(r.x.credit):''}</td><td class="n">${fmt(r.b)}</td></tr>`).join('')+
-  `</tbody><tfoot><tr><td colspan="${cs(3)}">الإجمالي (${L.length} قيد)</td><td class="n">${fmt(td)}</td><td class="n">${fmt(tc)}</td><td class="n">${fmt(td-tc)}</td></tr></tfoot></table>`:
+ $('view').innerHTML=L.length?`<table class="grid"><thead><tr><th>#</th><th>التاريخ</th><th class="hm">اليوم</th><th class="hm">مضى (سنة)</th><th class="hm">شهر</th><th class="hm">يوم</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody>`+
+  L.map((r,i)=>{const e=elapsed(r.x.date);return `<tr data-le="${r.x.id}"><td class="idx">${i+1}</td><td>${fd(r.x.date)}</td><td class="hm">${wday(r.x.date)}</td><td class="hm">${e.y}</td><td class="hm">${e.m}</td><td class="hm">${e.d}</td><td class="t">${esc(r.x.text||'')}<small class="mo">${elTxt(r.x.date)}</small></td><td class="n g">${r.x.debit?fmt(r.x.debit):''}</td><td class="n r">${r.x.credit?fmt(r.x.credit):''}</td><td class="n">${fmt(r.b)}</td></tr>`}).join('')+
+  `</tbody><tfoot><tr><td colspan="${matchMedia('(max-width:640px)').matches?2:7}">الإجمالي (${L.length} قيد)</td><td class="n">${fmt(td)}</td><td class="n">${fmt(tc)}</td><td class="n">${fmt(td-tc)}</td></tr></tfoot></table>`:
   `<div class="empty">لسه مفيش قيود.<br>اضغط «+ مدين» أو «+ دائن» وسجّل أول قيد.</div>`;
 }
 function openL(id,type){
@@ -400,14 +470,14 @@ function parties(){const m={};E.forEach(e=>{const p=m[e.party]||(m[e.party]={nam
 function withBal(){const run={},out=[];[...E].sort((a,b)=>key(a).localeCompare(key(b))).forEach(e=>{run[e.party]=(run[e.party]||0)+e.debit-e.credit;out.push({e,b:run[e.party]})});return out}
 /* ===== SECTIONS (menu). To add a section: add one entry here + its render function + its md_ tables/RPCs ===== */
 const SECTIONS=[
- {id:'debts',t:'الديون',i:'📒',tab:'L',is:t=>t==='L'||t==='S'},
- {id:'gold',t:'الذهب',i:'🪙',tab:'G',is:t=>t==='G'},
- {id:'rocca',t:'أقساط شقة روكا',i:'🏠',tab:'B:rocca',is:t=>t==='B:rocca',book:'rocca'},
- {id:'firdaws',t:'إيجار شقة الفردوس',i:'🔑',tab:'B:firdaws',is:t=>t==='B:firdaws',book:'firdaws'}
+ {id:'debts',g:'الحسابات',t:'الديون',i:'📒',tab:'L',is:t=>t==='L'||t==='S'},
+ {id:'gold',g:'الحسابات',t:'الذهب',i:'🪙',tab:'G',is:t=>t==='G'},
+ {id:'rocca',g:'العقارات',t:'أقساط شقة روكا',i:'🏠',tab:'B:rocca',is:t=>t==='B:rocca',book:'rocca'},
+ {id:'firdaws',g:'العقارات',t:'إيجار شقة الفردوس',i:'🔑',tab:'B:firdaws',is:t=>t==='B:firdaws',book:'firdaws'}
 ];
 const secOf=t=>SECTIONS.find(x=>x.is(t));
 function renderMenu(){
- $('menu').innerHTML='<div class="mt">القائمة</div>'+SECTIONS.map(s=>`<button class="mi${s.is(tab)?' on':''}" data-s="${s.id}"><span>${s.i}</span>${s.t}</button>`).join('');
+ let last='';$('menu').innerHTML='<div class="mt">القائمة</div>'+SECTIONS.map(s=>{const g=s.g!==last?(last=s.g,`<div class="mg">${s.g}</div>`):'';return g+`<button class="mi${s.is(tab)?' on':''}" data-s="${s.id}"><span class="ic">${s.i}</span><b>${s.t}</b></button>`}).join('');
  const s=SECTIONS.find(x=>x.is(tab));$('sT').dataset.sec=s?s.t:'';
 }
 function openMenu(o){document.body.classList.toggle('menu-open',o)}
@@ -532,7 +602,7 @@ function unlock(p){PIN=p;$('mLock').classList.remove('on');document.body.classLi
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hideT=Date.now();else if(PIN&&hideT&&Date.now()-hideT>60000)lockApp()});
 function csv(){
  let rows;
- if(tab.startsWith('B:')){rows=[['#','التاريخ','البيان','مدين','دائن','الرصيد']].concat(ledRows(tab.slice(2)).map((r,i)=>[i+1,r.x.date,r.x.text,r.x.debit||'',r.x.credit||'',r.b]))}
+ if(tab.startsWith('B:')){rows=[['#','التاريخ','اليوم','مضى (سنة)','شهر','يوم','البيان','مدين','دائن','الرصيد']].concat(ledRows(tab.slice(2)).map((r,i)=>{const e=elapsed(r.x.date);return[i+1,r.x.date,wday(r.x.date),e.y,e.m,e.d,r.x.text,r.x.debit||'',r.x.credit||'',r.b]}))}
  else if(tab==='G'&&!cur){rows=[['تاريخ الشراء','العيار','القطعة','الجرامات','التكلفة','تاريخ البيع','سعر البيع']].concat(G.lots.map(x=>[x.buy_date,x.karat,x.descr,x.grams,x.cost,x.sold_date||'',x.sold_price==null?'':x.sold_price]))}
  else if(cur){rows=[['#','التاريخ','البيان','مدين','دائن','الرصيد']].concat(withBal().filter(x=>x.e.party===cur).map((x,i)=>[i+1,x.e.date,x.e.text,x.e.debit||'',x.e.credit||'',x.b]))}
  else if(tab==='S'){rows=[['الاسم','عدد القيود','مدين','دائن','الرصيد']].concat(parties().map(p=>[p.name,p.n,p.d,p.c,p.d-p.c]))}
@@ -594,7 +664,7 @@ $('tL').onclick=()=>{tab='L';cur=null;render()};$('tS').onclick=()=>{tab='S';cur
 $('menu').onclick=e=>{const b=e.target.closest('[data-s]');if(b)goSection(b.dataset.s)};$('bMenu').onclick=()=>openMenu(!document.body.classList.contains('menu-open'));$('menuBg').onclick=()=>openMenu(false);
 $('bBack').onclick=()=>{cur=null;render()};$('q').oninput=render;addEventListener('resize',()=>{if(PIN)render()});
 $('bD').onclick=()=>openE(null,'d');$('bC').onclick=()=>openE(null,'c');
-$('bPrint').onclick=()=>print();$('bCsv').onclick=csv;
+$('bCsv').onclick=csv;
 $('chips').onclick=e=>{const c=e.target.closest('[data-n]');if(c){$('eParty').value=c.dataset.n;$('eD').focus()}};
 $('eSave').onclick=saveE;$('eCancel').onclick=closeE;$('eDel').onclick=delE;
 $('bSync').onclick=sync;$('bSet').onclick=()=>lockApp();
