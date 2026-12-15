@@ -51,19 +51,25 @@ function doPost(e) {
 }
 
 function backupDaily() {
-  var file = DriveApp.getFileById(SpreadsheetApp.getActiveSpreadsheet().getId());
-  var it = DriveApp.getFoldersByName('Debts Backup');
-  var folder = it.hasNext() ? it.next() : DriveApp.createFolder('Debts Backup');
-  file.makeCopy('Debts-' + Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy-MM-dd'), folder);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var file = DriveApp.getFileById(ss.getId());
+  var it = DriveApp.getFoldersByName('Mohamed Abbas Backup');
+  var folder = it.hasNext() ? it.next() : DriveApp.createFolder('Mohamed Abbas Backup');
+  var name = 'Backup-' + Utilities.formatDate(new Date(), 'Africa/Cairo', 'yyyy-MM-dd-HHmm');
+  file.makeCopy(name, folder);
   var files = [], fi = folder.getFiles();
   while (fi.hasNext()) files.push(fi.next());
   files.sort(function (a, b) { return b.getDateCreated() - a.getDateCreated(); });
   files.slice(30).forEach(function (f) { f.setTrashed(true); });
+  var log = ss.getSheetByName('BackupLog') || ss.insertSheet('BackupLog');
+  log.appendRow([new Date(), name, files.length > 30 ? 30 : files.length]);
 }
 
-function setupBackupTrigger() {
+// شغّل الدالة دي مرة واحدة بس: بتعمل النسخة اليومية لوحدها وبتاخد نسخة فورًا
+function setupBackup() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'backupDaily') ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('backupDaily').timeBased().everyDays(1).atHour(3).create();
+  backupDaily();
 }
