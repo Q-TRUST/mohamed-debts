@@ -104,6 +104,34 @@ label{display:block;font-size:13px;margin:11px 0 4px;color:var(--mut)}
 .hq{display:none}
 @media(max-width:1499px){.hw{display:none!important}}
 .gg .card{overflow:hidden}
+
+/* ===== gold polish ===== */
+.kpi em{display:block;font-style:normal;font-size:11.5px;color:var(--mut);margin-top:2px}
+.kpi div{box-shadow:0 1px 2px rgba(15,23,42,.05);border-radius:10px}
+.kpi .up,.kpi .dn{background:none;padding:0;font-size:inherit}
+.pl{display:inline-block;direction:ltr;padding:1px 9px;border-radius:999px;font-weight:700;font-size:.92em}
+.pl.up{background:#e6f4ea;color:#136c33}.pl.dn{background:#fde8e8;color:#a61b1b}
+.kb{display:inline-block;min-width:30px;padding:1px 8px;border-radius:999px;font-weight:700;font-size:12.5px;color:#fff;background:#8a6d1d}
+.kb.k24{background:#b8860b}.kb.k21{background:#6b7f99}.kb.k18{background:#8a6d1d}
+.gg .card{border:0;border-radius:12px;box-shadow:0 1px 3px rgba(15,23,42,.08),0 0 0 1px rgba(15,23,42,.04)}
+.gg .card h3{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--navy);padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid #e6ebf1}
+.gg .card h3 small{font-weight:normal;color:var(--mut);font-size:12px}
+.gg .grid{border-collapse:separate;border-spacing:0}
+.gg .grid th{background:#f1f4f8;color:#475569;font-weight:600;font-size:12.5px;border-bottom:1px solid #e2e8f0;border-left:0}
+.gg .grid td{border-left:0;border-bottom:1px solid #eef1f5;font-size:13.5px}
+.gg .grid tbody tr:nth-child(even){background:none}
+.gg .grid tbody tr[data-gl]:hover{background:#f3f7fc;cursor:pointer}
+.gg .grid tfoot td{background:#f1f4f8;border-top:2px solid var(--navy);color:var(--navy)}
+.gg .grid td.t{text-align:center;min-width:90px}
+.gg .lk{display:inline-block;padding:1px 10px;border-radius:999px;background:#e8eef6;font-size:12.5px}.gg .lk:hover{background:#d7e3f1}
+.kpi em span{direction:ltr;display:inline-block}
+.gg .pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.gg .pr label{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12.5px;margin-bottom:4px}
+.gg .pr input{width:100%;font-size:21px;font-weight:700;text-align:center;padding:9px 6px;border:1.5px solid #d3dbe6;border-radius:10px;background:#fbfcfd;color:var(--navy)}
+.gg .pr input:focus{outline:0;border-color:var(--navy);background:#fff}
+.gg .pr #gpSave{grid-column:1/-1;padding:10px;border-radius:10px}
+.gg .hint{text-align:center;margin:8px 0 0}
+.sold td{color:#7b8794}
 </style>
 </head>
 <body>
@@ -169,22 +197,22 @@ const key=e=>e.date+'|'+e.id;
 const cs=n=>matchMedia('(max-width:640px)').matches?n-1:n;
 const fd=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(2,4);
 
-function setKpi(a){const k=$('kpi');k.style.setProperty('--n',a.length);k.classList.toggle('k4',a.length===4);k.innerHTML=a.map(x=>`<div class="${x[2]}"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}
-const plx=x=>`<span class="${x>=0?'g':'r'}">${x>0?'+':''}${fmt(x)}</span>`;
+function setKpi(a){const k=$('kpi');k.style.setProperty('--n',a.length);k.classList.toggle('k4',a.length===4);k.innerHTML=a.map(x=>`<div class="${x[2]}"><small>${x[0]}</small><b>${x[1]}</b>${x[3]?`<em>${x[3]}</em>`:''}</div>`).join('')}
+const plx=x=>`<span class="pl ${x>=0?'up':'dn'}">${x>0?'+':''}${fmt(x)}</span>`;
 function latestPrice(k){const r=G.prices.filter(p=>p.karat===k).sort((a,b)=>b.price_date.localeCompare(a.price_date))[0];return r?+r.price:0}
 function renderGold(){
  const P={21:latestPrice(21),24:latestPrice(24),18:latestPrice(18)};
  const lots=G.lots.map(x=>({id:x.id,d:x.buy_date,k:+x.karat,g:+x.grams,t:x.descr,c:+x.cost,sd:x.sold_date||'',sp:x.sold_price==null?null:+x.sold_price}));
  const held=lots.filter(x=>!x.sd),sold=lots.filter(x=>x.sd);
  const cost=held.reduce((s,x)=>s+x.c,0),val=held.reduce((s,x)=>s+x.g*(P[x.k]||0),0),real=sold.reduce((s,x)=>s+(x.sp||0)-x.c,0);
- setKpi([['إجمالي ما دفعته (المتبقي)',fmt(cost),'n'],['القيمة الحالية',fmt(val),'d'],['ربح / خسارة غير محققة',plx(val-cost),'n'],['ربح محقق من البيع',plx(real),'n']]);
+ setKpi([['إجمالي ما دفعته',fmt(cost),'n','ثمن الذهب اللي معاك'],['القيمة الحالية',fmt(val),'d',fmt(held.reduce((s,x)=>s+x.g,0))+' جرام بسعر اليوم'],['ربح / خسارة غير محققة',plx(val-cost),val-cost>=0?'d':'c',cost?'<span>'+(val-cost>=0?'+':'')+fmt((val-cost)/cost*100)+'%</span> من التكلفة':''],['ربح محقق من البيع',plx(real),real>=0?'d':'c',sold.length+' قطعة اتباعت']]);
  const ks=[...new Set(held.map(x=>x.k))].sort();const tg=held.reduce((s,x)=>s+x.g,0);
  const hist={};G.prices.forEach(p=>{(hist[p.price_date]=hist[p.price_date]||{})[p.karat]=+p.price});
  $('sT').textContent='متابعة الذهب';$('sS').textContent='محمد عباس · تاريخ التقرير '+today();
- const c1=`<div class="card" style="margin:10px"><h3>سعر اليوم للجرام</h3><div class="pr">`+[24,21].concat(held.some(x=>x.k===18)?[18]:[]).map(k=>`<div><label>عيار ${k}</label><input class="gp" data-k="${k}" type="number" inputmode="decimal" step="any" value="${P[k]||''}"></div>`).join('')+`<button class="bt p" id="gpSave">حفظ الأسعار</button><button class="bt" id="gpNet">تحديث من الإنترنت</button></div><div class="hint" id="gpMsg"></div><div class="hint">${Object.keys(hist).sort().reverse()[0]?'آخر تحديث: '+Object.keys(hist).sort().reverse()[0]:'لسه ما اتسجلش سعر'}</div></div>`;
- const c2=`<div class="card" style="margin:10px"><h3>الأرصدة حسب العيار</h3><table class="grid" style="min-width:0"><thead><tr><th>العيار</th><th>الجرامات</th><th class="hq">سعر الجرام اليوم</th><th>التكلفة</th><th>القيمة</th><th>الربح</th></tr></thead><tbody>`+ks.map(k=>{const h=held.filter(x=>x.k===k),g=h.reduce((s,x)=>s+x.g,0),c=h.reduce((s,x)=>s+x.c,0),v=g*(P[k]||0);return `<tr><td><b>${k}</b></td><td class="n">${fmt(g)}</td><td class="n hq">${fmt(P[k]||0)}</td><td class="n">${fmt(c)}</td><td class="n">${fmt(v)}</td><td class="n">${plx(v-c)}</td></tr>`}).join('')+`</tbody><tfoot><tr><td>الإجمالي</td><td class="n">${fmt(tg)}</td><td class="hq"></td><td class="n">${fmt(cost)}</td><td class="n">${fmt(val)}</td><td class="n">${plx(val-cost)}</td></tr></tfoot></table></div>`;
- const c3=`<div class="card c3" style="margin:10px"><h3>قطع الذهب (${held.length})</h3><div class="scr" style="overflow:auto"><table class="grid" style="min-width:0"><thead><tr><th class="hm">#</th><th>التاريخ</th><th>العيار</th><th>القطعة</th><th>الجرامات</th><th class="hm hw">سعر الجرام وقت الشراء</th><th>التكلفة</th><th class="hm">القيمة اليوم</th><th>الربح / الخسارة</th><th></th></tr></thead><tbody>`+(held.map((x,i)=>`<tr data-gl="${x.id}"><td class="idx hm">${i+1}</td><td>${fd(x.d)}</td><td>${x.k}</td><td>${esc(x.t)}</td><td class="n">${fmt(x.g)}</td><td class="n hm hw">${fmt(x.c/x.g)}</td><td class="n">${fmt(x.c)}</td><td class="n hm">${fmt(x.g*(P[x.k]||0))}</td><td class="n">${plx(x.g*(P[x.k]||0)-x.c)}</td><td class="lk" data-sell="${x.id}">بيع</td></tr>`).join('')||'<tr><td colspan="10" class="empty">مفيش قطع. اضغط «+ شراء ذهب».</td></tr>')+`</tbody><tfoot><tr><td colspan="${cs(4)}">الإجمالي</td><td class="n">${fmt(tg)}</td><td class="hm hw"></td><td class="n">${fmt(cost)}</td><td class="n hm">${fmt(val)}</td><td class="n">${plx(val-cost)}</td><td></td></tr></tfoot></table></div></div>`;
- const c4=!sold.length?'':`<div class="card c4" style="margin:10px"><h3>المبيعات (الربح المحقق)</h3><div class="scr" style="overflow:auto"><table class="grid" style="min-width:0"><thead><tr><th>تاريخ البيع</th><th>العيار</th><th>القطعة</th><th>الجرامات</th><th>التكلفة</th><th>اتباعت بـ</th><th>الربح</th></tr></thead><tbody>`+sold.sort((a,b)=>a.sd.localeCompare(b.sd)).map(x=>`<tr class="sold" data-gl="${x.id}"><td>${fd(x.sd)}</td><td>${x.k}</td><td>${esc(x.t)}</td><td class="n">${fmt(x.g)}</td><td class="n">${fmt(x.c)}</td><td class="n">${fmt(x.sp||0)}</td><td class="n">${plx((x.sp||0)-x.c)}</td></tr>`).join('')+`</tbody><tfoot><tr><td colspan="3">الإجمالي</td><td class="n">${fmt(sold.reduce((s,x)=>s+x.g,0))}</td><td class="n">${fmt(sold.reduce((s,x)=>s+x.c,0))}</td><td class="n">${fmt(sold.reduce((s,x)=>s+(x.sp||0),0))}</td><td class="n">${plx(real)}</td></tr></tfoot></table></div></div>`;
+ const c1=`<div class="card" style="margin:10px"><h3>سعر الجرام اليوم <small>بالجنيه</small></h3><div class="pr">`+[24,21].concat(held.some(x=>x.k===18)?[18]:[]).map(k=>`<div><label><span class="kb k${k}">${k}</span> عيار ${k}</label><input class="gp" data-k="${k}" type="number" inputmode="decimal" step="any" value="${P[k]||''}"></div>`).join('')+`<button class="bt p" id="gpSave">حفظ الأسعار</button></div><div class="hint">${Object.keys(hist).sort().reverse()[0]?'آخر تحديث: '+Object.keys(hist).sort().reverse()[0]:'لسه ما اتسجلش سعر'}</div></div>`;
+ const c2=`<div class="card" style="margin:10px"><h3>الأرصدة حسب العيار</h3><table class="grid" style="min-width:0"><thead><tr><th>العيار</th><th>الجرامات</th><th class="hq">سعر الجرام اليوم</th><th>التكلفة</th><th>القيمة</th><th>الربح</th></tr></thead><tbody>`+ks.map(k=>{const h=held.filter(x=>x.k===k),g=h.reduce((s,x)=>s+x.g,0),c=h.reduce((s,x)=>s+x.c,0),v=g*(P[k]||0);return `<tr><td><span class="kb k${k}">${k}</span></td><td class="n">${fmt(g)}</td><td class="n hq">${fmt(P[k]||0)}</td><td class="n">${fmt(c)}</td><td class="n">${fmt(v)}</td><td class="n">${plx(v-c)}</td></tr>`}).join('')+`</tbody><tfoot><tr><td>الإجمالي</td><td class="n">${fmt(tg)}</td><td class="hq"></td><td class="n">${fmt(cost)}</td><td class="n">${fmt(val)}</td><td class="n">${plx(val-cost)}</td></tr></tfoot></table></div>`;
+ const c3=`<div class="card c3" style="margin:10px"><h3>قطع الذهب (${held.length})</h3><div class="scr" style="overflow:auto"><table class="grid" style="min-width:0"><thead><tr><th class="hm">#</th><th>التاريخ</th><th>العيار</th><th>القطعة</th><th>الجرامات</th><th class="hm hw">سعر الجرام وقت الشراء</th><th>التكلفة</th><th class="hm">القيمة اليوم</th><th>الربح / الخسارة</th><th></th></tr></thead><tbody>`+(held.map((x,i)=>`<tr data-gl="${x.id}"><td class="idx hm">${i+1}</td><td>${fd(x.d)}</td><td><span class="kb k${x.k}">${x.k}</span></td><td class="t">${esc(x.t)}</td><td class="n">${fmt(x.g)}</td><td class="n hm hw">${fmt(x.c/x.g)}</td><td class="n">${fmt(x.c)}</td><td class="n hm">${fmt(x.g*(P[x.k]||0))}</td><td class="n">${plx(x.g*(P[x.k]||0)-x.c)}</td><td class="lk" data-sell="${x.id}">بيع</td></tr>`).join('')||'<tr><td colspan="10" class="empty">مفيش قطع. اضغط «+ شراء ذهب».</td></tr>')+`</tbody><tfoot><tr><td colspan="${cs(4)}">الإجمالي</td><td class="n">${fmt(tg)}</td><td class="hm hw"></td><td class="n">${fmt(cost)}</td><td class="n hm">${fmt(val)}</td><td class="n">${plx(val-cost)}</td><td></td></tr></tfoot></table></div></div>`;
+ const c4=!sold.length?'':`<div class="card c4" style="margin:10px"><h3>المبيعات (الربح المحقق)</h3><div class="scr" style="overflow:auto"><table class="grid" style="min-width:0"><thead><tr><th>تاريخ البيع</th><th>العيار</th><th>القطعة</th><th>الجرامات</th><th>التكلفة</th><th>اتباعت بـ</th><th>الربح</th></tr></thead><tbody>`+sold.sort((a,b)=>a.sd.localeCompare(b.sd)).map(x=>`<tr class="sold" data-gl="${x.id}"><td>${fd(x.sd)}</td><td><span class="kb k${x.k}">${x.k}</span></td><td class="t">${esc(x.t)}</td><td class="n">${fmt(x.g)}</td><td class="n">${fmt(x.c)}</td><td class="n">${fmt(x.sp||0)}</td><td class="n">${plx((x.sp||0)-x.c)}</td></tr>`).join('')+`</tbody><tfoot><tr><td colspan="3">الإجمالي</td><td class="n">${fmt(sold.reduce((s,x)=>s+x.g,0))}</td><td class="n">${fmt(sold.reduce((s,x)=>s+x.c,0))}</td><td class="n">${fmt(sold.reduce((s,x)=>s+(x.sp||0),0))}</td><td class="n">${plx(real)}</td></tr></tfoot></table></div></div>`;
  const hd=Object.keys(hist).sort().reverse().slice(0,8);
  const c5=!hd.length?'':`<div class="card c5" style="margin:10px"><h3>تاريخ الأسعار</h3><div class="scr"><table class="grid" style="min-width:0"><thead><tr><th>التاريخ</th><th>عيار 24</th><th>عيار 21</th></tr></thead><tbody>`+hd.map(d=>`<tr><td>${fd(d)}</td><td class="n">${hist[d][24]?fmt(hist[d][24]):'-'}</td><td class="n">${hist[d][21]?fmt(hist[d][21]):'-'}</td></tr>`).join('')+`</tbody></table></div></div>`;
  const html=`<div class="gg"><div class="gl">${c1}${c2}${c5}</div><div class="gr">${c3}${c4}</div></div>`;
@@ -338,21 +366,9 @@ function savePrices(){
 $('view').onclick=e=>{
  if(tab==='G'&&!cur){
   if(e.target.id==='gpSave'){savePrices();return}
-  if(e.target.id==='gpNet'){netPrice();return}
   const s=e.target.closest('[data-sell]');if(s){openG(s.dataset.sell,true);return}
   const r=e.target.closest('tr[data-gl]');if(r)openG(r.dataset.gl);return}
  const r=e.target.closest('tr');if(!r)return;if(r.dataset.e)openE(r.dataset.e);else if(r.dataset.p){cur=r.dataset.p;render();scrollTo(0,0)}};
-async function netPrice(){
- const m=$('gpMsg');m.textContent='جاري التحديث...';
- try{
-  const [a,b]=await Promise.all([fetch('https://xaus.com/api/v1/spot').then(r=>r.json()),fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())]);
-  const g=+a.per_gram_usd,fx=+(b.rates&&b.rates.EGP);
-  if(!(g>0)||!(fx>0)||(a.data_state&&a.data_state.status==='unavailable'))throw 0;
-  const p24=Math.round(g*fx);
-  document.querySelectorAll('.gp').forEach(i=>{const k=+i.dataset.k;i.value=Math.round(p24*k/24)});
-  m.textContent='اتملت من السعر العالمي (تقريبي وقد يختلف عن سوق مصر). راجعها واضغط «حفظ الأسعار».';
- }catch(e){m.textContent='ما قدرتش أجيب السعر من الإنترنت دلوقتي. اكتب السعر بإيدك.'}
-}
 $('tG').onclick=()=>{tab='G';cur=null;render();scrollTo(0,0)};$('bGold').onclick=()=>openG();$('gSave').onclick=saveG;$('gCancel').onclick=()=>$('mGold').classList.remove('on');$('gDel').onclick=delG;
 $('tL').onclick=()=>{tab='L';cur=null;render()};$('tS').onclick=()=>{tab='S';cur=null;render()};
 $('bBack').onclick=()=>{cur=null;render()};$('q').oninput=render;addEventListener('resize',()=>{if(PIN)render()});
