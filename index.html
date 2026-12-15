@@ -91,18 +91,20 @@ label{display:block;font-size:13px;margin:10px 0 4px;color:#52606d}
  <button class="btn red" id="eDel" style="width:100%;display:none">حذف القيد</button>
 </div></div>
 
-<div class="modal" id="mSet"><div class="sheet">
- <h3 style="margin:0">الإعدادات</h3>
- <label>رابط المزامنة (Google Apps Script /exec)</label><input id="sUrl" placeholder="https://script.google.com/macros/s/.../exec">
- <div class="hint">البيانات بتتحفظ على الجهاز دايمًا، وبتتزامن مع الشيت لما يكون فيه نت.</div>
- <div class="row"><button class="btn" id="sSave">حفظ</button><button class="btn sec" id="sClose">إغلاق</button></div>
+<div class="modal" id="mLock"><div class="sheet">
+ <h3 style="margin:0" id="lTitle">الكود السري</h3>
+ <div class="hint" id="lMsg"></div>
+ <label>الكود السري</label><input id="lPin" type="password" autocomplete="off">
+ <div class="row"><button class="btn" id="lOk">دخول</button><button class="btn sec" id="lClose">إغلاق</button></div>
 </div></div>
 
 <script>
-const SCRIPT_URL=''; // يتحط هنا رابط /exec لو عايزه ثابت لكل الأجهزة
+const SB='https://yggtdcqgcvfkioxxqwja.supabase.co/rest/v1/rpc/',KEY='sb_publishable_l_HFKhwbNF3Zfu63_P4I6A_RMvA3d6m';
 const $=id=>document.getElementById(id),LS=localStorage;
 let E=JSON.parse(LS.dEntries||'[]'),Q=JSON.parse(LS.dQueue||'[]'),cur=null,editId=null,busy=false;
-const url=()=>SCRIPT_URL||LS.dUrl||'';
+const pin=()=>LS.dPin||'';
+async function rpc(fn,body){const r=await fetch(SB+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok){const t=await r.text();const e=new Error(t);e.bad=/bad pin/.test(t);throw e}return r.json()}
 const save=()=>{LS.dEntries=JSON.stringify(E);LS.dQueue=JSON.stringify(Q)};
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-US');
 const today=()=>new Date().toISOString().slice(0,10);
@@ -152,27 +154,47 @@ function delE(){
  cur&&E.some(x=>x.party===cur)?showParty(cur):back();sync();
 }
 async function sync(){
- const u=url();if(!u||busy)return;if(!navigator.onLine){$('st').textContent='⚠ أوفلاين'+(Q.length?` (${Q.length})`:'');return}
+ if(busy)return;
+ if(!pin()){if(navigator.onLine)openLock();else $('st').textContent='⚠ أوفلاين';return}
+ if(!navigator.onLine){$('st').textContent='⚠ أوفلاين'+(Q.length?` (${Q.length})`:'');return}
  busy=true;$('st').textContent='⏳';
  try{
   while(Q.length){
-   const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Q[0].a==='del'?{a:'del',id:Q[0].id}:{a:'up',e:Q[0].e})});
-   const j=await r.json();if(!j.ok)throw 0;Q.shift();save();
+   const o=Q[0];
+   await (o.a==='del'?rpc('md_del',{p:pin(),i:o.id}):rpc('md_upsert',{p:pin(),e:o.e}));
+   Q.shift();save();
   }
-  const j=await (await fetch(u)).json();
-  if(j.ok){E=j.entries;save();cur&&E.some(x=>x.party===cur)?showParty(cur):(cur?back():home())}
+  const rows=await rpc('md_list',{p:pin()});
+  E=rows.map(r=>({id:r.id,party:r.party,date:r.entry_date,text:r.statement,debit:+r.debit,credit:+r.credit}));save();
+  cur&&E.some(x=>x.party===cur)?showParty(cur):(cur?back():home());
   $('st').textContent='✓';
- }catch(e){$('st').textContent='⚠ لم تتم المزامنة'}
+ }catch(e){
+  if(e.bad){LS.removeItem('dPin');busy=false;openLock('الكود غير صحيح، اكتبه تاني');return}
+  $('st').textContent='⚠ لم تتم المزامنة';
+ }
  busy=false;
+}
+let hasPin=null;
+async function openLock(err){
+ $('lPin').value='';$('mLock').classList.add('on');
+ try{hasPin=await rpc('md_has_pin',{})}catch(e){hasPin=true}
+ $('lTitle').textContent=hasPin?'الكود السري':'اختار كود سري جديد';
+ $('lMsg').textContent=err||(hasPin?'اكتب الكود اللي اخترته قبل كده.':'اكتب كود من 6 حروف أو أرقام على الأقل. هتحتاجه مرة واحدة على كل جهاز، وماتنساهوش.');
+}
+async function lockOk(){
+ const p=$('lPin').value;if(p.length<6){$('lMsg').textContent='الكود لازم 6 حروف أو أرقام على الأقل';return}
+ try{
+  if(!hasPin){if(!(await rpc('md_set_pin',{p})))throw 0}
+  await rpc('md_list',{p});LS.dPin=p;$('mLock').classList.remove('on');sync();
+ }catch(e){$('lMsg').textContent='الكود غير صحيح'}
 }
 $('list').onclick=e=>{const c=e.target.closest('[data-p]');if(c)showParty(c.dataset.p)};
 $('rows').onclick=e=>{const a=e.target.closest('[data-e]');if(a){e.preventDefault();openE(a.dataset.e)}};
 $('q').oninput=home;$('bBack').onclick=back;$('bPrint').onclick=()=>print();
 $('bAdd').onclick=()=>openE(null,cur);$('bAddP').onclick=()=>openE(null,cur);
 $('eSave').onclick=saveE;$('eCancel').onclick=()=>$('mEntry').classList.remove('on');$('eDel').onclick=delE;
-$('bSync').onclick=sync;$('bSet').onclick=()=>{$('sUrl').value=LS.dUrl||'';$('mSet').classList.add('on')};
-$('sClose').onclick=()=>$('mSet').classList.remove('on');
-$('sSave').onclick=()=>{LS.dUrl=$('sUrl').value.trim();$('mSet').classList.remove('on');sync()};
+$('bSync').onclick=sync;$('bSet').onclick=()=>openLock();
+$('lClose').onclick=()=>$('mLock').classList.remove('on');$('lOk').onclick=lockOk;
 addEventListener('online',sync);setInterval(sync,60000);
 home();sync();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
