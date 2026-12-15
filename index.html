@@ -25,6 +25,7 @@ main{max-width:640px;margin:-52px auto 0;padding:0 14px 150px}
 .sc{border-radius:18px;padding:14px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .sc small{color:var(--mut);font-size:14px}.sc b{display:block;font-size:26px;margin-top:2px}
 .sc.g b{color:var(--g)}.sc.r b{color:var(--r)}
+.net{text-align:center;margin-top:10px;font-size:16px;color:var(--mut)}.net b{font-size:19px}
 .search{width:100%;margin:14px 0 8px;padding:15px 16px;border:0;border-radius:16px;font:inherit;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .pc{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:14px;margin-top:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
 .av{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;flex:none}
@@ -58,12 +59,12 @@ input:focus{outline:0;border-color:var(--t)}
 #eAmt{font-size:32px;font-weight:bold;text-align:center}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips span{background:#eef1f4;border-radius:20px;padding:7px 13px;font-size:14px;cursor:pointer}
 .hint{font-size:13px;color:var(--mut);margin:6px 0}
-.pt{display:none}.stmt-head{display:none}
+.pt{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);font-size:16px;margin-top:6px}.pt th{background:#eef1f4;padding:11px 8px;font-size:14px;color:var(--mut);text-align:right}.pt td{padding:12px 8px;border-top:1px solid #eef1f4;text-align:right}.pt td.n{direction:ltr;text-align:left;white-space:nowrap}.pt tr[data-e]{cursor:pointer}.pt td small{display:block;color:var(--mut);font-size:12px}.pt tfoot td,.pt tr.tot td{font-weight:bold;background:#f7f9fa}.stmt-head{display:none}
 @media print{
  .top,.dock,.noprint,#home,.modal,#plist{display:none!important}
  body{background:#fff;font-size:14px}main{margin:0;max-width:none;padding:0}
  .stmt-head{display:block;text-align:center;margin-bottom:12px}
- .hero{box-shadow:none;padding:0 0 10px}.pt{display:table;width:100%;border-collapse:collapse}
+ .hero{box-shadow:none;padding:0 0 10px}.pt{box-shadow:none;border-radius:0}
  .pt th,.pt td{border:1px solid #bbb;padding:6px;text-align:right}.pt th{background:#eee}.pt td.n{direction:ltr;text-align:left}
 }
 </style>
@@ -73,9 +74,10 @@ input:focus{outline:0;border-color:var(--t)}
 <main>
  <section id="home">
   <div class="sum">
-   <div class="sc g"><small>ليّ عند الناس</small><b id="tIn">0</b></div>
-   <div class="sc r"><small>عليّ للناس</small><b id="tOut">0</b></div>
+   <div class="sc g"><small>إجمالي مدين</small><b id="tIn">0</b></div>
+   <div class="sc r"><small>إجمالي دائن</small><b id="tOut">0</b></div>
   </div>
+  <div class="net" id="net"></div>
   <input class="search" id="q" placeholder="🔍  دوّر على اسم">
   <div id="list"></div>
  </section>
@@ -84,22 +86,21 @@ input:focus{outline:0;border-color:var(--t)}
   <div class="stmt-head"><h2 style="margin:0">كشف حساب</h2><div>محمد عباس</div></div>
   <div class="hero"><h2 id="pName"></h2><div class="big" id="pBal"></div><div class="hint" id="pRange"></div></div>
   <div class="row2 noprint"><button class="bt s" id="bPrint">🖨 كشف حساب PDF</button></div>
-  <div id="plist"></div>
-  <table class="pt"><thead><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody id="rows"></tbody></table>
+    <table class="pt"><thead><tr><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody id="rows"></tbody></table>
  </section>
 </main>
 <div class="dock noprint" id="dock">
- <button class="bt g" id="bLend">➕ سلّفت<small>ليّ عنده</small></button>
- <button class="bt r" id="bBorrow">➖ استلفت<small>عليّ له</small></button>
+ <button class="bt g" id="bLend">+ مدين</button>
+ <button class="bt r" id="bBorrow">+ دائن</button>
 </div>
 
 <div class="modal" id="mEntry"><div class="sheet">
  <h3 id="eTitle">قيد جديد</h3>
- <div class="seg"><button id="tD" class="g">سلّفته · ليّ عنده</button><button id="tC" class="r">استلفت منه · عليّ له</button></div>
+ <div class="seg"><button id="tD" class="g">مدين</button><button id="tC" class="r">دائن</button></div>
  <label>الاسم</label><input id="eParty" list="dl" autocomplete="off" placeholder="اسم الشخص أو الشركة"><datalist id="dl"></datalist>
  <div class="chips" id="chips"></div>
  <label>المبلغ</label><input id="eAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
- <label>البيان (اختياري)</label><input id="eText" placeholder="مثلًا: سلفة، بضاعة، سداد">
+ <label>البيان</label><input id="eText" placeholder="اكتب البيان">
  <label>التاريخ</label><input id="eDate" type="date">
  <div style="display:flex;gap:10px;margin-top:16px"><button class="bt t" id="eSave" style="flex:2">حفظ</button><button class="bt s" id="eCancel">إلغاء</button></div>
  <button class="bt s" id="eDel" style="width:100%;margin-top:10px;display:none;color:var(--r)">🗑 حذف القيد</button>
@@ -125,27 +126,26 @@ const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function parties(){const m={};E.forEach(e=>{const p=m[e.party]||(m[e.party]={name:e.party,d:0,c:0,last:''});p.d+=e.debit;p.c+=e.credit;if(e.date>p.last)p.last=e.date});return Object.values(m)}
-function balHtml(b){return b>0?`<b class="g">${fmt(b)}</b><span class="g">ليك</span>`:b<0?`<b class="r">${fmt(-b)}</b><span class="r">عليك</span>`:`<b>0</b><span>خالص</span>`}
+function balHtml(b){return b>0?`<b class="g">${fmt(b)}</b><span class="g">مدين</span>`:b<0?`<b class="r">${fmt(-b)}</b><span class="r">دائن</span>`:`<b>0</b><span>متزن</span>`}
 function home(){
- const ps=parties(),q=$('q').value.trim();let ti=0,to=0;
- ps.forEach(p=>{const b=p.d-p.c;b>=0?ti+=b:to-=b});
- $('tIn').textContent=fmt(ti);$('tOut').textContent=fmt(to);
+ const ps=parties(),q=$('q').value.trim();let td=0,tc=0;
+ ps.forEach(p=>{td+=p.d;tc+=p.c});
+ $('tIn').textContent=fmt(td);$('tOut').textContent=fmt(tc);
+ const nb=td-tc;$('net').innerHTML=nb>0?`الرصيد: <b class="g">${fmt(nb)} مدين</b>`:nb<0?`الرصيد: <b class="r">${fmt(-nb)} دائن</b>`:'الرصيد: <b>0</b>';
  $('list').innerHTML=ps.filter(p=>p.name.includes(q)).sort((a,b)=>(b.last||'').localeCompare(a.last||'')).map(p=>{const b=p.d-p.c;
-  return `<div class="pc" data-p="${esc(p.name)}"><div class="av ${b>0?'g':b<0?'r':'z'}">${esc(p.name.trim().charAt(0))}</div><div class="nm"><b>${esc(p.name)}</b><span>آخر حركة ${p.last}</span></div><div class="bal">${balHtml(b)}</div></div>`}).join('')
-  ||'<div class="empty">لسه مفيش حد.<br>اضغط «سلّفت» أو «استلفت» تحت وسجّل أول قيد.</div>';
+  return `<div class="pc" data-p="${esc(p.name)}"><div class="av ${b>0?'g':b<0?'r':'z'}">${esc(p.name.trim().charAt(0))}</div><div class="nm"><b>${esc(p.name)}</b><span>مدين ${fmt(p.d)} · دائن ${fmt(p.c)}</span></div><div class="bal">${balHtml(b)}</div></div>`}).join('')
+  ||'<div class="empty">لسه مفيش قيود.<br>اضغط «+ مدين» أو «+ دائن» تحت وسجّل أول قيد.</div>';
  $('dl').innerHTML=ps.map(p=>`<option value="${esc(p.name)}">`).join('');
 }
 function showParty(name){
  cur=name;$('home').style.display='none';$('party').style.display='block';
  const L=E.filter(e=>e.party===name).sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)));
  let b=0;const bal=[];L.forEach(e=>{b+=e.debit-e.credit;bal.push(b)});
- $('plist').innerHTML=L.map((e,i)=>({e,b:bal[i]})).reverse().map(({e,b})=>{const out=e.debit>0;
-  return `<div class="tx" data-e="${e.id}"><div class="d"><b>${esc(e.text||(out?'سلّفته':'استلفت منه'))}</b><span>${e.date}</span></div><div class="a"><b class="${out?'g':'r'}">${out?'+':'−'}${fmt(e.debit||e.credit)}</b><span>الرصيد ${fmt(b)}</span></div></div>`}).join('');
  const sd=L.reduce((s,e)=>s+e.debit,0),sc=L.reduce((s,e)=>s+e.credit,0);
- $('rows').innerHTML=L.map((e,i)=>`<tr><td>${e.date}</td><td>${esc(e.text)}</td><td class="n">${e.debit?fmt(e.debit):''}</td><td class="n">${e.credit?fmt(e.credit):''}</td><td class="n">${fmt(bal[i])}</td></tr>`).join('')+`<tr style="font-weight:bold"><td colspan="2">الإجمالي</td><td class="n">${fmt(sd)}</td><td class="n">${fmt(sc)}</td><td class="n">${fmt(sd-sc)}</td></tr>`;
- $('pName').textContent=name;
- $('pBal').innerHTML=sd-sc>0?`<span class="g">ليك ${fmt(sd-sc)}</span>`:sd-sc<0?`<span class="r">عليك ${fmt(sc-sd)}</span>`:'خالص ✓';
- $('pRange').textContent=L.length?`من ${L[0].date} إلى ${L[L.length-1].date} · تاريخ الكشف ${today()}`:'';
+ const bl=x=>x>0?`<span class="g">${fmt(x)} مدين</span>`:x<0?`<span class="r">${fmt(-x)} دائن</span>`:'0';
+ $('rows').innerHTML=L.map((e,i)=>`<tr data-e="${e.id}"><td>${esc(e.text||'-')}<small>${e.date}</small></td><td class="n g">${e.debit?fmt(e.debit):''}</td><td class="n r">${e.credit?fmt(e.credit):''}</td><td class="n">${bl(bal[i])}</td></tr>`).join('')+`<tr class="tot"><td>الإجمالي</td><td class="n">${fmt(sd)}</td><td class="n">${fmt(sc)}</td><td class="n">${bl(sd-sc)}</td></tr>`;
+ $('pName').textContent=name;$('pBal').innerHTML=bl(sd-sc);
+ $('pRange').textContent=L.length?`من ${L[0].date} إلى ${L[L.length-1].date}`:'';
  scrollTo(0,0);
 }
 function back(){cur=null;$('party').style.display='none';$('home').style.display='block';home()}
@@ -211,7 +211,7 @@ async function lockOk(){
  }catch(e){$('lMsg').textContent='الكود غير صحيح'}
 }
 $('list').onclick=e=>{const c=e.target.closest('[data-p]');if(c)showParty(c.dataset.p)};
-$('plist').onclick=e=>{const a=e.target.closest('[data-e]');if(a)openE(a.dataset.e)};
+$('rows').onclick=e=>{const a=e.target.closest('[data-e]');if(a)openE(a.dataset.e)};
 $('chips').onclick=e=>{const c=e.target.closest('[data-n]');if(c){$('eParty').value=c.dataset.n;$('eAmt').focus()}};
 $('q').oninput=home;$('bBack').onclick=back;$('bPrint').onclick=()=>print();
 $('bLend').onclick=()=>openE(null,cur,'d');$('bBorrow').onclick=()=>openE(null,cur,'c');
