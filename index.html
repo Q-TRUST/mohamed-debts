@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دفتر الديون</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الديون">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f6f8;color:#1f2933}
+header{background:#0f766e;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;flex:1}header small{display:block;font-weight:normal;opacity:.85;font-size:12px}
+header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:8px 10px;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:14px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sum .card b{display:block;font-size:20px;margin-top:4px}
+.pos{color:#15803d}.neg{color:#b91c1c}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd2d9;border-radius:8px;font:inherit;background:#fff}
+.btn{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:bold;cursor:pointer}
+.btn.sec{background:#e4e7eb;color:#1f2933}.btn.red{background:#b91c1c}
+.row{display:flex;gap:8px;margin:10px 0}.row>*{flex:1}
+.party{display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:8px}
+.party span{font-size:12px;color:#616e7c;display:block}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+th,td{border:1px solid #d9dee3;padding:7px;text-align:right}th{background:#eef1f4}
+td.n{text-align:left;direction:ltr;white-space:nowrap}
+.fab{position:fixed;bottom:18px;left:18px;width:58px;height:58px;border-radius:50%;font-size:30px;padding:0;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.modal.on{display:flex}.sheet{background:#fff;width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:16px;max-height:92vh;overflow:auto}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#52606d}
+#st{font-size:12px;opacity:.9}
+.hint{font-size:12px;color:#616e7c;margin:6px 0}
+.stmt-head{display:none}
+@media print{
+ header,.fab,.noprint,#home,.modal{display:none!important}
+ body{background:#fff}main{max-width:none;padding:0}
+ .stmt-head{display:block;text-align:center;margin-bottom:10px}
+ #party{display:block!important}.fab{display:none!important}.card{box-shadow:none;padding:0}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>دفتر الديون<small>محمد عباس</small></h1>
+ <span id="st"></span>
+ <button id="bSync" title="تحديث">🔄</button>
+ <button id="bSet" title="إعدادات">⚙</button>
+</header>
+<main>
+ <section id="home">
+  <div class="sum">
+   <div class="card">إجمالي المدينين لي<b class="pos" id="tIn">0</b></div>
+   <div class="card">إجمالي الدائنين (عليّ)<b class="neg" id="tOut">0</b></div>
+  </div>
+  <input id="q" placeholder="🔍 ابحث باسم الطرف">
+  <div id="list" style="margin-top:10px"></div>
+ </section>
+ <section id="party" style="display:none">
+  <div class="row noprint">
+   <button class="btn sec" id="bBack">→ رجوع</button>
+   <button class="btn" id="bAddP">+ قيد</button>
+   <button class="btn sec" id="bPrint">🖨 طباعة / PDF</button>
+  </div>
+  <div class="stmt-head"><h2 style="margin:0">كشف حساب</h2><div>محمد عباس</div></div>
+  <div class="card">
+   <h2 id="pName" style="margin:0 0 4px"></h2>
+   <div id="pRange" class="hint"></div>
+   <div id="pBal" style="font-size:18px;font-weight:bold;margin-bottom:10px"></div>
+   <table><thead><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th><th class="noprint"></th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+ </section>
+</main>
+<button class="btn fab" id="bAdd">+</button>
+
+<div class="modal" id="mEntry"><div class="sheet">
+ <h3 id="eTitle" style="margin:0">قيد جديد</h3>
+ <label>اسم الطرف</label><input id="eParty" list="dl" autocomplete="off"><datalist id="dl"></datalist>
+ <label>التاريخ</label><input id="eDate" type="date">
+ <label>البيان</label><input id="eText">
+ <label>النوع</label>
+ <select id="eType"><option value="d">مدين: الطرف عليه لي (أنا سلّفته / ليّ عنده)</option><option value="c">دائن: أنا عليّ له (استلمت منه / له عندي)</option></select>
+ <label>المبلغ</label><input id="eAmt" type="number" inputmode="decimal" min="0" step="any">
+ <div class="row"><button class="btn" id="eSave">حفظ</button><button class="btn sec" id="eCancel">إلغاء</button></div>
+ <button class="btn red" id="eDel" style="width:100%;display:none">حذف القيد</button>
+</div></div>
+
+<div class="modal" id="mSet"><div class="sheet">
+ <h3 style="margin:0">الإعدادات</h3>
+ <label>رابط المزامنة (Google Apps Script /exec)</label><input id="sUrl" placeholder="https://script.google.com/macros/s/.../exec">
+ <div class="hint">البيانات بتتحفظ على الجهاز دايمًا، وبتتزامن مع الشيت لما يكون فيه نت.</div>
+ <div class="row"><button class="btn" id="sSave">حفظ</button><button class="btn sec" id="sClose">إغلاق</button></div>
+</div></div>
+
+<script>
+const SCRIPT_URL=''; // يتحط هنا رابط /exec لو عايزه ثابت لكل الأجهزة
+const $=id=>document.getElementById(id),LS=localStorage;
+let E=JSON.parse(LS.dEntries||'[]'),Q=JSON.parse(LS.dQueue||'[]'),cur=null,editId=null,busy=false;
+const url=()=>SCRIPT_URL||LS.dUrl||'';
+const save=()=>{LS.dEntries=JSON.stringify(E);LS.dQueue=JSON.stringify(Q)};
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-US');
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function parties(){const m={};E.forEach(e=>{const p=m[e.party]||(m[e.party]={name:e.party,d:0,c:0,last:''});p.d+=e.debit;p.c+=e.credit;if(e.date>p.last)p.last=e.date});return Object.values(m)}
+function balTxt(b){return b>=0?`<span class="pos">مدين لي ${fmt(b)}</span>`:`<span class="neg">دائن له ${fmt(-b)}</span>`}
+function home(){
+ const ps=parties(),q=$('q').value.trim();let ti=0,to=0;
+ ps.forEach(p=>{const b=p.d-p.c;b>=0?ti+=b:to-=b});
+ $('tIn').textContent=fmt(ti);$('tOut').textContent=fmt(to);
+ $('list').innerHTML=ps.filter(p=>p.name.includes(q)).sort((a,b)=>Math.abs(b.d-b.c)-Math.abs(a.d-a.c)).map(p=>
+  `<div class="card party" data-p="${esc(p.name)}"><div><b>${esc(p.name)}</b><span>آخر حركة ${p.last}</span></div><div>${balTxt(p.d-p.c)}</div></div>`).join('')||'<div class="hint">مفيش أطراف لسه. اضغط + لإضافة أول قيد.</div>';
+ $('dl').innerHTML=ps.map(p=>`<option value="${esc(p.name)}">`).join('');
+}
+function showParty(name){
+ cur=name;$('home').style.display='none';$('party').style.display='block';
+ const L=E.filter(e=>e.party===name).sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)));
+ let b=0;$('rows').innerHTML=L.map(e=>{b+=e.debit-e.credit;
+  return `<tr><td style="white-space:nowrap">${e.date}</td><td>${esc(e.text)}</td><td class="n">${e.debit?fmt(e.debit):''}</td><td class="n">${e.credit?fmt(e.credit):''}</td><td class="n">${fmt(b)}</td><td class="noprint"><a href="#" data-e="${e.id}">✏</a></td></tr>`}).join('');
+ const sd=L.reduce((s,e)=>s+e.debit,0),sc=L.reduce((s,e)=>s+e.credit,0);
+ $('rows').innerHTML+=`<tr style="font-weight:bold"><td colspan="2">الإجمالي</td><td class="n">${fmt(sd)}</td><td class="n">${fmt(sc)}</td><td class="n">${fmt(sd-sc)}</td><td class="noprint"></td></tr>`;
+ $('pName').textContent=name;$('pRange').textContent=L.length?`من ${L[0].date} إلى ${L[L.length-1].date} · تاريخ الطباعة ${today()}`:'';
+ $('pBal').innerHTML='الرصيد النهائي: '+balTxt(sd-sc);scrollTo(0,0);
+}
+function back(){cur=null;$('party').style.display='none';$('home').style.display='block';home()}
+function openE(id,party){
+ editId=id||null;const e=id?E.find(x=>x.id===id):null;
+ $('eTitle').textContent=e?'تعديل قيد':'قيد جديد';
+ $('eParty').value=e?e.party:(party||'');$('eDate').value=e?e.date:today();$('eText').value=e?e.text:'';
+ $('eType').value=e&&e.credit?'c':'d';$('eAmt').value=e?(e.debit||e.credit):'';
+ $('eDel').style.display=e?'block':'none';$('mEntry').classList.add('on');
+}
+function saveE(){
+ const party=$('eParty').value.trim(),amt=parseFloat($('eAmt').value);
+ if(!party||!(amt>0)){alert('اكتب اسم الطرف والمبلغ');return}
+ const e={id:editId||(Date.now().toString(36)+Math.random().toString(36).slice(2,5)),party,date:$('eDate').value||today(),text:$('eText').value.trim(),
+  debit:$('eType').value==='d'?amt:0,credit:$('eType').value==='c'?amt:0};
+ const i=E.findIndex(x=>x.id===e.id);i>=0?E[i]=e:E.push(e);
+ Q=Q.filter(o=>!(o.a==='up'&&o.e.id===e.id));Q.push({a:'up',e});save();
+ $('mEntry').classList.remove('on');cur?showParty(party):home();if(cur&&party!==cur)back();sync();
+}
+function delE(){
+ if(!confirm('تأكيد حذف القيد؟'))return;
+ E=E.filter(x=>x.id!==editId);Q=Q.filter(o=>!(o.a==='up'&&o.e.id===editId));Q.push({a:'del',id:editId});save();
+ $('mEntry').classList.remove('on');
+ cur&&E.some(x=>x.party===cur)?showParty(cur):back();sync();
+}
+async function sync(){
+ const u=url();if(!u||busy)return;if(!navigator.onLine){$('st').textContent='⚠ أوفلاين'+(Q.length?` (${Q.length})`:'');return}
+ busy=true;$('st').textContent='⏳';
+ try{
+  while(Q.length){
+   const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Q[0].a==='del'?{a:'del',id:Q[0].id}:{a:'up',e:Q[0].e})});
+   const j=await r.json();if(!j.ok)throw 0;Q.shift();save();
+  }
+  const j=await (await fetch(u)).json();
+  if(j.ok){E=j.entries;save();cur&&E.some(x=>x.party===cur)?showParty(cur):(cur?back():home())}
+  $('st').textContent='✓';
+ }catch(e){$('st').textContent='⚠ لم تتم المزامنة'}
+ busy=false;
+}
+$('list').onclick=e=>{const c=e.target.closest('[data-p]');if(c)showParty(c.dataset.p)};
+$('rows').onclick=e=>{const a=e.target.closest('[data-e]');if(a){e.preventDefault();openE(a.dataset.e)}};
+$('q').oninput=home;$('bBack').onclick=back;$('bPrint').onclick=()=>print();
+$('bAdd').onclick=()=>openE(null,cur);$('bAddP').onclick=()=>openE(null,cur);
+$('eSave').onclick=saveE;$('eCancel').onclick=()=>$('mEntry').classList.remove('on');$('eDel').onclick=delE;
+$('bSync').onclick=sync;$('bSet').onclick=()=>{$('sUrl').value=LS.dUrl||'';$('mSet').classList.add('on')};
+$('sClose').onclick=()=>$('mSet').classList.remove('on');
+$('sSave').onclick=()=>{LS.dUrl=$('sUrl').value.trim();$('mSet').classList.remove('on');sync()};
+addEventListener('online',sync);setInterval(sync,60000);
+home();sync();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
