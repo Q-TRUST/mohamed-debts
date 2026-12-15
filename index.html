@@ -190,7 +190,7 @@ label{display:block;font-size:13px;margin:11px 0 4px;color:var(--mut)}
 .sold td{color:#8a97a8!important}
 .gc{align-items:start}.gc.one{grid-template-columns:1fr}
 .gc .card{margin:0!important}
-.gg .scr{max-height:calc(100vh - 470px);overflow:auto}
+.gg .scr{max-height:calc(100vh - 505px);overflow:auto}
 @media(min-width:900px){.gg{height:auto!important}.gc .card{display:block}}
 @media(max-width:899px){.gm{grid-template-columns:1fr}.gg .scr{max-height:none}.kh{flex-wrap:wrap}.ks{grid-template-columns:1fr 1fr}}
 
@@ -208,6 +208,8 @@ label{display:block;font-size:13px;margin:11px 0 4px;color:var(--mut)}
 @media(min-width:900px){.gc{align-items:stretch!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important}.gc.one{grid-template-columns:1fr!important}}
 .c4 .grid th,.c4 .grid td{padding:12px 6px}.c4 .grid td{font-size:14.5px}
 @media(max-width:1499px){.c4 .grid th,.c4 .grid td{padding:12px 4px;font-size:13.5px}.c4 .kb{margin-left:3px}}
+.lu{font-size:14px;color:#2f7d4f;background:#eaf6ee;border-radius:8px;padding:7px 12px;text-align:center;margin-top:-2px}
+.lu b{font-weight:700}.lu.old{color:#9a5b00;background:#fff4e0}
 </style>
 </head>
 <body>
@@ -217,7 +219,7 @@ label{display:block;font-size:13px;margin:11px 0 4px;color:var(--mut)}
  <div class="tools">
   <div class="tabs"><button id="tL" class="on">القيود</button><button id="tS">الأرصدة</button><button id="tG">الذهب</button></div><div class="tr">
   <input id="q" class="dbonly" placeholder="بحث بالاسم أو البيان">
-  <button class="bt g dbonly" id="bD">+ مدين</button><button class="bt r dbonly" id="bC">+ دائن</button><button class="bt g gonly" id="bGold">+ شراء ذهب</button>
+  <button class="bt g dbonly" id="bD">+ مدين</button><button class="bt r dbonly" id="bC">+ دائن</button><button class="bt g gonly" id="bGold">+ شراء ذهب</button><button class="bt gonly" id="bHist">تاريخ الأسعار</button>
   <button class="bt" id="bCsv">تصدير Excel</button><button class="bt" id="bPrint">طباعة / PDF</button>
  </div></div>
  <div id="bar" class="tools" style="display:none"><button class="bt" id="bBack">→ كل الأسماء</button><b id="bName" style="flex:1;text-align:center"></b></div>
@@ -246,6 +248,8 @@ label{display:block;font-size:13px;margin:11px 0 4px;color:var(--mut)}
  <div class="acts"><button class="bt p" id="gSave" style="flex:2">حفظ</button><button class="bt" id="gCancel">إلغاء</button></div>
  <button class="bt" id="gDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف القطعة</button>
 </div></div>
+
+<div class="modal" id="mHist"><div class="sheet"><h3>تاريخ الأسعار</h3><div id="hB" style="max-height:60vh;overflow:auto"></div><div class="acts"><button class="bt p" id="hClose">إغلاق</button></div></div></div>
 
 <div class="modal" id="mAsk" style="z-index:40"><div class="sheet">
  <h3 id="aT"></h3><div id="aB" style="line-height:1.9;margin:8px 0"></div>
@@ -291,10 +295,11 @@ function renderGold(){
  const hist={};G.prices.forEach(p=>{(hist[p.price_date]=hist[p.price_date]||{})[p.karat]=+p.price});
  $('sT').textContent='متابعة الذهب';$('sS').textContent='محمد عباس · تاريخ التقرير '+today();
  const kar=[24,21].concat(held.some(x=>x.k===18)?[18]:[]);
- const lastD=Object.keys(hist).sort().reverse()[0];
+ const lastOf=k=>{const r=G.prices.filter(p=>p.karat===k).map(p=>p.price_date).sort().reverse()[0];return r||''};
+ const ago=d=>Math.round((new Date(today())-new Date(d))/864e5);
  const c1=kar.map(k=>{const hh=held.filter(x=>x.k===k),g=hh.reduce((s,x)=>s+x.g,0),c=hh.reduce((s,x)=>s+x.c,0),v=g*(P[k]||0);
-  return `<div class="kc k${k}"><div class="kh"><span class="kb k${k}">${k}</span><b>عيار ${k}</b><div class="kp"><input class="gp" data-k="${k}" type="number" inputmode="decimal" step="any" value="${P[k]||''}" aria-label="سعر الجرام عيار ${k}"><span>سعر الجرام اليوم</span></div><button class="bt gpSave">حفظ السعر</button></div>
-  <div class="ks"><div><small>الجرامات</small><b>${fmt(g)}</b></div><div><small>التكلفة</small><b>${fmt(c)}</b></div><div><small>القيمة الحالية</small><b>${fmt(v)}</b></div><div><small>الربح / الخسارة</small><b>${plx(v-c)}</b></div></div>${lastD?`<div class="lu">آخر تحديث للسعر ${fd(lastD)}</div>`:''}</div>`}).join('');
+  return `<div class="kc k${k}"><div class="kh"><span class="kb k${k}">${k}</span><b>عيار ${k}</b><div class="kp"><input class="gp" data-k="${k}" type="number" inputmode="decimal" step="any" value="${P[k]||''}" aria-label="سعر الجرام عيار ${k}"><span>سعر الجرام</span></div><button class="bt gpSave">حفظ السعر</button></div>
+  <div class="ks"><div><small>الجرامات</small><b>${fmt(g)}</b></div><div><small>التكلفة</small><b>${fmt(c)}</b></div><div><small>القيمة الحالية</small><b>${fmt(v)}</b></div><div><small>الربح / الخسارة</small><b>${plx(v-c)}</b></div></div>${(()=>{const d=lastOf(k);if(!d)return '<div class="lu old">⚠ لسه ما اتسجلش سعر</div>';const n=ago(d);return `<div class="lu${n>0?' old':''}"><b>آخر تحديث للسعر: ${fd(d)}</b> ${n===0?'(النهاردة)':n===1?'(من يوم)':'(من '+n+' يوم، حدّثه)'}</div>`})()}</div>`}).join('');
  const nm=x=>`<span class="kb k${x.k}">${x.k}</span> `+esc(x.t||'قطعة ذهب');
  const c3=`<div class="card c3"><h3>قطع الذهب <span>${held.length}</span></h3><div class="scr"><table class="grid"><thead><tr><th>التاريخ</th><th>القطعة</th><th>الجرامات</th><th>التكلفة</th><th class="hm">القيمة اليوم</th><th>الربح / الخسارة</th><th></th></tr></thead><tbody>`+(held.map(x=>`<tr data-gl="${x.id}"><td>${fd(x.d)}</td><td class="t">${nm(x)}</td><td class="n">${fmt(x.g)}</td><td class="n">${fmt(x.c)}</td><td class="n hm">${fmt(x.g*(P[x.k]||0))}</td><td class="n">${plx(x.g*(P[x.k]||0)-x.c)}</td><td><span class="lk" data-sell="${x.id}">بيع</span></td></tr>`).join('')||'<tr><td colspan="7" class="empty">مفيش قطع. اضغط «+ شراء ذهب».</td></tr>')+`</tbody><tfoot><tr><td colspan="2">الإجمالي</td><td class="n">${fmt(tg)}</td><td class="n">${fmt(cost)}</td><td class="n hm">${fmt(val)}</td><td class="n">${plx(val-cost)}</td><td></td></tr></tfoot></table></div></div>`;
  const c4=!sold.length?'':`<div class="card c4"><h3>المبيعات <span>${sold.length}</span></h3><div class="scr"><table class="grid"><thead><tr><th>التاريخ</th><th>القطعة</th><th>الجرامات</th><th class="hw">التكلفة</th><th>اتباعت بـ</th><th>الربح</th></tr></thead><tbody>`+sold.sort((a,b)=>a.sd.localeCompare(b.sd)).map(x=>`<tr class="sold" data-gl="${x.id}"><td>${fd(x.sd)}</td><td class="t">${nm(x)}</td><td class="n">${fmt(x.g)}</td><td class="n hw">${fmt(x.c)}</td><td class="n">${fmt(x.sp||0)}</td><td class="n">${plx((x.sp||0)-x.c)}</td></tr>`).join('')+`</tbody><tfoot><tr><td colspan="2">الإجمالي</td><td class="n">${fmt(sold.reduce((s,x)=>s+x.g,0))}</td><td class="n hw">${fmt(sold.reduce((s,x)=>s+x.c,0))}</td><td class="n">${fmt(sold.reduce((s,x)=>s+(x.sp||0),0))}</td><td class="n">${plx(real)}</td></tr></tfoot></table></div></div>`;
@@ -470,6 +475,9 @@ $('view').onclick=e=>{
   const s=e.target.closest('[data-sell]');if(s){openG(s.dataset.sell,true);return}
   const r=e.target.closest('tr[data-gl]');if(r)openG(r.dataset.gl);return}
  const r=e.target.closest('tr');if(!r)return;if(r.dataset.e)openE(r.dataset.e);else if(r.dataset.p){cur=r.dataset.p;render();scrollTo(0,0)}};
+$('bHist').onclick=()=>{const hist={};G.prices.forEach(p=>{(hist[p.price_date]=hist[p.price_date]||{})[p.karat]=+p.price});const ds=Object.keys(hist).sort().reverse();
+ $('hB').innerHTML=ds.length?'<table class="grid" style="min-width:0"><thead><tr><th>التاريخ</th><th>عيار 24</th><th>عيار 21</th></tr></thead><tbody>'+ds.map(d=>`<tr><td>${fd(d)}</td><td class="n">${hist[d][24]?fmt(hist[d][24]):'-'}</td><td class="n">${hist[d][21]?fmt(hist[d][21]):'-'}</td></tr>`).join('')+'</tbody></table>':'<div class="empty">لسه ما اتسجلتش أسعار</div>';
+ $('mHist').classList.add('on')};$('hClose').onclick=()=>$('mHist').classList.remove('on');
 $('tG').onclick=()=>{tab='G';cur=null;render();scrollTo(0,0)};$('bGold').onclick=()=>openG();$('gSave').onclick=saveG;$('gG').oninput=$('gC').oninput=gHint;$('gCancel').onclick=closeG;$('gDel').onclick=delG;
 $('tL').onclick=()=>{tab='L';cur=null;render()};$('tS').onclick=()=>{tab='S';cur=null;render()};
 $('bBack').onclick=()=>{cur=null;render()};$('q').oninput=render;addEventListener('resize',()=>{if(PIN)render()});
