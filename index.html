@@ -346,18 +346,18 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
  <div class="chips" id="chips"></div>
  <div class="two"><div><label>مدين</label><input id="eD" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" placeholder="0"></div><div><label>دائن</label><input id="eC" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" placeholder="0"></div></div>
  <label>البيان</label><input id="eText">
- <label>التاريخ</label><input id="eDate" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off">
+ <label>التاريخ</label><input id="eDate" type="text" inputmode="numeric" data-dt="1" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off">
  <div class="acts"><button class="bt p" id="eSave" style="flex:2">حفظ</button><button class="bt" id="eCancel">إلغاء</button></div>
  <button class="bt" id="eDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف القيد</button>
 </div></div>
 
 <div class="modal" id="mGold"><div class="sheet">
  <h3 id="gTitle">شراء ذهب</h3>
- <div class="two"><div><label>تاريخ الشراء</label><input id="gD" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div><div><label>العيار</label><select id="gK"><option>24</option><option selected>21</option><option>18</option></select></div></div>
+ <div class="two"><div><label>تاريخ الشراء</label><input id="gD" type="text" inputmode="numeric" data-dt="1" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off"></div><div><label>العيار</label><select id="gK"><option>24</option><option selected>21</option><option>18</option></select></div></div>
  <div class="two"><div><label>الجرامات</label><input id="gG" type="text" autocomplete="off" inputmode="decimal" step="any"></div><div><label>التكلفة (إجمالي ما دفعته)</label><input id="gC" type="text" autocomplete="off" inputmode="decimal" step="any"></div></div>
  <div class="hint" id="gPg"></div><label>القطعة</label><input id="gT" placeholder="مثلًا: جنيه، سبيكة 5 جرام">
  <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:2px"><div class="hint">لو اتباعت، املا بيانات البيع (وإلا سيبها فاضية)</div>
- <div class="two"><div><label>تاريخ البيع</label><input id="gSD" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div><div><label>اتباعت بكام (إجمالي)</label><input id="gSP" type="text" autocomplete="off" inputmode="decimal" step="any"></div></div></div>
+ <div class="two"><div><label>تاريخ البيع</label><input id="gSD" type="text" inputmode="numeric" data-dt="1" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off"></div><div><label>اتباعت بكام (إجمالي)</label><input id="gSP" type="text" autocomplete="off" inputmode="decimal" step="any"></div></div></div>
  <div class="acts"><button class="bt p" id="gSave" style="flex:2">حفظ</button><button class="bt" id="gCancel">إلغاء</button></div>
  <button class="bt" id="gDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف القطعة</button>
 </div></div>
@@ -365,7 +365,7 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
 <div class="modal" id="mLed"><div class="sheet">
  <h3 id="lgTitle">قيد جديد</h3>
  <div class="two"><div><label>مدين</label><input id="lgD" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div><label>دائن</label><input id="lgC" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
- <label>البيان</label><input id="lgT"><label>التاريخ</label><input id="lgDate" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off">
+ <label>البيان</label><input id="lgT"><label>التاريخ</label><input id="lgDate" type="text" inputmode="numeric" data-dt="1" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off">
  <div class="acts"><button class="bt p" id="lgSave" style="flex:2">حفظ</button><button class="bt" id="lgCancel">إلغاء</button></div>
  <button class="bt" id="lgDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف القيد</button>
 </div></div>
@@ -374,8 +374,8 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
  <h3 id="cTitle">صيانة جديدة</h3>
  <label>نوع الصيانة</label><input id="cK" list="ckd" autocomplete="off" placeholder="مثلًا: تغيير زيت"><datalist id="ckd"><option value="تغيير زيت"><option value="فلتر زيت"><option value="فلتر هواء"><option value="فلتر بنزين"><option value="فلتر مكيف"><option value="فرامل"><option value="كاوتش"><option value="بطارية"><option value="سيور"><option value="شمعات"><option value="زيت فتيس"><option value="مياه رادياتير"></datalist>
  <div class="chips" id="cChips"></div>
- <div class="two"><div><label>تاريخ الصيانة</label><input id="cD" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div><div><label>العداد وقت الصيانة (كم)</label><input id="cO" type="text" autocomplete="off" inputmode="decimal" placeholder="0"></div></div>
- <div class="two"><div><label>الصيانة الجاية عند (كم)</label><input id="cNK" type="text" autocomplete="off" inputmode="decimal" placeholder="اختياري"></div><div><label>أو بتاريخ</label><input id="cND" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div></div>
+ <div class="two"><div><label>تاريخ الصيانة</label><input id="cD" type="text" inputmode="numeric" data-dt="1" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off"></div><div><label>العداد وقت الصيانة (كم)</label><input id="cO" type="text" autocomplete="off" inputmode="decimal" placeholder="0"></div></div>
+ <div class="two"><div><label>الصيانة الجاية عند (كم)</label><input id="cNK" type="text" autocomplete="off" inputmode="decimal" placeholder="اختياري"></div><div><label>أو بتاريخ</label><input id="cND" type="text" inputmode="numeric" data-dt="1" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off"></div></div>
  <label>التكلفة (اختياري)</label><input id="cC" type="text" autocomplete="off" inputmode="decimal" placeholder="0">
  <label>ملاحظات</label><input id="cN">
  <div class="acts"><button class="bt p" id="cSave" style="flex:2">حفظ</button><button class="bt" id="cCancel">إلغاء</button></div>
@@ -385,7 +385,7 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
 <div class="modal" id="mCI"><div class="sheet">
  <h3>بيانات العربية</h3>
  <div class="two"><div><label>رقم اللوحة</label><input id="iP" autocomplete="off"></div><div><label>رقم الرخصة</label><input id="iL" autocomplete="off"></div></div>
- <div class="two"><div><label>تاريخ الشراء</label><input id="iB" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div><div><label>تاريخ انتهاء الرخصة</label><input id="iE" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div></div>
+ <div class="two"><div><label>تاريخ الشراء</label><input id="iB" type="text" inputmode="numeric" data-dt="1" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off"></div><div><label>تاريخ انتهاء الرخصة</label><input id="iE" type="text" inputmode="numeric" data-dt="1" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off"></div></div>
  <label>ملاحظات</label><input id="iN">
  <div class="acts"><button class="bt p" id="iSave" style="flex:2">حفظ</button><button class="bt" id="iCancel">إلغاء</button></div>
 </div></div>
@@ -403,8 +403,8 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
 
 <div class="modal" id="mMemImp"><div class="sheet">
  <h3>استيراد ذكريات</h3>
- <div class="hint">كل سطر ذكرى: التاريخ ثم الحدث (وبعدهم اختياريًا ملاحظات وتصنيف). الفاصل: Tab أو | أو فاصلة. التاريخ بصيغة 25/01/2011 أو 2011-01-25.</div>
- <textarea id="mImpTa" placeholder="25/01/2011 | ثورة يناير"></textarea>
+ <div class="hint">كل سطر ذكرى: التاريخ ثم الحدث (وبعدهم اختياريًا ملاحظات وتصنيف). الفاصل: Tab أو | أو فاصلة. التاريخ بصيغة 2011-01-25 (أو 25/01/2011 وهيتحوّل).</div>
+ <textarea id="mImpTa" placeholder="2011-01-25 | ثورة يناير"></textarea>
  <div class="acts"><button class="bt" id="mImpPrev" style="flex:1">معاينة</button></div>
  <div id="mImpRes" style="max-height:34vh;overflow:auto;margin-top:8px"></div>
  <div class="acts"><button class="bt p" id="mImpSave" style="flex:2" disabled>حفظ</button><button class="bt" id="mImpCancel">إغلاق</button></div>
@@ -450,7 +450,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const bl=x=>x>0?`<span class="g">${fmt(x)} مدين</span>`:x<0?`<span class="r">${fmt(-x)} دائن</span>`:'0';
 const key=e=>e.date+'|'+e.id;
 const cs=n=>matchMedia('(max-width:640px)').matches?n-1:n;
-const fd=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
+const fd=d=>d.slice(0,10);
 
 function setKpi(a){const k=$('kpi');k.style.setProperty('--n',a.length);k.classList.toggle('k4',a.length===4);k.innerHTML=a.map(x=>`<div class="${x[2]}"><small>${x[0]}</small><b>${x[1]}</b>${x[3]?`<em>${x[3]}</em>`:''}</div>`).join('')}
 const plx=x=>`<span class="pl ${x>=0?'up':'dn'}">${x>0?'+':''}${fmt(x)}</span>`;
@@ -900,12 +900,12 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches
  if(v!==t.value)t.value=v});
 document.addEventListener('wheel',()=>{if(document.activeElement&&document.activeElement.type==='number')document.activeElement.blur()},{passive:true});
 
-/* ===== Date inputs: always DD/MM/YYYY (value stays ISO internally) ===== */
+/* ===== Date inputs: always YYYY-MM-DD (value stays ISO internally) ===== */
 document.querySelectorAll('input[data-dt]').forEach(el=>{
  const proto=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
- Object.defineProperty(el,'value',{get(){const t=proto.get.call(this).trim();const m=t.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m&&okDate(m[3],m[2],m[1])?m[3]+'-'+m[2]+'-'+m[1]:''},
-  set(v){proto.set.call(this,/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.slice(8)+'/'+v.slice(5,7)+'/'+v.slice(0,4):'');this.style.borderColor=''}});
- el.addEventListener('input',()=>{let d=nd(proto.get.call(el)).replace(/\D/g,'').slice(0,8),o=d.slice(0,2);if(d.length>2)o+='/'+d.slice(2,4);if(d.length>4)o+='/'+d.slice(4);proto.set.call(el,o);el.style.borderColor=''});
+ Object.defineProperty(el,'value',{get(){const t=proto.get.call(this).trim();const m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m&&okDate(m[1],m[2],m[3])?t:''},
+  set(v){proto.set.call(this,/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:'');this.style.borderColor=''}});
+ el.addEventListener('input',()=>{let d=nd(proto.get.call(el)).replace(/\D/g,'').slice(0,8),o=d.slice(0,4);if(d.length>4)o+='-'+d.slice(4,6);if(d.length>6)o+='-'+d.slice(6);proto.set.call(el,o);el.style.borderColor=''});
 });
 const dtBad=el=>{const t=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').get.call(el).trim();return t&&!el.value};
 ['eSave','gSave','lgSave','cSave','iSave','mmSave'].forEach(id=>$(id).addEventListener('click',e=>{const b=[...$(id).closest('.sheet').querySelectorAll('input[data-dt]')].find(dtBad);if(b){e.stopImmediatePropagation();b.style.borderColor='var(--r)';b.focus()}},true));
