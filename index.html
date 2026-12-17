@@ -231,6 +231,9 @@ body.gold .tools .tabs{display:none}
 
 body.led .dbonly,body.led .gonly{display:none}body:not(.led) .lonly{display:none}
 body.led .tools .tabs{display:none}
+body.car .dbonly,body.car .gonly,body.car .lonly,body.car .tools .tabs{display:none}body:not(.car) .conly{display:none}body.car .tools .grp.out{border-right:0;padding-right:0}
+.st-o,.st-s,.st-k{display:inline-block;padding:1px 10px;border-radius:999px;font-weight:700;font-size:12.5px}.st-o{background:#fde8e8;color:#a61b1b}.st-s{background:#fff4d6;color:#8a5a00}.st-k{background:#e6f4ea;color:#136c33}
+.kmbox{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:10px}.kmbox input{width:140px;padding:9px;border:1px solid #c3ccd8;border-radius:8px;font:inherit;text-align:center}
 
 /* ===== RULE (owner): EVERYTHING IS CENTERED in every section, present and future =====
    text, headings, labels, cards, tables (headers + cells), buttons, inputs, dialogs, toolbar, menu.
@@ -321,7 +324,7 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
  <div class="tools">
   <div class="tabs"><button id="tL" class="on">القيود</button><button id="tS">الأرصدة</button></div>
   <input id="q" class="dbonly" placeholder="🔍  بحث بالاسم أو البيان">
-  <div class="grp add"><button class="bt g dbonly" id="bD">+ مدين</button><button class="bt r dbonly" id="bC">+ دائن</button><button class="bt g lonly" id="bLD">+ مدين</button><button class="bt r lonly" id="bLC">+ دائن</button><button class="bt g gonly" id="bGold">+ شراء ذهب</button></div>
+  <div class="grp add"><button class="bt g dbonly" id="bD">+ مدين</button><button class="bt r dbonly" id="bC">+ دائن</button><button class="bt g lonly" id="bLD">+ مدين</button><button class="bt r lonly" id="bLC">+ دائن</button><button class="bt g conly" id="bCar">+ صيانة</button><button class="bt g gonly" id="bGold">+ شراء ذهب</button></div>
   <div class="grp out"><button class="bt gonly" id="bHist">📈 تاريخ الأسعار</button><button class="bt" id="bCsv">⬇ تصدير Excel</button></div>
  </div>
  <div id="bar" class="tools" style="display:none"><button class="bt" id="bBack">→ كل الأسماء</button><b id="bName" style="flex:1;text-align:center"></b></div>
@@ -361,6 +364,26 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
  <button class="bt" id="lgDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف القيد</button>
 </div></div>
 
+<div class="modal" id="mCar"><div class="sheet">
+ <h3 id="cTitle">صيانة جديدة</h3>
+ <label>نوع الصيانة</label><input id="cK" list="ckd" autocomplete="off" placeholder="مثلًا: تغيير زيت"><datalist id="ckd"><option value="تغيير زيت"><option value="فلتر زيت"><option value="فلتر هواء"><option value="فلتر بنزين"><option value="فلتر مكيف"><option value="فرامل"><option value="كاوتش"><option value="بطارية"><option value="سيور"><option value="شمعات"><option value="زيت فتيس"><option value="مياه رادياتير"></datalist>
+ <div class="chips" id="cChips"></div>
+ <div class="two"><div><label>تاريخ الصيانة</label><input id="cD" type="date"></div><div><label>العداد وقت الصيانة (كم)</label><input id="cO" type="text" autocomplete="off" inputmode="decimal" placeholder="0"></div></div>
+ <div class="two"><div><label>الصيانة الجاية عند (كم)</label><input id="cNK" type="text" autocomplete="off" inputmode="decimal" placeholder="اختياري"></div><div><label>أو بتاريخ</label><input id="cND" type="date"></div></div>
+ <label>التكلفة (اختياري)</label><input id="cC" type="text" autocomplete="off" inputmode="decimal" placeholder="0">
+ <label>ملاحظات</label><input id="cN">
+ <div class="acts"><button class="bt p" id="cSave" style="flex:2">حفظ</button><button class="bt" id="cCancel">إلغاء</button></div>
+ <button class="bt" id="cDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف السجل</button>
+</div></div>
+
+<div class="modal" id="mCI"><div class="sheet">
+ <h3>بيانات العربية</h3>
+ <div class="two"><div><label>رقم اللوحة</label><input id="iP" autocomplete="off"></div><div><label>رقم الرخصة</label><input id="iL" autocomplete="off"></div></div>
+ <div class="two"><div><label>تاريخ الشراء</label><input id="iB" type="date"></div><div><label>تاريخ انتهاء الرخصة</label><input id="iE" type="date"></div></div>
+ <label>ملاحظات</label><input id="iN">
+ <div class="acts"><button class="bt p" id="iSave" style="flex:2">حفظ</button><button class="bt" id="iCancel">إلغاء</button></div>
+</div></div>
+
 <div class="modal" id="mHist"><div class="sheet"><h3>تاريخ الأسعار</h3><div id="hB" style="max-height:60vh;overflow:auto"></div><div class="acts"><button class="bt p" id="hClose">إغلاق</button></div></div></div>
 
 <div class="modal" id="mAsk" style="z-index:40"><div class="sheet">
@@ -381,12 +404,13 @@ const SB='https://yggtdcqgcvfkioxxqwja.supabase.co/rest/v1/rpc/',KEY='sb_publish
 const $=id=>document.getElementById(id),LS=localStorage;
 let G=JSON.parse(LS.dGold||'{"lots":[],"prices":[]}'),gEdit=null;
 let LG=JSON.parse(LS.dLedger||'[]'),lEdit=null,lBook='';
+let CAR=JSON.parse(LS.dCar||'[]'),CKM=LS.dCarKm||'',cEdit=null,cSnap='',CI=JSON.parse(LS.dCarInfo||'null');
 let E=JSON.parse(LS.dEntries||'[]'),Q=JSON.parse(LS.dQueue||'[]'),cur=null,tab='L',editId=null,busy=false;
 let PIN='';const pin=()=>PIN;
 async function hashP(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mdl-v1:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x:'+p}}
 async function rpc(fn,body){const r=await fetch(SB+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok){const t=await r.text();const e=new Error(t);e.bad=/bad pin/.test(t);throw e}return r.json()}
-const save=()=>{LS.dEntries=JSON.stringify(E);LS.dQueue=JSON.stringify(Q);LS.dGold=JSON.stringify(G);LS.dLedger=JSON.stringify(LG)};
+const save=()=>{LS.dEntries=JSON.stringify(E);LS.dQueue=JSON.stringify(Q);LS.dGold=JSON.stringify(G);LS.dLedger=JSON.stringify(LG);LS.dCar=JSON.stringify(CAR);LS.dCarKm=CKM;LS.dCarInfo=JSON.stringify(CI)};
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-US');
 const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -445,6 +469,65 @@ function renderLedger(book){
   `</tbody><tfoot><tr><td colspan="${matchMedia('(max-width:640px)').matches?2:7}">الإجمالي (${L.length} قيد)</td><td class="n">${fmt(td)}</td><td class="n">${fmt(tc)}</td><td class="n">${fmt(td-tc)}</td></tr></tfoot></table>`:
   `<div class="empty">لسه مفيش قيود.<br>اضغط «+ مدين» أو «+ دائن» وسجّل أول قيد.</div>`;
 }
+/* ===== Car maintenance (Kia Rio 2013) ===== */
+const dayDiff=d=>Math.round((new Date(d+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);
+const curKm=()=>Math.max(parseFloat(CKM)||0,...CAR.map(r=>+r.odo||0));
+function carRows(){
+ const km=curKm(),latest={};
+ CAR.forEach(r=>{const k=(r.kind||'').trim(),b=latest[k];if(!b||(r.svc_date||'')>(b.svc_date||'')||((r.svc_date||'')===(b.svc_date||'')&&(+r.odo||0)>(+b.odo||0)))latest[k]=r});
+ return CAR.map(r=>{
+  const cur=latest[(r.kind||'').trim()]===r;let st=0,txt='',rem=[];
+  if(cur){
+   if(r.next_km!=null&&r.next_km!==''){const d=+r.next_km-km;rem.push(d>=0?'باقي '+fmt(d)+' كم':'متأخر '+fmt(-d)+' كم');if(d<=0)st=2;else if(d<=1000)st=Math.max(st,1)}
+   if(r.next_date){const d=dayDiff(r.next_date);rem.push(d>=0?'باقي '+d+' يوم':'متأخر '+(-d)+' يوم');if(d<0)st=2;else if(d<=30)st=Math.max(st,1)}
+   if(!rem.length)st=-1;
+  }else st=-2;
+  return {r,cur,st,rem}});
+}
+function renderCar(){
+ const rows=carRows(),km=curKm();
+ const od=rows.filter(x=>x.st===2).length,so=rows.filter(x=>x.st===1).length;
+ setKpi([['متأخرة',od,'c'],['قريبة',so,'n'],['العداد الحالي',km?fmt(km)+' كم':'—','d']]);
+ $('sT').textContent='صيانة السيارة — كيا ريو 2013';$('sS').textContent='محمد عباس · تاريخ الكشف '+today();
+ $('bar').style.display='none';
+ const ord=x=>x.st===2?0:x.st===1?1:x.st===0?2:x.st===-1?3:4;
+ rows.sort((a,b)=>ord(a)-ord(b)||(b.r.svc_date||'').localeCompare(a.r.svc_date||''));
+ const badge=x=>x.st===2?'<span class="st-o">متأخرة</span>':x.st===1?'<span class="st-s">قريبة</span>':x.st===0?'<span class="st-k">تمام</span>':x.st===-1?'—':'<span class="hint">سجل قديم</span>';
+ const ci=CI||{},ex=ci.lic_exp?dayDiff(ci.lic_exp):null,exb=ex==null?'':ex<0?` <span class="st-o">منتهية من ${-ex} يوم</span>`:ex<=30?` <span class="st-s">تنتهي بعد ${ex} يوم</span>`:'';
+ $('view').innerHTML=`<div class="card" style="text-align:center"><h3>🚗 كيا ريو 2013 <span class="lk" id="ciEdit">تعديل</span></h3><div class="two" style="line-height:2"><div>رقم اللوحة: <b>${esc(ci.plate||'—')}</b></div><div>رقم الرخصة: <b>${esc(ci.lic_no||'—')}</b></div><div>تاريخ الشراء: <b>${ci.buy_date?fd(ci.buy_date):'—'}</b></div><div>انتهاء الرخصة: <b>${ci.lic_exp?fd(ci.lic_exp):'—'}</b>${exb}</div></div>${ci.notes?`<div class="hint">${esc(ci.notes)}</div>`:''}</div><div class="kmbox"><label style="margin:0">العداد الحالي (كم)</label><input id="ckm" type="text" inputmode="decimal" autocomplete="off" value="${esc(CKM)}" placeholder="${km||'0'}"><button class="bt p" id="ckmSave">تحديث</button></div>`+
+ (rows.length?`<table class="grid"><thead><tr><th>#</th><th>النوع</th><th>تاريخ الصيانة</th><th class="hm">العداد</th><th>الجاية عند</th><th>المتبقي</th><th>الحالة</th><th class="hm">التكلفة</th></tr></thead><tbody>`+
+  rows.map((x,i)=>{const r=x.r;return `<tr data-ce="${esc(r.id)}"><td class="idx">${i+1}</td><td class="t"><b>${esc(r.kind||'')}</b>${r.notes?`<small class="mo">${esc(r.notes)}</small>`:''}</td><td>${r.svc_date?fd(r.svc_date):''}</td><td class="n hm">${r.odo!=null&&r.odo!==''?fmt(+r.odo):''}</td><td class="n">${[r.next_km!=null&&r.next_km!==''?fmt(+r.next_km)+' كم':'',r.next_date?fd(r.next_date):''].filter(Boolean).join('<br>')}</td><td class="t">${x.cur?x.rem.join('<br>'):''}</td><td>${badge(x)}</td><td class="n hm">${r.cost!=null&&r.cost!==''?fmt(+r.cost):''}</td></tr>`}).join('')+`</tbody></table>`:
+  `<div class="empty">لسه مفيش سجلات.<br>اضغط «+ صيانة» وسجّل آخر صيانة عملتها.</div>`);
+}
+function openC(id){
+ cEdit=id||null;const x=id?CAR.find(r=>r.id===id):null;
+ $('cTitle').textContent=x?'تعديل سجل صيانة':'صيانة جديدة';
+ $('cK').value=x?x.kind:'';$('cD').value=x?(x.svc_date||''):today();$('cO').value=x&&x.odo!=null?x.odo:(curKm()||'');
+ $('cNK').value=x&&x.next_km!=null?x.next_km:'';$('cND').value=x?(x.next_date||''):'';$('cC').value=x&&x.cost!=null?x.cost:'';$('cN').value=x?(x.notes||''):'';
+ $('cChips').innerHTML=x?'':[...new Set(CAR.map(r=>r.kind))].slice(0,6).map(k=>`<span data-k="${esc(k)}">${esc(k)}</span>`).join('');
+ $('cDel').style.display=x?'block':'none';$('mCar').classList.add('on');cSnap=cVals();
+ setTimeout(()=>$(x?'cO':'cK').focus(),120);
+}
+const cVals=()=>[$('cK').value,$('cD').value,$('cO').value,$('cNK').value,$('cND').value,$('cC').value,$('cN').value].join('|');
+function saveC(){
+ const kind=$('cK').value.trim();if(!kind){$('cK').focus();return}
+ const n=v=>v===''?null:(parseFloat(v)||0);
+ const id=cEdit||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+ const x={id,kind,svc_date:$('cD').value||today(),odo:n($('cO').value),next_km:n($('cNK').value),next_date:$('cND').value||null,cost:n($('cC').value),notes:$('cN').value.trim()};
+ const i=CAR.findIndex(r=>r.id===id);i>=0?CAR[i]=x:CAR.push(x);
+ Q=Q.filter(o=>!(o.a==='cup'&&o.e.id===id));Q.push({a:'cup',e:{id,kind,date:x.svc_date,odo:x.odo==null?'':x.odo,nkm:x.next_km==null?'':x.next_km,ndate:x.next_date||'',cost:x.cost==null?'':x.cost,notes:x.notes}});
+ save();$('mCar').classList.remove('on');render();sync();
+}
+async function delC(){
+ const x=CAR.find(r=>r.id===cEdit);if(!x)return;
+ if(!(await ask('تأكيد حذف السجل','هتحذف سجل الصيانة ده:'+box(['<b>'+esc(x.kind)+'</b>',x.svc_date?fd(x.svc_date):'']),'احذف السجل',true)))return;
+ CAR=CAR.filter(r=>r.id!==cEdit);Q=Q.filter(o=>!(o.a==='cup'&&o.e.id===cEdit));Q.push({a:'cdel',id:cEdit});save();$('mCar').classList.remove('on');render();sync();
+}
+async function closeC(){if(cVals()!==cSnap&&!(await ask('تتجاهل التعديلات؟','فيه بيانات اتكتبت ومتحفظتش. لو رجعت من غير حفظ هتضيع.','اه، تجاهل',true)))return;$('mCar').classList.remove('on')}
+function openCI(){const c=CI||{};$('iP').value=c.plate||'';$('iL').value=c.lic_no||'';$('iB').value=c.buy_date||'';$('iE').value=c.lic_exp||'';$('iN').value=c.notes||'';$('mCI').classList.add('on')}
+function saveCI(){CI={plate:$('iP').value.trim(),lic_no:$('iL').value.trim(),buy_date:$('iB').value||null,lic_exp:$('iE').value||null,notes:$('iN').value.trim()};
+ Q=Q.filter(o=>o.a!=='cinfo');Q.push({a:'cinfo',e:{plate:CI.plate,lic:CI.lic_no,buy:CI.buy_date||'',exp:CI.lic_exp||'',notes:CI.notes}});save();$('mCI').classList.remove('on');render();sync()}
+function saveKm(){const v=$('ckm').value.trim();CKM=v;Q=Q.filter(o=>o.a!=='ckm');Q.push({a:'ckm',v});save();render();sync()}
 function openL(id,type){
  lEdit=id||null;const x=id?LG.find(l=>l.id===id):null;
  $('lgTitle').textContent=x?'تعديل قيد':(type==='c'?'قيد دائن جديد':'قيد مدين جديد');
@@ -473,7 +556,8 @@ const SECTIONS=[
  {id:'debts',g:'الحسابات',t:'الديون',i:'📒',tab:'L',is:t=>t==='L'||t==='S'},
  {id:'gold',g:'الحسابات',t:'الذهب',i:'🪙',tab:'G',is:t=>t==='G'},
  {id:'rocca',g:'العقارات',t:'أقساط شقة روكا',i:'🏠',tab:'B:rocca',is:t=>t==='B:rocca',book:'rocca'},
- {id:'firdaws',g:'العقارات',t:'إيجار شقة الفردوس',i:'🔑',tab:'B:firdaws',is:t=>t==='B:firdaws',book:'firdaws'}
+ {id:'firdaws',g:'العقارات',t:'إيجار شقة الفردوس',i:'🔑',tab:'B:firdaws',is:t=>t==='B:firdaws',book:'firdaws'},
+ {id:'car',g:'السيارة',t:'صيانة السيارة',i:'🚗',tab:'C',is:t=>t==='C'}
 ];
 const secOf=t=>SECTIONS.find(x=>x.is(t));
 function renderMenu(){
@@ -485,10 +569,11 @@ function goSection(id){const s=SECTIONS.find(x=>x.id===id);if(!s)return;if(!s.is
 function render(){
  const q=$('q').value.trim();
  const lb=tab.startsWith('B:');lBook=lb?tab.slice(2):'';
- document.body.classList.toggle('gold',tab==='G'&&!cur);document.body.classList.toggle('led',lb);
+ document.body.classList.toggle('gold',tab==='G'&&!cur);document.body.classList.toggle('led',lb);document.body.classList.toggle('car',tab==='C');
  $('tL').classList.toggle('on',tab==='L');$('tS').classList.toggle('on',tab==='S');renderMenu();
  if(tab==='G'&&!cur){renderGold();return}
  if(lb){renderLedger(lBook);return}
+ if(tab==='C'){renderCar();return}
  let td=0,tc=0;E.forEach(e=>{td+=e.debit;tc+=e.credit});
  setKpi([['إجمالي مدين',fmt(td),'d'],['إجمالي دائن',fmt(tc),'c'],['الرصيد',bl(td-tc),'n']]);
  $('bar').style.display=cur?'flex':'none';
@@ -565,6 +650,10 @@ async function sync(){
    else if(o.a==='gdel')await rpc('md_gold_del',{p:pin(),i:o.id});
    else if(o.a==='lup')await rpc('md_ledger_upsert',{p:pin(),e:o.e});
    else if(o.a==='ldel')await rpc('md_ledger_del',{p:pin(),i:o.id});
+   else if(o.a==='cup')await rpc('md_car_upsert',{p:pin(),e:o.e});
+   else if(o.a==='cdel')await rpc('md_car_del',{p:pin(),i:o.id});
+   else if(o.a==='cinfo')await rpc('md_car_info_set',{p:pin(),e:o.e});
+   else if(o.a==='ckm')await rpc('md_car_km',{p:pin(),v:o.v});
    else if(o.a==='gpr')await rpc('md_gold_price',{p:pin(),d:o.d,k:o.k,v:o.v});
    else await rpc('md_upsert',{p:pin(),e:o.e});
    Q.shift();save()}
@@ -572,6 +661,7 @@ async function sync(){
   E=rows.map(r=>({id:r.id,party:r.party,date:r.entry_date,text:r.statement,debit:+r.debit,credit:+r.credit}));save();render();
   const g=await rpc('md_gold_list',{p:pin()});G={lots:(g.lots||[]).filter(x=>!x.deleted),prices:g.prices||[]};
   const lg=await rpc('md_ledger_list',{p:pin()});LG=lg.map(r=>({id:r.id,book:r.book,date:r.entry_date,text:r.statement,debit:+r.debit,credit:+r.credit}));save();
+  const cr=await rpc('md_car_list',{p:pin()});CAR=(cr.rows||[]);CKM=cr.km||'';CI=cr.info||CI;save();
   if(cur&&!E.some(x=>x.party===cur))cur=null;render();$('st').textContent='✓';
  }catch(e){
   if(e.bad){busy=false;lockApp('الباسورد اتغيّر، اكتبه تاني');return}
@@ -602,14 +692,15 @@ function unlock(p){PIN=p;$('mLock').classList.remove('on');document.body.classLi
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hideT=Date.now();else if(PIN&&hideT&&Date.now()-hideT>60000)lockApp()});
 function csv(){
  let rows;
- if(tab.startsWith('B:')){rows=[['#','التاريخ','اليوم','مضى (سنة)','شهر','يوم','البيان','مدين','دائن','الرصيد']].concat(ledRows(tab.slice(2)).map((r,i)=>{const e=elapsed(r.x.date);return[i+1,r.x.date,wday(r.x.date),e.y,e.m,e.d,r.x.text,r.x.debit||'',r.x.credit||'',r.b]}))}
+ if(tab==='C'){rows=[['النوع','تاريخ الصيانة','العداد','الجاية عند (كم)','الجاية بتاريخ','التكلفة','ملاحظات']].concat(CAR.map(r=>[r.kind,r.svc_date||'',r.odo??'',r.next_km??'',r.next_date||'',r.cost??'',r.notes||'']))}
+ else if(tab.startsWith('B:')){rows=[['#','التاريخ','اليوم','مضى (سنة)','شهر','يوم','البيان','مدين','دائن','الرصيد']].concat(ledRows(tab.slice(2)).map((r,i)=>{const e=elapsed(r.x.date);return[i+1,r.x.date,wday(r.x.date),e.y,e.m,e.d,r.x.text,r.x.debit||'',r.x.credit||'',r.b]}))}
  else if(tab==='G'&&!cur){rows=[['تاريخ الشراء','العيار','القطعة','الجرامات','التكلفة','تاريخ البيع','سعر البيع']].concat(G.lots.map(x=>[x.buy_date,x.karat,x.descr,x.grams,x.cost,x.sold_date||'',x.sold_price==null?'':x.sold_price]))}
  else if(cur){rows=[['#','التاريخ','البيان','مدين','دائن','الرصيد']].concat(withBal().filter(x=>x.e.party===cur).map((x,i)=>[i+1,x.e.date,x.e.text,x.e.debit||'',x.e.credit||'',x.b]))}
  else if(tab==='S'){rows=[['الاسم','عدد القيود','مدين','دائن','الرصيد']].concat(parties().map(p=>[p.name,p.n,p.d,p.c,p.d-p.c]))}
  else{rows=[['#','التاريخ','الاسم','البيان','مدين','دائن']].concat(withBal().map((x,i)=>[i+1,x.e.date,x.e.party,x.e.text,x.e.debit||'',x.e.credit||'']))}
  const s='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));
- a.download=(cur?'كشف-حساب-'+cur:tab.startsWith('B:')?secOf(tab).t:tab==='G'?'الذهب':tab==='S'?'الأرصدة':'القيود')+'-'+today()+'.csv';a.click();
+ a.download=(tab==='C'?'صيانة-السيارة':cur?'كشف-حساب-'+cur:tab.startsWith('B:')?secOf(tab).t:tab==='G'?'الذهب':tab==='S'?'الأرصدة':'القيود')+'-'+today()+'.csv';a.click();
 }
 function openG(id,sell){
  gEdit=id||null;const x=id?G.lots.find(l=>l.id===id):null;
@@ -649,6 +740,7 @@ async function savePrices(){
  save();render();sync();
 }
 $('view').onclick=e=>{
+ if(tab==='C'){if(e.target.closest('#ckmSave')){saveKm();return}if(e.target.closest('#ciEdit')){openCI();return}const r=e.target.closest('tr[data-ce]');if(r)openC(r.dataset.ce);return}
  if(tab.startsWith('B:')){const r=e.target.closest('tr[data-le]');if(r)openL(r.dataset.le);return}
  if(tab==='G'&&!cur){
   if(e.target.closest('.gpSave')){savePrices();return}
@@ -659,6 +751,7 @@ $('view').onclick=e=>{
 $('bHist').onclick=()=>{const hist={};G.prices.forEach(p=>{(hist[p.price_date]=hist[p.price_date]||{})[p.karat]=+p.price});const ds=Object.keys(hist).sort().reverse();
  $('hB').innerHTML=ds.length?'<table class="grid" style="min-width:0"><thead><tr><th>التاريخ</th><th>عيار 24</th><th>عيار 21</th></tr></thead><tbody>'+ds.map(d=>`<tr><td>${fd(d)}</td><td class="n">${hist[d][24]?fmt(hist[d][24]):'-'}</td><td class="n">${hist[d][21]?fmt(hist[d][21]):'-'}</td></tr>`).join('')+'</tbody></table>':'<div class="empty">لسه ما اتسجلتش أسعار</div>';
  $('mHist').classList.add('on')};$('hClose').onclick=()=>$('mHist').classList.remove('on');
+$('iSave').onclick=saveCI;$('iCancel').onclick=()=>$('mCI').classList.remove('on');$('bCar').onclick=()=>openC();$('cSave').onclick=saveC;$('cCancel').onclick=closeC;$('cDel').onclick=delC;$('cChips').onclick=e=>{const c=e.target.closest('[data-k]');if(c){$('cK').value=c.dataset.k;$('cO').focus()}};
 $('bGold').onclick=()=>openG();$('bLD').onclick=()=>openL(null,'d');$('bLC').onclick=()=>openL(null,'c');$('lgSave').onclick=saveL;$('lgCancel').onclick=closeL;$('lgDel').onclick=delL;$('gSave').onclick=saveG;$('gG').oninput=$('gC').oninput=gHint;$('gCancel').onclick=closeG;$('gDel').onclick=delG;
 $('tL').onclick=()=>{tab='L';cur=null;render()};$('tS').onclick=()=>{tab='S';cur=null;render()};
 $('menu').onclick=e=>{const b=e.target.closest('[data-s]');if(b)goSection(b.dataset.s)};$('bMenu').onclick=()=>openMenu(!document.body.classList.contains('menu-open'));$('menuBg').onclick=()=>openMenu(false);
