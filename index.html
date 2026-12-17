@@ -231,7 +231,7 @@ body.gold .tools .tabs{display:none}
 
 body.led .dbonly,body.led .gonly{display:none}body:not(.led) .lonly{display:none}
 body.led .tools .tabs{display:none}
-body.car .dbonly,body.car .gonly,body.car .lonly,body.car .tools .tabs{display:none}body:not(.car) .conly{display:none}body.car .tools .grp.out{border-right:0;padding-right:0}
+body.car .dbonly,body.car .gonly,body.car .lonly,body.car .tools .tabs,body.mem .dbonly,body.mem .gonly,body.mem .lonly,body.mem .conly,body.mem .tools .tabs{display:none}body:not(.mem) .monly{display:none}body.car .monly{display:none}body.mem .tools .grp.out{border-right:0;padding-right:0}body:not(.car) .conly{display:none}body.car .tools .grp.out{border-right:0;padding-right:0}
 .st-o,.st-s,.st-k{display:inline-block;padding:1px 10px;border-radius:999px;font-weight:700;font-size:12.5px}.st-o{background:#fde8e8;color:#a61b1b}.st-s{background:#fff4d6;color:#8a5a00}.st-k{background:#e6f4ea;color:#136c33}
 .kmbox{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:10px}.kmbox input{width:140px;padding:9px;border:1px solid #c3ccd8;border-radius:8px;font:inherit;text-align:center}
 
@@ -314,6 +314,12 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
 .mo{display:none;font-size:12px;color:var(--mut);margin-top:3px}
 @media(max-width:640px){.mo{display:block}.hm{display:none!important}}
 @media(max-width:640px){.kh{display:grid!important;grid-template-columns:1fr auto;gap:10px;align-items:center}.kh .kb{display:none}.kh b{grid-column:1/-1;text-align:center}.kh .kp{display:flex;align-items:center;gap:8px;min-width:0}.kh .kp .gp{flex:1 1 auto;min-width:0}.kh .kp span{white-space:nowrap}.kh .gpSave{padding:12px 14px;white-space:nowrap}}
+
+.mf{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:10px}.mf input{width:84px;padding:9px;border:1px solid #c3ccd8;border-radius:8px;font:inherit;text-align:center}
+.mf .chips{margin:0}.mf .chips span.on{background:var(--navy);color:#fff}
+.tdy{background:#fff8e1;border:1px solid #f0d58a}.tdy h3{color:#8a5a00}.tdy .it{line-height:2;font-size:15px}
+.mage{font-weight:700;color:var(--navy)}
+#mImpTa{width:100%;min-height:130px;padding:10px;border:1px solid #c3ccd8;border-radius:8px;font:inherit;text-align:center;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -324,7 +330,7 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
  <div class="tools">
   <div class="tabs"><button id="tL" class="on">القيود</button><button id="tS">الأرصدة</button></div>
   <input id="q" class="dbonly" placeholder="🔍  بحث بالاسم أو البيان">
-  <div class="grp add"><button class="bt g dbonly" id="bD">+ مدين</button><button class="bt r dbonly" id="bC">+ دائن</button><button class="bt g lonly" id="bLD">+ مدين</button><button class="bt r lonly" id="bLC">+ دائن</button><button class="bt g conly" id="bCar">+ صيانة</button><button class="bt g gonly" id="bGold">+ شراء ذهب</button></div>
+  <div class="grp add"><button class="bt g dbonly" id="bD">+ مدين</button><button class="bt r dbonly" id="bC">+ دائن</button><button class="bt g lonly" id="bLD">+ مدين</button><button class="bt r lonly" id="bLC">+ دائن</button><button class="bt g conly" id="bCar">+ صيانة</button><button class="bt g gonly" id="bGold">+ شراء ذهب</button><button class="bt g monly" id="bMem">+ ذكرى</button><button class="bt monly" id="bMemImp">📥 استيراد</button></div>
   <div class="grp out"><button class="bt gonly" id="bHist">📈 تاريخ الأسعار</button><button class="bt" id="bCsv">⬇ تصدير Excel</button></div>
  </div>
  <div id="bar" class="tools" style="display:none"><button class="bt" id="bBack">→ كل الأسماء</button><b id="bName" style="flex:1;text-align:center"></b></div>
@@ -384,6 +390,32 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
  <div class="acts"><button class="bt p" id="iSave" style="flex:2">حفظ</button><button class="bt" id="iCancel">إلغاء</button></div>
 </div></div>
 
+<div class="modal" id="mMem"><div class="sheet">
+ <h3 id="mmTitle">ذكرى جديدة</h3>
+ <label>الحدث</label><input id="mmT" autocomplete="off">
+ <div class="two"><div><label>يوم</label><input id="mmD" type="text" inputmode="decimal" autocomplete="off" placeholder="DD"></div><div><label>شهر</label><input id="mmM" type="text" inputmode="decimal" autocomplete="off" placeholder="MM"></div><div><label>سنة</label><input id="mmY" type="text" inputmode="decimal" autocomplete="off" placeholder="YYYY"></div></div>
+ <div class="hint" id="mmAge"></div>
+ <label>ملاحظات (اختياري)</label><input id="mmN" autocomplete="off">
+ <label>التصنيف (اختياري)</label><input id="mmC" list="mcd" autocomplete="off"><datalist id="mcd"></datalist>
+ <div class="acts"><button class="bt p" id="mmSave" style="flex:2">حفظ</button><button class="bt" id="mmCancel">إلغاء</button></div>
+ <button class="bt" id="mmDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف الذكرى</button>
+</div></div>
+
+<div class="modal" id="mMemImp"><div class="sheet">
+ <h3>استيراد ذكريات</h3>
+ <div class="hint">كل سطر ذكرى: التاريخ ثم الحدث (وبعدهم اختياريًا ملاحظات وتصنيف). الفاصل: Tab أو | أو فاصلة. التاريخ بصيغة 25/01/2011 أو 2011-01-25.</div>
+ <textarea id="mImpTa" placeholder="25/01/2011 | ثورة يناير"></textarea>
+ <div class="acts"><button class="bt" id="mImpPrev" style="flex:1">معاينة</button></div>
+ <div id="mImpRes" style="max-height:34vh;overflow:auto;margin-top:8px"></div>
+ <div class="acts"><button class="bt p" id="mImpSave" style="flex:2" disabled>حفظ</button><button class="bt" id="mImpCancel">إغلاق</button></div>
+</div></div>
+
+<div class="modal" id="mBirth"><div class="sheet">
+ <h3>تاريخ ميلادي</h3>
+ <div class="two"><div><label>يوم</label><input id="bbD" type="text" inputmode="decimal" autocomplete="off"></div><div><label>شهر</label><input id="bbM" type="text" inputmode="decimal" autocomplete="off"></div><div><label>سنة</label><input id="bbY" type="text" inputmode="decimal" autocomplete="off"></div></div>
+ <div class="acts"><button class="bt p" id="bbSave" style="flex:2">حفظ</button><button class="bt" id="bbCancel">إلغاء</button></div>
+</div></div>
+
 <div class="modal" id="mHist"><div class="sheet"><h3>تاريخ الأسعار</h3><div id="hB" style="max-height:60vh;overflow:auto"></div><div class="acts"><button class="bt p" id="hClose">إغلاق</button></div></div></div>
 
 <div class="modal" id="mAsk" style="z-index:40"><div class="sheet">
@@ -405,12 +437,13 @@ const $=id=>document.getElementById(id),LS=localStorage;
 let G=JSON.parse(LS.dGold||'{"lots":[],"prices":[]}'),gEdit=null;
 let LG=JSON.parse(LS.dLedger||'[]'),lEdit=null,lBook='';
 let CAR=JSON.parse(LS.dCar||'[]'),CKM=LS.dCarKm||'',cEdit=null,cSnap='',CI=JSON.parse(LS.dCarInfo||'null');
+let MEM=JSON.parse(LS.dMem||'[]'),BIRTH=LS.dBirth||'',mEdit=null,mSnap='',MF={m:'all',d:'',mo:'',y:'',q:''};
 let E=JSON.parse(LS.dEntries||'[]'),Q=JSON.parse(LS.dQueue||'[]'),cur=null,tab='L',editId=null,busy=false;
 let PIN='';const pin=()=>PIN;
 async function hashP(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mdl-v1:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x:'+p}}
 async function rpc(fn,body){const r=await fetch(SB+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok){const t=await r.text();const e=new Error(t);e.bad=/bad pin/.test(t);throw e}return r.json()}
-const save=()=>{LS.dEntries=JSON.stringify(E);LS.dQueue=JSON.stringify(Q);LS.dGold=JSON.stringify(G);LS.dLedger=JSON.stringify(LG);LS.dCar=JSON.stringify(CAR);LS.dCarKm=CKM;LS.dCarInfo=JSON.stringify(CI)};
+const save=()=>{LS.dEntries=JSON.stringify(E);LS.dQueue=JSON.stringify(Q);LS.dGold=JSON.stringify(G);LS.dLedger=JSON.stringify(LG);LS.dCar=JSON.stringify(CAR);LS.dCarKm=CKM;LS.dCarInfo=JSON.stringify(CI);LS.dMem=JSON.stringify(MEM);LS.dBirth=BIRTH};
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-US');
 const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -528,6 +561,89 @@ function openCI(){const c=CI||{};$('iP').value=c.plate||'';$('iL').value=c.lic_n
 function saveCI(){CI={plate:$('iP').value.trim(),lic_no:$('iL').value.trim(),buy_date:$('iB').value||null,lic_exp:$('iE').value||null,notes:$('iN').value.trim()};
  Q=Q.filter(o=>o.a!=='cinfo');Q.push({a:'cinfo',e:{plate:CI.plate,lic:CI.lic_no,buy:CI.buy_date||'',exp:CI.lic_exp||'',notes:CI.notes}});save();$('mCI').classList.remove('on');render();sync()}
 function saveKm(){const v=$('ckm').value.trim();CKM=v;Q=Q.filter(o=>o.a!=='ckm');Q.push({a:'ckm',v});save();render();sync()}
+
+/* ===== Memories tracker ===== */
+const pad=n=>String(n).padStart(2,'0');
+const nd=v=>String(v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776);
+function okDate(y,m,d){y=+y;m=+m;d=+d;if(!(y>=1&&y<=2200&&m>=1&&m<=12&&d>=1))return false;return d<=new Date(y,m,0).getDate()}
+const mkDate=(y,m,d)=>y+'-'+pad(m)+'-'+pad(d);
+function ageAt(ds){if(!BIRTH)return '';const e=elapsed(BIRTH,new Date(ds+'T12:00:00'));if(e.neg)return 'قبل ميلادي';
+ const a=[];if(e.y)a.push(e.y+' سنة');if(e.m)a.push(e.m+' شهر');if(!e.y&&!e.m)a.push(e.d?e.d+' يوم':'يوم ميلادي');return a.join(' و ')}
+function anniv(ds){const t=new Date(today()+'T12:00:00'),p=ds.split('-').map(Number);let y=t.getFullYear();
+ const mk=yy=>{const dd=(p[1]===2&&p[2]===29&&new Date(yy,2,0).getDate()===28)?28:p[2];return new Date(yy,p[1]-1,dd,12)};
+ let o=mk(y);if(o<t){y++;o=mk(y)}return{days:Math.round((o-t)/864e5),years:y-p[0]}}
+const yrTxt=n=>n===1?'سنة':n===2?'سنتين':n>=3&&n<=10?n+' سنين':n+' سنة';
+function memFiltered(){
+ const q=MF.q.trim();
+ return MEM.filter(r=>{const p=r.d.split('-');
+  if(MF.d&&+p[2]!==+MF.d)return false;if(MF.mo&&+p[1]!==+MF.mo)return false;if(MF.y&&+p[0]!==+MF.y)return false;
+  if(q&&!((r.t||'')+' '+(r.n||'')+' '+(r.c||'')).includes(q))return false;
+  if(MF.m==='today')return anniv(r.d).days===0&&anniv(r.d).years>0;
+  if(MF.m==='near'){const a=anniv(r.d);return a.days>=1&&a.days<=30}
+  return true}).sort((a,b)=>MF.m==='near'?anniv(a.d).days-anniv(b.d).days:a.d.localeCompare(b.d)||a.id.localeCompare(b.id));
+}
+function memRes(){
+ const L=memFiltered(),nm=MF.m==='near';
+ $('mres').innerHTML=L.length?`<table class="grid"><thead><tr><th>#</th><th>التاريخ</th><th class="hm">اليوم</th><th>الحدث</th><th>عمري وقتها</th>${nm?'<th>بعد</th>':'<th class="hm">مضى</th>'}<th class="hm">التصنيف</th></tr></thead><tbody>`+
+  L.map((r,i)=>{const a=anniv(r.d),e=elapsed(r.d);return `<tr data-me="${esc(r.id)}"><td class="idx">${i+1}</td><td>${fd(r.d)}</td><td class="hm">${wday(r.d)}</td><td class="t"><b>${esc(r.t)}</b>${r.n?`<small class="mo">${esc(r.n)}</small>`:''}</td><td class="mage">${ageAt(r.d)}</td>${nm?`<td>${a.days} يوم</td>`:`<td class="hm">${e.neg?'':e.y+' سنة '+e.m+' شهر'}</td>`}<td class="hm">${esc(r.c||'')}</td></tr>`}).join('')+`</tbody><tfoot><tr><td colspan="${cs(3)}">الإجمالي (${L.length})</td><td colspan="${nm?3:4}"></td></tr></tfoot></table>`:
+  `<div class="empty">${MEM.length?'مفيش ذكريات بالفلتر ده':'لسه مفيش ذكريات.<br>اضغط «+ ذكرى» أو «📥 استيراد».'}</div>`;
+}
+function renderMem(){
+ const tdy=MEM.filter(r=>{const a=anniv(r.d);return a.days===0&&a.years>0}),nr=MEM.filter(r=>{const a=anniv(r.d);return a.days>=1&&a.days<=30}).length;
+ setKpi([['ذكريات النهارده',tdy.length,'c'],['قريبة (30 يوم)',nr,'n'],['إجمالي الذكريات',MEM.length,'d']]);
+ $('sT').textContent='متابعة الذكريات';$('sS').textContent='محمد عباس · تاريخ الكشف '+today();$('bar').style.display='none';
+ const fa=document.activeElement&&/^mf/.test(document.activeElement.id||'');
+ if(fa&&$('mres')){memRes();return}
+ const ch=(m,t)=>`<span data-mm="${m}" class="${MF.m===m?'on':''}">${t}</span>`;
+ $('view').innerHTML=(tdy.length?`<div class="card tdy"><h3>🎉 النهارده في ذكرياتك</h3><div class="it">${tdy.map(r=>{const a=anniv(r.d);return `<div data-me="${esc(r.id)}" style="cursor:pointer"><b>${esc(r.t)}</b> · مرّت ${yrTxt(a.years)} (${fd(r.d)})</div>`}).join('')}</div></div>`:'')+
+ `<div class="hint">تاريخ ميلادي: <b>${BIRTH?fd(BIRTH):'مش متسجّل'}</b> <span class="lk" id="mBirthEd">تعديل</span></div>
+ <div class="mf"><div class="chips">${ch('all','الكل')}${ch('today','ذكريات النهارده')}${ch('near','ذكريات قريبة')}</div></div>
+ <div class="mf"><input id="mfD" type="text" inputmode="decimal" autocomplete="off" placeholder="يوم" value="${esc(MF.d)}"><input id="mfM" type="text" inputmode="decimal" autocomplete="off" placeholder="شهر" value="${esc(MF.mo)}"><input id="mfY" type="text" inputmode="decimal" autocomplete="off" placeholder="سنة" value="${esc(MF.y)}"><input id="mfQ" type="text" autocomplete="off" placeholder="🔍 بحث" style="width:150px" value="${esc(MF.q)}"><button class="bt" id="mfClr">مسح الفلتر</button></div>
+ <div id="mres"></div>`;
+ memRes();
+}
+const mVals=()=>[$('mmT').value,$('mmD').value,$('mmM').value,$('mmY').value,$('mmN').value,$('mmC').value].join('|');
+function mmAge(){const d=nd($('mmD').value),m=nd($('mmM').value),y=nd($('mmY').value);$('mmAge').textContent=okDate(y,m,d)&&BIRTH?'عمري وقتها: '+ageAt(mkDate(+y,+m,+d)):''}
+function openM(id){
+ mEdit=id||null;const x=id?MEM.find(r=>r.id===id):null;const p=x?x.d.split('-'):[];
+ $('mmTitle').textContent=x?'تعديل ذكرى':'ذكرى جديدة';$('mmT').value=x?x.t:'';$('mmD').value=x?+p[2]:'';$('mmM').value=x?+p[1]:'';$('mmY').value=x?p[0]:'';
+ $('mmN').value=x?(x.n||''):'';$('mmC').value=x?(x.c||''):'';$('mcd').innerHTML=[...new Set(MEM.map(r=>r.c).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
+ $('mmDel').style.display=x?'block':'none';$('mMem').classList.add('on');mSnap=mVals();mmAge();setTimeout(()=>$(x?'mmT':'mmD').focus(),120)}
+function saveM(){
+ const t=$('mmT').value.trim(),d=nd($('mmD').value),m=nd($('mmM').value),y=nd($('mmY').value);
+ if(!t){$('mmT').focus();return}if(!okDate(y,m,d)){$('mmD').focus();$('mmAge').textContent='⚠ التاريخ غير صحيح';return}
+ const id=mEdit||('m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+ const x={id,d:mkDate(+y,+m,+d),t,n:$('mmN').value.trim(),c:$('mmC').value.trim()};
+ const i=MEM.findIndex(r=>r.id===id);i>=0?MEM[i]=x:MEM.push(x);
+ Q=Q.filter(o=>!(o.a==='mup'&&o.e.id===id));Q.push({a:'mup',e:x});save();$('mMem').classList.remove('on');render();sync()}
+async function delM(){
+ const x=MEM.find(r=>r.id===mEdit);if(!x)return;
+ if(!(await ask('تأكيد حذف الذكرى','هتحذف الذكرى دي:'+box(['<b>'+esc(x.t)+'</b>',fd(x.d)]),'احذف الذكرى',true)))return;
+ MEM=MEM.filter(r=>r.id!==mEdit);Q=Q.filter(o=>!(o.a==='mup'&&o.e.id===mEdit));Q.push({a:'mdel',id:mEdit});save();$('mMem').classList.remove('on');render();sync()}
+async function closeM(){if(mVals()!==mSnap&&!(await ask('تتجاهل التعديلات؟','فيه بيانات اتكتبت ومتحفظتش. لو رجعت من غير حفظ هتضيع.','اه، تجاهل',true)))return;$('mMem').classList.remove('on')}
+let IMP=[];
+function parseImp(){
+ const out=[];
+ nd($('mImpTa').value).split(/\r?\n/).forEach(line=>{
+  if(!line.trim())return;
+  const parts=(line.includes('\t')?line.split('\t'):line.includes('|')?line.split('|'):line.split(',')).map(x=>x.trim().replace(/^"|"$/g,''));
+  const m=parts[0].match(/^(\d{1,4})[\/\-.](\d{1,2})[\/\-.](\d{1,4})$/);let ok=false,ds='';
+  if(m){let y,mo,d;if(m[1].length===4){y=+m[1];mo=+m[2];d=+m[3]}else{d=+m[1];mo=+m[2];y=+m[3];if(m[3].length===2)y+=y>30?1900:2000}
+   if(okDate(y,mo,d)){ok=true;ds=mkDate(y,mo,d)}}
+  const t=(parts[1]||'').trim();
+  const dup=ok&&MEM.some(r=>r.d===ds&&r.t===t)||ok&&out.some(r=>r.ok&&r.d===ds&&r.t===t);
+  out.push({line,ok:ok&&!!t,d:ds,t,n:parts[2]||'',c:parts[3]||'',dup})});
+ IMP=out;
+ const good=out.filter(r=>r.ok&&!r.dup),bad=out.filter(r=>!r.ok),dup=out.filter(r=>r.ok&&r.dup);
+ $('mImpRes').innerHTML=out.length?`<div class="hint">جاهز للحفظ: <b>${good.length}</b> · مكرر (هيتخطّى): ${dup.length} · أسطر فيها خطأ: <span style="color:var(--r)">${bad.length}</span></div><table class="grid" style="min-width:0"><thead><tr><th>التاريخ</th><th>الحدث</th><th>عمري</th></tr></thead><tbody>`+out.map(r=>`<tr style="${r.ok&&!r.dup?'':'opacity:.55'}"><td>${r.ok?fd(r.d):'⚠'}</td><td class="t">${esc(r.ok?r.t:r.line)}${r.dup?' <small>(مكرر)</small>':''}</td><td>${r.ok?ageAt(r.d):''}</td></tr>`).join('')+'</tbody></table>':'<div class="empty">مفيش أسطر</div>';
+ $('mImpSave').disabled=!good.length;$('mImpSave').textContent=good.length?'حفظ '+good.length+' ذكرى':'حفظ'}
+function saveImp(){
+ const good=IMP.filter(r=>r.ok&&!r.dup);if(!good.length)return;
+ const rows=good.map((r,i)=>({id:'m'+Date.now().toString(36)+i.toString(36)+Math.random().toString(36).slice(2,4),d:r.d,t:r.t,n:r.n,c:r.c}));
+ MEM.push(...rows);Q.push({a:'mbulk',rows});save();$('mMemImp').classList.remove('on');$('mImpTa').value='';IMP=[];render();sync()}
+function openBirth(){const p=(BIRTH||'').split('-');$('bbD').value=BIRTH?+p[2]:'';$('bbM').value=BIRTH?+p[1]:'';$('bbY').value=BIRTH?p[0]:'';$('mBirth').classList.add('on')}
+function saveBirth(){const d=nd($('bbD').value),m=nd($('bbM').value),y=nd($('bbY').value);if(!okDate(y,m,d)){$('bbD').focus();return}
+ BIRTH=mkDate(+y,+m,+d);Q=Q.filter(o=>o.a!=='mbirth');Q.push({a:'mbirth',v:BIRTH});save();$('mBirth').classList.remove('on');render();sync()}
 function openL(id,type){
  lEdit=id||null;const x=id?LG.find(l=>l.id===id):null;
  $('lgTitle').textContent=x?'تعديل قيد':(type==='c'?'قيد دائن جديد':'قيد مدين جديد');
@@ -557,7 +673,8 @@ const SECTIONS=[
  {id:'gold',g:'الحسابات',t:'الذهب',i:'🪙',tab:'G',is:t=>t==='G'},
  {id:'rocca',g:'العقارات',t:'أقساط شقة روكا',i:'🏠',tab:'B:rocca',is:t=>t==='B:rocca',book:'rocca'},
  {id:'firdaws',g:'العقارات',t:'إيجار شقة الفردوس',i:'🔑',tab:'B:firdaws',is:t=>t==='B:firdaws',book:'firdaws'},
- {id:'car',g:'السيارة',t:'صيانة السيارة',i:'🚗',tab:'C',is:t=>t==='C'}
+ {id:'car',g:'السيارة',t:'صيانة السيارة',i:'🚗',tab:'C',is:t=>t==='C'},
+ {id:'mem',g:'الذكريات',t:'متابعة الذكريات',i:'🗓️',tab:'M',is:t=>t==='M'}
 ];
 const secOf=t=>SECTIONS.find(x=>x.is(t));
 function renderMenu(){
@@ -569,11 +686,12 @@ function goSection(id){const s=SECTIONS.find(x=>x.id===id);if(!s)return;if(!s.is
 function render(){
  const q=$('q').value.trim();
  const lb=tab.startsWith('B:');lBook=lb?tab.slice(2):'';
- document.body.classList.toggle('gold',tab==='G'&&!cur);document.body.classList.toggle('led',lb);document.body.classList.toggle('car',tab==='C');
+ document.body.classList.toggle('gold',tab==='G'&&!cur);document.body.classList.toggle('led',lb);document.body.classList.toggle('car',tab==='C');document.body.classList.toggle('mem',tab==='M');
  $('tL').classList.toggle('on',tab==='L');$('tS').classList.toggle('on',tab==='S');renderMenu();
  if(tab==='G'&&!cur){renderGold();return}
  if(lb){renderLedger(lBook);return}
  if(tab==='C'){renderCar();return}
+ if(tab==='M'){renderMem();return}
  let td=0,tc=0;E.forEach(e=>{td+=e.debit;tc+=e.credit});
  setKpi([['إجمالي مدين',fmt(td),'d'],['إجمالي دائن',fmt(tc),'c'],['الرصيد',bl(td-tc),'n']]);
  $('bar').style.display=cur?'flex':'none';
@@ -653,6 +771,10 @@ async function sync(){
    else if(o.a==='cup')await rpc('md_car_upsert',{p:pin(),e:o.e});
    else if(o.a==='cdel')await rpc('md_car_del',{p:pin(),i:o.id});
    else if(o.a==='cinfo')await rpc('md_car_info_set',{p:pin(),e:o.e});
+   else if(o.a==='mup')await rpc('md_mem_upsert',{p:pin(),e:o.e});
+   else if(o.a==='mdel')await rpc('md_mem_del',{p:pin(),i:o.id});
+   else if(o.a==='mbulk')await rpc('md_mem_bulk',{p:pin(),rows:o.rows});
+   else if(o.a==='mbirth')await rpc('md_mem_birth',{p:pin(),v:o.v});
    else if(o.a==='ckm')await rpc('md_car_km',{p:pin(),v:o.v});
    else if(o.a==='gpr')await rpc('md_gold_price',{p:pin(),d:o.d,k:o.k,v:o.v});
    else await rpc('md_upsert',{p:pin(),e:o.e});
@@ -662,6 +784,7 @@ async function sync(){
   const g=await rpc('md_gold_list',{p:pin()});G={lots:(g.lots||[]).filter(x=>!x.deleted),prices:g.prices||[]};
   const lg=await rpc('md_ledger_list',{p:pin()});LG=lg.map(r=>({id:r.id,book:r.book,date:r.entry_date,text:r.statement,debit:+r.debit,credit:+r.credit}));save();
   const cr=await rpc('md_car_list',{p:pin()});CAR=(cr.rows||[]);CKM=cr.km||'';CI=cr.info||CI;save();
+  const mr=await rpc('md_mem_list',{p:pin()});MEM=mr.rows||[];BIRTH=mr.birth||BIRTH;save();
   if(cur&&!E.some(x=>x.party===cur))cur=null;render();$('st').textContent='✓';
  }catch(e){
   if(e.bad){busy=false;lockApp('الباسورد اتغيّر، اكتبه تاني');return}
@@ -692,7 +815,8 @@ function unlock(p){PIN=p;$('mLock').classList.remove('on');document.body.classLi
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hideT=Date.now();else if(PIN&&hideT&&Date.now()-hideT>60000)lockApp()});
 function csv(){
  let rows;
- if(tab==='C'){rows=[['النوع','تاريخ الصيانة','العداد','الجاية عند (كم)','الجاية بتاريخ','التكلفة','ملاحظات']].concat(CAR.map(r=>[r.kind,r.svc_date||'',r.odo??'',r.next_km??'',r.next_date||'',r.cost??'',r.notes||'']))}
+ if(tab==='M'){rows=[['التاريخ','اليوم','الحدث','عمري وقتها','ملاحظات','التصنيف']].concat(memFiltered().map(r=>[r.d,wday(r.d),r.t,ageAt(r.d),r.n||'',r.c||'']))}
+ else if(tab==='C'){rows=[['النوع','تاريخ الصيانة','العداد','الجاية عند (كم)','الجاية بتاريخ','التكلفة','ملاحظات']].concat(CAR.map(r=>[r.kind,r.svc_date||'',r.odo??'',r.next_km??'',r.next_date||'',r.cost??'',r.notes||'']))}
  else if(tab.startsWith('B:')){rows=[['#','التاريخ','اليوم','مضى (سنة)','شهر','يوم','البيان','مدين','دائن','الرصيد']].concat(ledRows(tab.slice(2)).map((r,i)=>{const e=elapsed(r.x.date);return[i+1,r.x.date,wday(r.x.date),e.y,e.m,e.d,r.x.text,r.x.debit||'',r.x.credit||'',r.b]}))}
  else if(tab==='G'&&!cur){rows=[['تاريخ الشراء','العيار','القطعة','الجرامات','التكلفة','تاريخ البيع','سعر البيع']].concat(G.lots.map(x=>[x.buy_date,x.karat,x.descr,x.grams,x.cost,x.sold_date||'',x.sold_price==null?'':x.sold_price]))}
  else if(cur){rows=[['#','التاريخ','البيان','مدين','دائن','الرصيد']].concat(withBal().filter(x=>x.e.party===cur).map((x,i)=>[i+1,x.e.date,x.e.text,x.e.debit||'',x.e.credit||'',x.b]))}
@@ -700,7 +824,7 @@ function csv(){
  else{rows=[['#','التاريخ','الاسم','البيان','مدين','دائن']].concat(withBal().map((x,i)=>[i+1,x.e.date,x.e.party,x.e.text,x.e.debit||'',x.e.credit||'']))}
  const s='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));
- a.download=(tab==='C'?'صيانة-السيارة':cur?'كشف-حساب-'+cur:tab.startsWith('B:')?secOf(tab).t:tab==='G'?'الذهب':tab==='S'?'الأرصدة':'القيود')+'-'+today()+'.csv';a.click();
+ a.download=(tab==='M'?'الذكريات':tab==='C'?'صيانة-السيارة':cur?'كشف-حساب-'+cur:tab.startsWith('B:')?secOf(tab).t:tab==='G'?'الذهب':tab==='S'?'الأرصدة':'القيود')+'-'+today()+'.csv';a.click();
 }
 function openG(id,sell){
  gEdit=id||null;const x=id?G.lots.find(l=>l.id===id):null;
@@ -740,6 +864,7 @@ async function savePrices(){
  save();render();sync();
 }
 $('view').onclick=e=>{
+ if(tab==='M'){const c=e.target.closest('[data-mm]');if(c){MF.m=c.dataset.mm;renderMemFull();return}if(e.target.closest('#mfClr')){MF={m:'all',d:'',mo:'',y:'',q:''};renderMemFull();return}if(e.target.closest('#mBirthEd')){openBirth();return}const r=e.target.closest('[data-me]');if(r)openM(r.dataset.me);return}
  if(tab==='C'){if(e.target.closest('#ckmSave')){saveKm();return}if(e.target.closest('#ciEdit')){openCI();return}const r=e.target.closest('tr[data-ce]');if(r)openC(r.dataset.ce);return}
  if(tab.startsWith('B:')){const r=e.target.closest('tr[data-le]');if(r)openL(r.dataset.le);return}
  if(tab==='G'&&!cur){
@@ -752,6 +877,11 @@ $('bHist').onclick=()=>{const hist={};G.prices.forEach(p=>{(hist[p.price_date]=h
  $('hB').innerHTML=ds.length?'<table class="grid" style="min-width:0"><thead><tr><th>التاريخ</th><th>عيار 24</th><th>عيار 21</th></tr></thead><tbody>'+ds.map(d=>`<tr><td>${fd(d)}</td><td class="n">${hist[d][24]?fmt(hist[d][24]):'-'}</td><td class="n">${hist[d][21]?fmt(hist[d][21]):'-'}</td></tr>`).join('')+'</tbody></table>':'<div class="empty">لسه ما اتسجلتش أسعار</div>';
  $('mHist').classList.add('on')};$('hClose').onclick=()=>$('mHist').classList.remove('on');
 $('iSave').onclick=saveCI;$('iCancel').onclick=()=>$('mCI').classList.remove('on');$('bCar').onclick=()=>openC();$('cSave').onclick=saveC;$('cCancel').onclick=closeC;$('cDel').onclick=delC;$('cChips').onclick=e=>{const c=e.target.closest('[data-k]');if(c){$('cK').value=c.dataset.k;$('cO').focus()}};
+function renderMemFull(){const a=document.activeElement;if(a)a.blur();renderMem()}
+$('bMem').onclick=()=>openM();$('mmSave').onclick=saveM;$('mmCancel').onclick=closeM;$('mmDel').onclick=delM;['mmD','mmM','mmY'].forEach(i=>$(i).oninput=mmAge);
+$('bMemImp').onclick=()=>{$('mImpRes').innerHTML='';$('mImpSave').disabled=true;$('mImpSave').textContent='حفظ';$('mMemImp').classList.add('on')};$('mImpPrev').onclick=parseImp;$('mImpSave').onclick=saveImp;$('mImpCancel').onclick=()=>$('mMemImp').classList.remove('on');
+$('bbSave').onclick=saveBirth;$('bbCancel').onclick=()=>$('mBirth').classList.remove('on');
+document.addEventListener('input',e=>{const t=e.target;if(tab==='M'&&t.id&&/^mf[DMYQ]$/.test(t.id)){MF.d=nd($('mfD').value).replace(/\D/g,'');MF.mo=nd($('mfM').value).replace(/\D/g,'');MF.y=nd($('mfY').value).replace(/\D/g,'');MF.q=$('mfQ').value;memRes()}});
 $('bGold').onclick=()=>openG();$('bLD').onclick=()=>openL(null,'d');$('bLC').onclick=()=>openL(null,'c');$('lgSave').onclick=saveL;$('lgCancel').onclick=closeL;$('lgDel').onclick=delL;$('gSave').onclick=saveG;$('gG').oninput=$('gC').oninput=gHint;$('gCancel').onclick=closeG;$('gDel').onclick=delG;
 $('tL').onclick=()=>{tab='L';cur=null;render()};$('tS').onclick=()=>{tab='S';cur=null;render()};
 $('menu').onclick=e=>{const b=e.target.closest('[data-s]');if(b)goSection(b.dataset.s)};$('bMenu').onclick=()=>openMenu(!document.body.classList.contains('menu-open'));$('menuBg').onclick=()=>openMenu(false);
