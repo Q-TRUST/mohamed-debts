@@ -346,18 +346,18 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
  <div class="chips" id="chips"></div>
  <div class="two"><div><label>مدين</label><input id="eD" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" placeholder="0"></div><div><label>دائن</label><input id="eC" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" placeholder="0"></div></div>
  <label>البيان</label><input id="eText">
- <label>التاريخ</label><input id="eDate" type="date">
+ <label>التاريخ</label><input id="eDate" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off">
  <div class="acts"><button class="bt p" id="eSave" style="flex:2">حفظ</button><button class="bt" id="eCancel">إلغاء</button></div>
  <button class="bt" id="eDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف القيد</button>
 </div></div>
 
 <div class="modal" id="mGold"><div class="sheet">
  <h3 id="gTitle">شراء ذهب</h3>
- <div class="two"><div><label>تاريخ الشراء</label><input id="gD" type="date"></div><div><label>العيار</label><select id="gK"><option>24</option><option selected>21</option><option>18</option></select></div></div>
+ <div class="two"><div><label>تاريخ الشراء</label><input id="gD" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div><div><label>العيار</label><select id="gK"><option>24</option><option selected>21</option><option>18</option></select></div></div>
  <div class="two"><div><label>الجرامات</label><input id="gG" type="text" autocomplete="off" inputmode="decimal" step="any"></div><div><label>التكلفة (إجمالي ما دفعته)</label><input id="gC" type="text" autocomplete="off" inputmode="decimal" step="any"></div></div>
  <div class="hint" id="gPg"></div><label>القطعة</label><input id="gT" placeholder="مثلًا: جنيه، سبيكة 5 جرام">
  <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:2px"><div class="hint">لو اتباعت، املا بيانات البيع (وإلا سيبها فاضية)</div>
- <div class="two"><div><label>تاريخ البيع</label><input id="gSD" type="date"></div><div><label>اتباعت بكام (إجمالي)</label><input id="gSP" type="text" autocomplete="off" inputmode="decimal" step="any"></div></div></div>
+ <div class="two"><div><label>تاريخ البيع</label><input id="gSD" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div><div><label>اتباعت بكام (إجمالي)</label><input id="gSP" type="text" autocomplete="off" inputmode="decimal" step="any"></div></div></div>
  <div class="acts"><button class="bt p" id="gSave" style="flex:2">حفظ</button><button class="bt" id="gCancel">إلغاء</button></div>
  <button class="bt" id="gDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف القطعة</button>
 </div></div>
@@ -365,7 +365,7 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
 <div class="modal" id="mLed"><div class="sheet">
  <h3 id="lgTitle">قيد جديد</h3>
  <div class="two"><div><label>مدين</label><input id="lgD" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div><label>دائن</label><input id="lgC" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
- <label>البيان</label><input id="lgT"><label>التاريخ</label><input id="lgDate" type="date">
+ <label>البيان</label><input id="lgT"><label>التاريخ</label><input id="lgDate" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off">
  <div class="acts"><button class="bt p" id="lgSave" style="flex:2">حفظ</button><button class="bt" id="lgCancel">إلغاء</button></div>
  <button class="bt" id="lgDel" style="width:100%;margin-top:8px;display:none;color:var(--r)">حذف القيد</button>
 </div></div>
@@ -374,8 +374,8 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
  <h3 id="cTitle">صيانة جديدة</h3>
  <label>نوع الصيانة</label><input id="cK" list="ckd" autocomplete="off" placeholder="مثلًا: تغيير زيت"><datalist id="ckd"><option value="تغيير زيت"><option value="فلتر زيت"><option value="فلتر هواء"><option value="فلتر بنزين"><option value="فلتر مكيف"><option value="فرامل"><option value="كاوتش"><option value="بطارية"><option value="سيور"><option value="شمعات"><option value="زيت فتيس"><option value="مياه رادياتير"></datalist>
  <div class="chips" id="cChips"></div>
- <div class="two"><div><label>تاريخ الصيانة</label><input id="cD" type="date"></div><div><label>العداد وقت الصيانة (كم)</label><input id="cO" type="text" autocomplete="off" inputmode="decimal" placeholder="0"></div></div>
- <div class="two"><div><label>الصيانة الجاية عند (كم)</label><input id="cNK" type="text" autocomplete="off" inputmode="decimal" placeholder="اختياري"></div><div><label>أو بتاريخ</label><input id="cND" type="date"></div></div>
+ <div class="two"><div><label>تاريخ الصيانة</label><input id="cD" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div><div><label>العداد وقت الصيانة (كم)</label><input id="cO" type="text" autocomplete="off" inputmode="decimal" placeholder="0"></div></div>
+ <div class="two"><div><label>الصيانة الجاية عند (كم)</label><input id="cNK" type="text" autocomplete="off" inputmode="decimal" placeholder="اختياري"></div><div><label>أو بتاريخ</label><input id="cND" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div></div>
  <label>التكلفة (اختياري)</label><input id="cC" type="text" autocomplete="off" inputmode="decimal" placeholder="0">
  <label>ملاحظات</label><input id="cN">
  <div class="acts"><button class="bt p" id="cSave" style="flex:2">حفظ</button><button class="bt" id="cCancel">إلغاء</button></div>
@@ -385,7 +385,7 @@ body.led .tools .grp.out,body.gold .tools .grp.out{border-right:0;padding-right:
 <div class="modal" id="mCI"><div class="sheet">
  <h3>بيانات العربية</h3>
  <div class="two"><div><label>رقم اللوحة</label><input id="iP" autocomplete="off"></div><div><label>رقم الرخصة</label><input id="iL" autocomplete="off"></div></div>
- <div class="two"><div><label>تاريخ الشراء</label><input id="iB" type="date"></div><div><label>تاريخ انتهاء الرخصة</label><input id="iE" type="date"></div></div>
+ <div class="two"><div><label>تاريخ الشراء</label><input id="iB" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div><div><label>تاريخ انتهاء الرخصة</label><input id="iE" type="text" inputmode="numeric" data-dt="1" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off"></div></div>
  <label>ملاحظات</label><input id="iN">
  <div class="acts"><button class="bt p" id="iSave" style="flex:2">حفظ</button><button class="bt" id="iCancel">إلغاء</button></div>
 </div></div>
@@ -450,7 +450,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const bl=x=>x>0?`<span class="g">${fmt(x)} مدين</span>`:x<0?`<span class="r">${fmt(-x)} دائن</span>`:'0';
 const key=e=>e.date+'|'+e.id;
 const cs=n=>matchMedia('(max-width:640px)').matches?n-1:n;
-const fd=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(2,4);
+const fd=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
 
 function setKpi(a){const k=$('kpi');k.style.setProperty('--n',a.length);k.classList.toggle('k4',a.length===4);k.innerHTML=a.map(x=>`<div class="${x[2]}"><small>${x[0]}</small><b>${x[1]}</b>${x[3]?`<em>${x[3]}</em>`:''}</div>`).join('')}
 const plx=x=>`<span class="pl ${x>=0?'up':'dn'}">${x>0?'+':''}${fmt(x)}</span>`;
@@ -495,7 +495,7 @@ function renderLedger(book){
  const td=L.reduce((a,r)=>a+r.x.debit,0),tc=L.reduce((a,r)=>a+r.x.credit,0);
  const last=L.length?L[L.length-1].x.date:'';
  setKpi([['إجمالي مدين',fmt(td),'d',L.length+' قيد'],['إجمالي دائن',fmt(tc),'c',''],['الرصيد',bl(td-tc),'n',last?'آخر قيد '+fd(last):'']]);
- $('sT').textContent=s.t;$('sS').textContent='محمد عباس · تاريخ الكشف '+today();
+ $('sT').textContent=s.t;$('sS').textContent='محمد عباس · تاريخ الكشف '+fd(today());
  $('bar').style.display='none';
  $('view').innerHTML=L.length?`<table class="grid"><thead><tr><th>#</th><th>التاريخ</th><th class="hm">اليوم</th><th class="hm">مضى (سنة)</th><th class="hm">شهر</th><th class="hm">يوم</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody>`+
   L.map((r,i)=>{const e=elapsed(r.x.date);return `<tr data-le="${r.x.id}"><td class="idx">${i+1}</td><td>${fd(r.x.date)}</td><td class="hm">${wday(r.x.date)}</td><td class="hm">${e.y}</td><td class="hm">${e.m}</td><td class="hm">${e.d}</td><td class="t">${esc(r.x.text||'')}<small class="mo">${elTxt(r.x.date)}</small></td><td class="n g">${r.x.debit?fmt(r.x.debit):''}</td><td class="n r">${r.x.credit?fmt(r.x.credit):''}</td><td class="n">${fmt(r.b)}</td></tr>`}).join('')+
@@ -521,7 +521,7 @@ function renderCar(){
  const rows=carRows(),km=curKm();
  const od=rows.filter(x=>x.st===2).length,so=rows.filter(x=>x.st===1).length;
  setKpi([['متأخرة',od,'c'],['قريبة',so,'n'],['العداد الحالي',km?fmt(km)+' كم':'—','d']]);
- $('sT').textContent='صيانة السيارة — كيا ريو 2013';$('sS').textContent='محمد عباس · تاريخ الكشف '+today();
+ $('sT').textContent='صيانة السيارة — كيا ريو 2013';$('sS').textContent='محمد عباس · تاريخ الكشف '+fd(today());
  $('bar').style.display='none';
  const ord=x=>x.st===2?0:x.st===1?1:x.st===0?2:x.st===-1?3:4;
  rows.sort((a,b)=>ord(a)-ord(b)||(b.r.svc_date||'').localeCompare(a.r.svc_date||''));
@@ -591,7 +591,7 @@ function memRes(){
 function renderMem(){
  const tdy=MEM.filter(r=>{const a=anniv(r.d);return a.days===0&&a.years>0}),nr=MEM.filter(r=>{const a=anniv(r.d);return a.days>=1&&a.days<=30}).length;
  setKpi([['ذكريات النهارده',tdy.length,'c'],['قريبة (30 يوم)',nr,'n'],['إجمالي الذكريات',MEM.length,'d']]);
- $('sT').textContent='متابعة الذكريات';$('sS').textContent='محمد عباس · تاريخ الكشف '+today();$('bar').style.display='none';
+ $('sT').textContent='متابعة الذكريات';$('sS').textContent='محمد عباس · تاريخ الكشف '+fd(today());$('bar').style.display='none';
  const fa=document.activeElement&&/^mf/.test(document.activeElement.id||'');
  if(fa&&$('mres')){memRes();return}
  const ch=(m,t)=>`<span data-mm="${m}" class="${MF.m===m?'on':''}">${t}</span>`;
@@ -701,18 +701,18 @@ function render(){
   const L=withBal().filter(x=>x.e.party===cur);
   const sd=L.reduce((s,x)=>s+x.e.debit,0),sc=L.reduce((s,x)=>s+x.e.credit,0);
   $('bName').textContent='كشف حساب: '+cur;$('sT').textContent='كشف حساب — '+cur;
-  $('sS').textContent=`محمد عباس · ${L.length?L[0].e.date+' إلى '+L[L.length-1].e.date+' · ':''}تاريخ الكشف ${today()}`;
+  $('sS').textContent=`محمد عباس · ${L.length?fd(L[0].e.date)+' إلى '+fd(L[L.length-1].e.date)+' · ':''}تاريخ الكشف ${fd(today())}`;
   html=L.length?`<table class="grid"><thead><tr><th>#</th><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody>`+
    L.map((x,i)=>`<tr data-e="${x.e.id}"><td class="idx">${i+1}</td><td>${fd(x.e.date)}</td><td class="t">${esc(x.e.text||'')}</td><td class="n g">${x.e.debit?fmt(x.e.debit):''}</td><td class="n r">${x.e.credit?fmt(x.e.credit):''}</td><td class="n">${bl(x.b)}</td></tr>`).join('')+
    `</tbody><tfoot><tr><td colspan="${cs(3)}">الإجمالي</td><td class="n">${fmt(sd)}</td><td class="n">${fmt(sc)}</td><td class="n">${bl(sd-sc)}</td></tr></tfoot></table>`:'<div class="empty">مفيش قيود لهذا الاسم</div>';
  }else if(tab==='S'){
-  $('sT').textContent='ملخص الأرصدة';$('sS').textContent='محمد عباس · تاريخ الكشف '+today();
+  $('sT').textContent='ملخص الأرصدة';$('sS').textContent='محمد عباس · تاريخ الكشف '+fd(today());
   const ps=parties().filter(p=>!q||p.name.includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
   html=ps.length?`<table class="grid"><thead><tr><th>#</th><th>الاسم</th><th>عدد القيود</th><th>مدين</th><th>دائن</th><th>الرصيد</th><th></th></tr></thead><tbody>`+
    ps.map((p,i)=>`<tr data-p="${esc(p.name)}"><td class="idx">${i+1}</td><td><b>${esc(p.name)}</b></td><td class="n">${p.n}</td><td class="n g">${fmt(p.d)}</td><td class="n r">${fmt(p.c)}</td><td class="n">${bl(p.d-p.c)}</td><td style="color:var(--navy);font-weight:bold">كشف حساب ←</td></tr>`).join('')+
    `</tbody><tfoot><tr><td colspan="${cs(2)}">الإجمالي (${ps.length})</td><td class="n">${ps.reduce((s,p)=>s+p.n,0)}</td><td class="n">${fmt(ps.reduce((s,p)=>s+p.d,0))}</td><td class="n">${fmt(ps.reduce((s,p)=>s+p.c,0))}</td><td class="n">${bl(ps.reduce((s,p)=>s+p.d-p.c,0))}</td><td></td></tr></tfoot></table>`:'<div class="empty">مفيش أسماء</div>';
  }else{
-  $('sT').textContent='سجل القيود';$('sS').textContent='محمد عباس · تاريخ الكشف '+today();
+  $('sT').textContent='سجل القيود';$('sS').textContent='محمد عباس · تاريخ الكشف '+fd(today());
   const L=withBal().filter(x=>!q||x.e.party.includes(q)||(x.e.text||'').includes(q)).sort((a,b)=>key(a.e).localeCompare(key(b.e)));
   const sd=L.reduce((s,x)=>s+x.e.debit,0),sc=L.reduce((s,x)=>s+x.e.credit,0);
   html=L.length?`<table class="grid"><thead><tr><th>#</th><th>التاريخ</th><th>الاسم</th><th>البيان</th><th>مدين</th><th>دائن</th></tr></thead><tbody>`+
@@ -822,7 +822,7 @@ function csv(){
  else if(cur){rows=[['#','التاريخ','البيان','مدين','دائن','الرصيد']].concat(withBal().filter(x=>x.e.party===cur).map((x,i)=>[i+1,x.e.date,x.e.text,x.e.debit||'',x.e.credit||'',x.b]))}
  else if(tab==='S'){rows=[['الاسم','عدد القيود','مدين','دائن','الرصيد']].concat(parties().map(p=>[p.name,p.n,p.d,p.c,p.d-p.c]))}
  else{rows=[['#','التاريخ','الاسم','البيان','مدين','دائن']].concat(withBal().map((x,i)=>[i+1,x.e.date,x.e.party,x.e.text,x.e.debit||'',x.e.credit||'']))}
- const s='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const s='﻿'+rows.map(r=>r.map(v=>(typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)?fd(v):v)).map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));
  a.download=(tab==='M'?'الذكريات':tab==='C'?'صيانة-السيارة':cur?'كشف-حساب-'+cur:tab.startsWith('B:')?secOf(tab).t:tab==='G'?'الذهب':tab==='S'?'الأرصدة':'القيود')+'-'+today()+'.csv';a.click();
 }
@@ -899,6 +899,16 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches
  const i=v.indexOf('.');if(i>=0)v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'');
  if(v!==t.value)t.value=v});
 document.addEventListener('wheel',()=>{if(document.activeElement&&document.activeElement.type==='number')document.activeElement.blur()},{passive:true});
+
+/* ===== Date inputs: always DD/MM/YYYY (value stays ISO internally) ===== */
+document.querySelectorAll('input[data-dt]').forEach(el=>{
+ const proto=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+ Object.defineProperty(el,'value',{get(){const t=proto.get.call(this).trim();const m=t.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m&&okDate(m[3],m[2],m[1])?m[3]+'-'+m[2]+'-'+m[1]:''},
+  set(v){proto.set.call(this,/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.slice(8)+'/'+v.slice(5,7)+'/'+v.slice(0,4):'');this.style.borderColor=''}});
+ el.addEventListener('input',()=>{let d=nd(proto.get.call(el)).replace(/\D/g,'').slice(0,8),o=d.slice(0,2);if(d.length>2)o+='/'+d.slice(2,4);if(d.length>4)o+='/'+d.slice(4);proto.set.call(el,o);el.style.borderColor=''});
+});
+const dtBad=el=>{const t=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').get.call(el).trim();return t&&!el.value};
+['eSave','gSave','lgSave','cSave','iSave','mmSave'].forEach(id=>$(id).addEventListener('click',e=>{const b=[...$(id).closest('.sheet').querySelectorAll('input[data-dt]')].find(dtBad);if(b){e.stopImmediatePropagation();b.style.borderColor='var(--r)';b.focus()}},true));
 openLock();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
