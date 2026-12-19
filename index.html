@@ -336,6 +336,20 @@ body.wor .sheetbox{border:0;background:none;max-height:none;overflow:visible;min
 .wsearch{width:100%;max-width:340px;padding:9px;border:1px solid #c3ccd8;border-radius:8px;font:inherit;text-align:center;margin:8px auto 0;display:block}
 .sheet textarea.wta{width:100%;min-height:110px;text-align:center;font:inherit;font-size:17px;padding:9px;border:1px solid #c3ccd8;border-radius:8px;box-sizing:border-box}
 .sheet select{text-align:center;text-align-last:center}
+
+.wtop{max-width:760px;margin:0 auto 6px}.wpct{text-align:center;font-size:13px;color:var(--mut);margin:-6px 0 8px}
+#wres{max-width:760px;margin:0 auto}
+.wsec{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.wch{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;width:100%;border:0;background:#f6f8fb;padding:12px 14px;font:inherit;cursor:pointer;text-align:center;color:var(--navy)}
+.wch b{font-size:16px}.wca{color:var(--mut)}.wcn{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}.wcn.ok{color:var(--g);font-weight:700}
+.wcb{grid-column:1/4;height:5px;background:#e6ebf1;border-radius:9px;overflow:hidden;display:block}.wcb u{display:block;height:100%;background:var(--g);text-decoration:none}
+.wbody{padding:8px 10px 4px}
+.wbody .wi{border:0;border-bottom:1px solid #eef1f5;border-radius:0;margin:0;padding:12px 6px}.wbody .wi:last-child{border-bottom:0}
+.wbody .wi.dn{background:#f4faf6}
+.wt{font-size:18px;line-height:2}
+.bt.sm{padding:7px 14px;font-size:13.5px}
+.wtag{background:#e9eef4;border-radius:12px;padding:2px 10px;font-size:12px;color:var(--mut)}
+.wed{border:0;background:none;color:var(--mut);font-size:17px;cursor:pointer;padding:4px 8px}
 </style>
 </head>
 <body>
@@ -474,7 +488,7 @@ let G=JSON.parse(LS.dGold||'{"lots":[],"prices":[]}'),gEdit=null;
 let LG=JSON.parse(LS.dLedger||'[]'),lEdit=null,lBook='';
 let CAR=JSON.parse(LS.dCar||'[]'),CKM=LS.dCarKm||'',cEdit=null,cSnap='',CI=JSON.parse(LS.dCarInfo||'null');
 let MEM=JSON.parse(LS.dMem||'[]'),BIRTH=LS.dBirth||'',mEdit=null,mSnap='',MF={m:'all',d:'',mo:'',y:'',q:''};
-let WI=JSON.parse(LS.dWI||'[]'),WL=JSON.parse(LS.dWL||'[]'),WC=JSON.parse(LS.dWC||'{}'),wEdit=null,wSnap='',WF={f:'all',c:'',q:''},wShown='',WO={};
+let WI=JSON.parse(LS.dWI||'[]'),WL=JSON.parse(LS.dWL||'[]'),WC=JSON.parse(LS.dWC||'{}'),wEdit=null,wSnap='',WF={f:'all',c:'',q:''},wShown='',WO={},WOpen=JSON.parse(LS.dWOpen||'{}');
 let E=JSON.parse(LS.dEntries||'[]'),Q=JSON.parse(LS.dQueue||'[]'),cur=null,tab='L',editId=null,busy=false;
 let PIN='';const pin=()=>PIN;
 async function hashP(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mdl-v1:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x:'+p}}
@@ -861,7 +875,7 @@ function unlock(p){PIN=p;$('mLock').classList.remove('on');document.body.classLi
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hideT=Date.now();else if(PIN&&hideT&&Date.now()-hideT>60000)lockApp()});
 function csv(){
  let rows;
- if(tab==='W'){rows=[['التاريخ','اليوم','البند','التصنيف','العدد','تم']].concat(WL.filter(l=>l.i!=='_tasb').slice().sort((a,b)=>b.d.localeCompare(a.d)).map(l=>{const it=WI.find(x=>x.id===l.i);return[l.d,wday(l.d),it?it.t:l.i,it?it.c:'',l.c,l.x?'نعم':'لا']}).concat(WL.filter(l=>l.i==='_tasb').map(l=>[l.d,wday(l.d),'المسبحة','',l.c,'']))) }
+ if(tab==='W'){rows=[['التاريخ','اليوم','البند','التصنيف','العدد','تم']].concat(WL.filter(l=>l.i!=='_tasb').slice().sort((a,b)=>b.d.localeCompare(a.d)).map(l=>{const it=WI.find(x=>x.id===l.i);return[l.d,wday(l.d),it?it.t:l.i,it?it.c:'',l.c,l.x?'نعم':'لا']})) }
  else if(tab==='M'){rows=[['التاريخ','اليوم','الحدث','عمري وقتها','ملاحظات','التصنيف']].concat(memFiltered().map(r=>[r.d,wday(r.d),r.t,ageAt(r.d),r.n||'',r.c||'']))}
  else if(tab==='C'){rows=[['النوع','تاريخ الصيانة','العداد','الجاية عند (كم)','الجاية بتاريخ','التكلفة','ملاحظات']].concat(CAR.map(r=>[r.kind,r.svc_date||'',r.odo??'',r.next_km??'',r.next_date||'',r.cost??'',r.notes||'']))}
  else if(tab.startsWith('B:')){rows=[['#','التاريخ','اليوم','مضى (سنة)','شهر','يوم','البيان','مدين','دائن','الرصيد']].concat(ledRows(tab.slice(2)).map((r,i)=>{const e=elapsed(r.x.date);return[i+1,r.x.date,wday(r.x.date),e.y,e.m,e.d,r.x.text,r.x.debit||'',r.x.credit||'',r.b]}))}
@@ -942,49 +956,49 @@ function wSet(id,d,c,x){const k=WL.findIndex(l=>l.i===id&&l.d===d);
  Q=Q.filter(o=>!(o.a==='wlog'&&o.i===id&&o.d===d));Q.push({a:'wlog',i:id,d,c,x});save()}
 function wAct(a,id){
  const day=wNow(),it=WI.find(x=>x.id===id);
- if(a==='tb'){const c=((wLog('_tasb',day)||{}).c||0)+1;wSet('_tasb',day,c,false);render();sync();return}
  if(!it)return;const s=wState(it,day);
  if(a==='tap'){if(s.x)return;const c=s.c+1;wSet(id,day,c,c>=it.n)}
  else if(a==='minus'){if(s.c>0)wSet(id,day,s.c-1,false)}
  else if(a==='undo'){const ws=it.r==='w'?wWeek(day):day;WL.filter(l=>l.i===id&&l.d>=ws&&l.d<=day).forEach(l=>wSet(id,l.d,0,false))}
  render();sync()}
 function wList(day){
- const q=WF.q.trim(),qn=q;
- let L=WI.map(it=>({it,s:wState(it,day)}));
+ const q=WF.q.trim(),filt=!!(q||WF.f!=='all'||WF.c);
+ const all=WI.map(it=>({it,s:wState(it,day)}));
+ let L=all;
  if(WF.f==='todo')L=L.filter(z=>!z.s.x);if(WF.f==='done')L=L.filter(z=>z.s.x);
  if(WF.c)L=L.filter(z=>z.it.c===WF.c);
- if(qn)L=L.filter(z=>(z.it.t+' '+z.it.c).includes(qn));
+ if(q)L=L.filter(z=>(z.it.t+' '+z.it.c).includes(q));
  if(!L.length)return '<div class="empty">'+(WI.length?'مفيش بنود بالفلتر ده':'لسه مفيش بنود. اضغط «+ بند».')+'</div>';
  const cats=[...new Set(WI.map(x=>x.c))].sort((a,b)=>{const ia=WCATS.indexOf(a),ib=WCATS.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)});
  return cats.map(c=>{const g=L.filter(z=>z.it.c===c);if(!g.length)return '';
-  const dn=g.filter(z=>z.s.x).length;
-  return `<div class="wh">${esc(c||'من غير تصنيف')} <small>(${dn}/${g.length})</small></div>`+g.map(({it,s})=>{
-   const btn=s.x?`<span class="wok">✓ تم</span><button class="bt" data-wa="undo" data-id="${esc(it.id)}">↺ تراجع</button>`:
-    it.n>1?`<button class="bt g" data-wa="tap" data-id="${esc(it.id)}">＋1 (${s.c}/${it.n})</button>${s.c>0?`<button class="bt" data-wa="minus" data-id="${esc(it.id)}">−1</button>`:''}`:
-    `<button class="bt g" data-wa="tap" data-id="${esc(it.id)}">✓ تم</button>`;
-   return `<div class="wi${s.x?' dn':''}"><div class="wt">${esc(it.t)}</div><div class="wm">${it.n>1?`<span>العدد ${it.n}</span>`:''}${it.r==='w'?'<span>أسبوعي</span>':''}</div><div class="wa">${btn}<button class="bt" data-we="${esc(it.id)}">✎ تعديل</button></div></div>`}).join('')}).join('')}
+  const ag=all.filter(z=>z.it.c===c),dn=ag.filter(z=>z.s.x).length,pc=ag.length?Math.round(dn/ag.length*100):0,open=filt||WOpen[c];
+  const head=`<button class="wch" data-wt="${esc(c)}"><span class="wca">${open?'▾':'◂'}</span><b>${esc(c||'من غير تصنيف')}</b><span class="wcn${dn===ag.length?' ok':''}">${dn} / ${ag.length}</span><i class="wcb"><u style="width:${pc}%"></u></i></button>`;
+  if(!open)return `<section class="wsec">${head}</section>`;
+  return `<section class="wsec open">${head}<div class="wbody">`+g.map(({it,s})=>{
+   const btn=s.x?`<span class="wok">✓ تم</span><button class="bt sm" data-wa="undo" data-id="${esc(it.id)}">↺ تراجع</button>`:
+    it.n>1?`<button class="bt g sm" data-wa="tap" data-id="${esc(it.id)}">＋1 &nbsp;(${s.c} / ${it.n})</button>${s.c>0?`<button class="bt sm" data-wa="minus" data-id="${esc(it.id)}">−1</button>`:''}`:
+    `<button class="bt g sm" data-wa="tap" data-id="${esc(it.id)}">✓ تم</button>`;
+   return `<div class="wi${s.x?' dn':''}"><div class="wt">${esc(it.t)}</div><div class="wa">${btn}${it.n>1?`<span class="wtag">العدد ${it.n}</span>`:''}${it.r==='w'?'<span class="wtag">أسبوعي</span>':''}<button class="wed" data-we="${esc(it.id)}" title="تعديل">✎</button></div></div>`}).join('')+'</div></section>'}).join('')}
 function renderWor(){
  const day=wNow();wShown=day;
  const st=WI.map(it=>wState(it,day)),done=st.filter(s=>s.x).length,tot=WI.length,pct=tot?Math.round(done/tot*100):0;
- const tb=(wLog('_tasb',day)||{}).c||0;
- setKpi([['تم النهارده',done,'d','من '+tot+' بند'],['المتبقي',tot-done,'c'],['إنجاز اليوم',pct+'%','n'],['المسبحة',tb,'n','عدّ النهارده']]);
+ setKpi([['تم النهارده',done,'d','من '+tot+' بند'],['المتبقي',tot-done,'c'],['إنجاز اليوم',pct+'%','n']]);
  $('sT').textContent='العبادات اليومية';$('sS').textContent='محمد عباس · اليوم '+day+' · '+wday(day);$('bar').style.display='none';
  const fa=document.activeElement&&document.activeElement.id==='wfQ';
  if(fa&&$('wres')){$('wres').innerHTML=wList(day);return}
  const ch=(a,v,t)=>`<span data-${a}="${esc(v)}" class="${(a==='wf'?WF.f===v:WF.c===v)?'on':''}">${t}</span>`;
  const cats=[...new Set(WI.map(x=>x.c))].filter(Boolean);
- $('view').innerHTML=`<div class="wbar"><i style="width:${pct}%"></i></div>
- <div class="tasb"><div class="hint">المسبحة (عدّاد حر)</div><b>${tb}</b><button class="bt g big" data-wa="tb">＋1</button><button class="bt" data-wa="tbz">تصفير</button></div>
+ $('view').innerHTML=`<div class="wtop"><div class="wbar"><i style="width:${pct}%"></i></div><div class="wpct">${done} من ${tot} · ${pct}%</div>
  <div class="chips">${ch('wf','all','الكل')}${ch('wf','todo','المتبقي')}${ch('wf','done','المنجز')}</div>
  <div class="chips">${ch('wc','','كل التصنيفات')}${cats.map(c=>ch('wc',c,esc(c))).join('')}</div>
- <input id="wfQ" class="wsearch" placeholder="🔍 بحث" autocomplete="off" value="${esc(WF.q)}">
- <div id="wres" style="margin-top:6px">${wList(day)}</div>`}
+ <input id="wfQ" class="wsearch" placeholder="🔍 بحث" autocomplete="off" value="${esc(WF.q)}"></div>
+ <div id="wres">${wList(day)}</div>`}
 async function wClick(e){
  const f=e.target.closest('[data-wf]');if(f){WF.f=f.dataset.wf;render();return}
  const c=e.target.closest('[data-wc]');if(c){WF.c=c.dataset.wc;render();return}
  const a=e.target.closest('[data-wa]');
- if(a){if(a.dataset.wa==='tbz'){const day=wNow(),n=(wLog('_tasb',day)||{}).c||0;if(!n)return;
-   if(await ask('تصفير المسبحة','هتصفّر عدّاد المسبحة بتاع النهارده:'+box(['العدّاد الحالي <b>'+n+'</b>']),'اه، صفّر',true)){wSet('_tasb',day,0,false);render();sync()}return}
+ const tg=e.target.closest('[data-wt]');if(tg){const c=tg.dataset.wt;WOpen[c]=!WOpen[c];LS.dWOpen=JSON.stringify(WOpen);render();return}
+ if(a){
   wAct(a.dataset.wa,a.dataset.id);return}
  const ed=e.target.closest('[data-we]');if(ed)openW(ed.dataset.we)}
 const wVals=()=>[$('wT').value,$('wC').value,$('wN').value,$('wR').value].join('|');
@@ -1010,9 +1024,9 @@ function openWSet(){$('wRst').value=WC.reset||'0';$('mWSet').classList.add('on')
 function saveWSet(){let v=Math.floor(parseFloat(nd($('wRst').value))||0);v=Math.max(0,Math.min(6,v));
  WC.reset=String(v);Q=Q.filter(o=>!(o.a==='wset'&&o.k==='reset'));Q.push({a:'wset',k:'reset',v:String(v)});save();$('mWSet').classList.remove('on');render();sync()}
 function openWHist(){
- const by={};WL.forEach(l=>{const o=by[l.d]||(by[l.d]={n:0,t:0,its:[]});if(l.i==='_tasb')o.t=l.c;else if(l.x){const it=WI.find(x=>x.id===l.i);if(it){o.n++;o.its.push(it)}}});
+ const by={};WL.forEach(l=>{const o=by[l.d]||(by[l.d]={n:0,t:0,its:[]});if(l.i==='_tasb')return;if(l.x){const it=WI.find(x=>x.id===l.i);if(it){o.n++;o.its.push(it)}}});
  const ds=Object.keys(by).sort().reverse();
- $('wHB').innerHTML=ds.length?'<table class="grid" style="min-width:0"><thead><tr><th>التاريخ</th><th>اليوم</th><th>منجز</th><th>المسبحة</th></tr></thead><tbody>'+ds.map(d=>`<tr data-wd="${d}" style="cursor:pointer"><td>${d}</td><td>${wday(d)}</td><td class="n">${by[d].n}</td><td class="n">${by[d].t||'-'}</td></tr>`+(WO[d]?`<tr><td colspan="4" style="text-align:center;line-height:1.9;font-size:13px">${by[d].its.map(i=>esc(i.t.length>60?i.t.slice(0,60)+'…':i.t)).join('<br>')||'—'}</td></tr>`:'')).join('')+'</tbody></table>':'<div class="empty">لسه مفيش سجل</div>';
+ $('wHB').innerHTML=ds.length?'<table class="grid" style="min-width:0"><thead><tr><th>التاريخ</th><th>اليوم</th><th>منجز</th></tr></thead><tbody>'+ds.map(d=>`<tr data-wd="${d}" style="cursor:pointer"><td>${d}</td><td>${wday(d)}</td><td class="n">${by[d].n}</td></tr>`+(WO[d]?`<tr><td colspan="3" style="text-align:center;line-height:1.9;font-size:13px">${by[d].its.map(i=>esc(i.t.length>60?i.t.slice(0,60)+'…':i.t)).join('<br>')||'—'}</td></tr>`:'')).join('')+'</tbody></table>':'<div class="empty">لسه مفيش سجل</div>';
  $('mWHist').classList.add('on')}
 
 function renderMemFull(){const a=document.activeElement;if(a)a.blur();renderMem()}
