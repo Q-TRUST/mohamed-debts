@@ -350,6 +350,21 @@ body.wor .sheetbox{border:0;background:none;max-height:none;overflow:visible;min
 .bt.sm{padding:7px 14px;font-size:13.5px}
 .wtag{background:#e9eef4;border-radius:12px;padding:2px 10px;font-size:12px;color:var(--mut)}
 .wed{border:0;background:none;color:var(--mut);font-size:17px;cursor:pointer;padding:4px 8px}
+
+.wgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0 14px}.wgrid .wcat{flex:1 1 calc(50% - 10px);max-width:calc(50% - 5px)}
+@media(min-width:900px){.wgrid .wcat{flex:1 1 calc(33.3% - 10px);max-width:calc(33.3% - 7px)}}
+.wcat{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 10px;font:inherit;cursor:pointer;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.06)}
+.wcat b{font-size:16px;color:var(--navy);line-height:1.5}.wcat .wn{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.wcat small{color:var(--mut);font-size:12.5px}.wcat.ok{background:#f1f8f3;border-color:#bfe0c8}.wcat.ok small{color:var(--g);font-weight:700}
+.wcat .wcb{width:100%;height:6px;background:#e6ebf1;border-radius:9px;overflow:hidden;display:block}.wcat .wcb u{display:block;height:100%;background:var(--g);text-decoration:none}
+.wch2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.wch2 h3{margin:0;font-size:15px;color:var(--navy)}
+.wbars{display:flex;gap:6px;align-items:flex-end;justify-content:center;height:130px;margin:8px 0}.wbr{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:1;max-width:60px;height:100%}
+.wbr u{display:block;width:70%;background:#9fb3c8;border-radius:5px 5px 0 0;text-decoration:none}.wbr.td u{background:var(--g)}.wbr em{font-style:normal;font-size:12px;font-weight:700;color:var(--navy);min-height:16px}.wbr small{font-size:11px;color:var(--mut);margin-top:3px}
+.wbars.t{gap:2px}.wbars.t .wbr{max-width:20px}.wbars.t .wbr em{font-size:9px}.wbars.t .wbr small{font-size:9px}
+.wsh{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:center;margin-bottom:10px}.wsh b{font-size:17px;color:var(--navy)}.wsh span{font-variant-numeric:tabular-nums;color:var(--mut)}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;box-shadow:0 2px 6px rgba(15,23,42,.07)}.wcard.dn{background:#f1f8f3;border-color:#bfe0c8}
+.wt.big{font-size:22px;line-height:2.1;max-height:48vh;overflow:auto;padding:4px 2px}.wbig{font-size:46px}
+.bt.big{font-size:19px;padding:14px 38px}.wnav{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px;border-top:1px solid #eef1f5;padding-top:12px;flex-wrap:wrap}
+.wnav .bt:disabled{opacity:.4}
 </style>
 </head>
 <body>
@@ -844,7 +859,7 @@ async function sync(){
   const mr=await rpc('md_mem_list',{p:pin()});MEM=mr.rows||[];BIRTH=mr.birth||BIRTH;save();
   let wr=await rpc('md_wor_list',{p:pin()});
   if((wr.cfg||{}).seeded!=='1'){if(!(wr.items||[]).length)await rpc('md_wor_bulk',{p:pin(),rows:WSEED});await rpc('md_wor_cfg_set',{p:pin(),kk:'seeded',vv:'1'});wr=await rpc('md_wor_list',{p:pin()})}
-  WI=wr.items||[];WL=wr.log||[];WC=wr.cfg||{};save();
+  WI=wr.items||[];WL=wr.log||[];WC=wr.cfg||{};WC.total=wr.total||0;WC.totalLocal=WL.filter(l=>l.x&&l.i!=='_tasb').length;save();
   if(cur&&!E.some(x=>x.party===cur))cur=null;render();$('st').textContent='✓';
  }catch(e){
   if(e.bad){busy=false;lockApp('الباسورد اتغيّر، اكتبه تاني');return}
@@ -961,50 +976,61 @@ function wAct(a,id){
  else if(a==='minus'){if(s.c>0)wSet(id,day,s.c-1,false)}
  else if(a==='undo'){const ws=it.r==='w'?wWeek(day):day;WL.filter(l=>l.i===id&&l.d>=ws&&l.d<=day).forEach(l=>wSet(id,l.d,0,false))}
  render();sync()}
-function wList(day){
- const q=WF.q.trim(),filt=!!(q||WF.f!=='all'||WF.c);
- const all=WI.map(it=>({it,s:wState(it,day)}));
- let L=all;
- if(WF.f==='todo')L=L.filter(z=>!z.s.x);if(WF.f==='done')L=L.filter(z=>z.s.x);
- if(WF.c)L=L.filter(z=>z.it.c===WF.c);
- if(q)L=L.filter(z=>(z.it.t+' '+z.it.c).includes(q));
- if(!L.length)return '<div class="empty">'+(WI.length?'مفيش بنود بالفلتر ده':'لسه مفيش بنود. اضغط «+ بند».')+'</div>';
- const cats=[...new Set(WI.map(x=>x.c))].sort((a,b)=>{const ia=WCATS.indexOf(a),ib=WCATS.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)});
- return cats.map(c=>{const g=L.filter(z=>z.it.c===c);if(!g.length)return '';
-  const ag=all.filter(z=>z.it.c===c),dn=ag.filter(z=>z.s.x).length,pc=ag.length?Math.round(dn/ag.length*100):0,open=filt||WOpen[c];
-  const head=`<button class="wch" data-wt="${esc(c)}"><span class="wca">${open?'▾':'◂'}</span><b>${esc(c||'من غير تصنيف')}</b><span class="wcn${dn===ag.length?' ok':''}">${dn} / ${ag.length}</span><i class="wcb"><u style="width:${pc}%"></u></i></button>`;
-  if(!open)return `<section class="wsec">${head}</section>`;
-  return `<section class="wsec open">${head}<div class="wbody">`+g.map(({it,s})=>{
-   const btn=s.x?`<span class="wok">✓ تم</span><button class="bt sm" data-wa="undo" data-id="${esc(it.id)}">↺ تراجع</button>`:
-    it.n>1?`<button class="bt g sm" data-wa="tap" data-id="${esc(it.id)}">＋1 &nbsp;(${s.c} / ${it.n})</button>${s.c>0?`<button class="bt sm" data-wa="minus" data-id="${esc(it.id)}">−1</button>`:''}`:
-    `<button class="bt g sm" data-wa="tap" data-id="${esc(it.id)}">✓ تم</button>`;
-   return `<div class="wi${s.x?' dn':''}"><div class="wt">${esc(it.t)}</div><div class="wa">${btn}${it.n>1?`<span class="wtag">العدد ${it.n}</span>`:''}${it.r==='w'?'<span class="wtag">أسبوعي</span>':''}<button class="wed" data-we="${esc(it.id)}" title="تعديل">✎</button></div></div>`}).join('')+'</div></section>'}).join('')}
+let WV={cat:null,q:[],pos:0,rng:7};
+const wIds=()=>new Set(WI.map(x=>x.id));
+function wDayCounts(){const ids=wIds(),m={};WL.forEach(l=>{if(l.x&&ids.has(l.i))m[l.d]=(m[l.d]||0)+1});return m}
+const wAdd=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+function wTotal(){const ids=wIds();let loc=0;WL.forEach(l=>{if(l.x&&l.i!=='_tasb')loc++});return(+WC.total||0)+loc-(+WC.totalLocal||0)}
+function wCats(){return[...new Set(WI.map(x=>x.c))].sort((a,b)=>{const ia=WCATS.indexOf(a),ib=WCATS.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)})}
+function wChart(day){
+ const m=wDayCounts(),n=WV.rng,ds=[];for(let i=n-1;i>=0;i--)ds.push(wAdd(day,-i));
+ const v=ds.map(d=>m[d]||0),mx=Math.max(1,...v),sum=v.reduce((a,b)=>a+b,0),best=Math.max(...v);
+ return `<div class="wch2"><h3>آخر ${n} يوم</h3><div class="chips"><span data-wr="7" class="${n===7?'on':''}">7 أيام</span><span data-wr="30" class="${n===30?'on':''}">30 يوم</span></div>
+ <div class="wbars${n===30?' t':''}">${ds.map((d,i)=>`<div class="wbr${d===day?' td':''}" title="${d}"><em>${v[i]||''}</em><u style="height:${v[i]?Math.max(4,Math.round(v[i]/mx*86)):2}px"></u><small>${n===7?wday(d).replace('ال',''):(+d.slice(8))}</small></div>`).join('')}</div>
+ <div class="hint">المجموع ${sum} · المتوسط ${Math.round(sum/n*10)/10} في اليوم · أحسن يوم ${best}</div></div>`}
+function wSessStart(c,onlyRest){const day=wNow();WV.cat=c;WV.q=WI.filter(it=>it.c===c&&!wState(it,day).x).map(it=>it.id);WV.tot=WV.q.length;WV.pos=0}
+function wCur(){return WV.q[WV.pos]}
 function renderWor(){
  const day=wNow();wShown=day;
  const st=WI.map(it=>wState(it,day)),done=st.filter(s=>s.x).length,tot=WI.length,pct=tot?Math.round(done/tot*100):0;
- setKpi([['تم النهارده',done,'d','من '+tot+' بند'],['المتبقي',tot-done,'c'],['إنجاز اليوم',pct+'%','n']]);
+ setKpi([['تم النهارده',done,'d','من '+tot+' بند'],['إجمالي المنجز',wTotal(),'n','من البداية'],['إنجاز اليوم',pct+'%','n']]);
  $('sT').textContent='العبادات اليومية';$('sS').textContent='محمد عباس · اليوم '+day+' · '+wday(day);$('bar').style.display='none';
- const fa=document.activeElement&&document.activeElement.id==='wfQ';
- if(fa&&$('wres')){$('wres').innerHTML=wList(day);return}
- const ch=(a,v,t)=>`<span data-${a}="${esc(v)}" class="${(a==='wf'?WF.f===v:WF.c===v)?'on':''}">${t}</span>`;
- const cats=[...new Set(WI.map(x=>x.c))].filter(Boolean);
+ if(WV.cat!==null){renderWSess(day);return}
+ const cats=wCats();
  $('view').innerHTML=`<div class="wtop"><div class="wbar"><i style="width:${pct}%"></i></div><div class="wpct">${done} من ${tot} · ${pct}%</div>
- <div class="chips">${ch('wf','all','الكل')}${ch('wf','todo','المتبقي')}${ch('wf','done','المنجز')}</div>
- <div class="chips">${ch('wc','','كل التصنيفات')}${cats.map(c=>ch('wc',c,esc(c))).join('')}</div>
- <input id="wfQ" class="wsearch" placeholder="🔍 بحث" autocomplete="off" value="${esc(WF.q)}"></div>
- <div id="wres">${wList(day)}</div>`}
+ <div class="wgrid">${cats.map(c=>{const g=WI.filter(x=>x.c===c),d=g.filter(x=>wState(x,day).x).length,p=g.length?Math.round(d/g.length*100):0;
+  return `<button class="wcat${d===g.length?' ok':''}" data-wcat="${esc(c)}"><b>${esc(c||'من غير تصنيف')}</b><span class="wn">${d} / ${g.length}</span><i class="wcb"><u style="width:${p}%"></u></i><small>${d===g.length?'✓ خلصت':'متبقي '+(g.length-d)}</small></button>`}).join('')}</div>
+ ${wChart(day)}</div>`}
+function renderWSess(day){
+ const c=WV.cat,g=WI.filter(x=>x.c===c),dn=g.filter(x=>wState(x,day).x).length;
+ const head=`<div class="wtop"><div class="wsh"><button class="bt sm" data-wback="1">→ الأقسام</button><b>${esc(c||'من غير تصنيف')}</b><span>منجز ${dn} / ${g.length}</span></div>`;
+ if(WV.pos>=WV.q.length){
+  const rest=g.filter(x=>!wState(x,day).x).length;
+  $('view').innerHTML=head+`<div class="wcard"><div class="wbig">${rest?'🔔':'🌟'}</div><div class="wt">${rest?'فاضل '+rest+' بند لسه ماتعلّمش تم':'خلصت كل بنود القسم النهارده'}</div><div class="wa">${rest?'<button class="bt g" data-wrest="1">ارجع للمتبقي</button>':''}<button class="bt" data-wback="1">الأقسام</button></div></div></div>`;return}
+ const it=WI.find(x=>x.id===wCur());if(!it){WV.pos++;renderWSess(day);return}
+ const s=wState(it,day);
+ const main=s.x?`<span class="wok">✓ تم</span><button class="bt sm" data-wa="undo" data-id="${esc(it.id)}">↺ تراجع</button>`:
+  it.n>1?`<button class="bt g big" data-wa="tap" data-id="${esc(it.id)}">＋1 &nbsp;(${s.c} / ${it.n})</button>${s.c>0?`<button class="bt sm" data-wa="minus" data-id="${esc(it.id)}">−1</button>`:''}`:
+  `<button class="bt g big" data-wa="tap" data-id="${esc(it.id)}">✓ تم</button>`;
+ $('view').innerHTML=head+`<div class="wbar"><i style="width:${Math.round(WV.pos/Math.max(1,WV.q.length)*100)}%"></i></div><div class="wpct">${WV.pos+1} / ${WV.q.length}</div>
+ <div class="wcard${s.x?' dn':''}"><div class="wt big">${esc(it.t)}</div><div class="wm">${it.n>1?`<span>العدد ${it.n}</span>`:''}${it.r==='w'?'<span>أسبوعي</span>':''}</div><div class="wa">${main}</div>
+ <div class="wnav"><button class="bt sm" data-wprev="1"${WV.pos?'':' disabled'}>→ السابق</button><button class="bt sm" data-wnext="1">التالي ←</button><button class="wed" data-we="${esc(it.id)}" title="تعديل">✎</button></div></div></div>`}
 async function wClick(e){
- const f=e.target.closest('[data-wf]');if(f){WF.f=f.dataset.wf;render();return}
- const c=e.target.closest('[data-wc]');if(c){WF.c=c.dataset.wc;render();return}
- const a=e.target.closest('[data-wa]');
- const tg=e.target.closest('[data-wt]');if(tg){const c=tg.dataset.wt;WOpen[c]=!WOpen[c];LS.dWOpen=JSON.stringify(WOpen);render();return}
- if(a){
-  wAct(a.dataset.wa,a.dataset.id);return}
- const ed=e.target.closest('[data-we]');if(ed)openW(ed.dataset.we)}
+ const t=x=>e.target.closest(x);
+ let n;
+ if(n=t('[data-wr]')){WV.rng=+n.dataset.wr;render();return}
+ if(n=t('[data-wcat]')){wSessStart(n.dataset.wcat);render();scrollTo(0,0);return}
+ if(t('[data-wback]')){WV.cat=null;render();scrollTo(0,0);return}
+ if(t('[data-wrest]')){wSessStart(WV.cat);render();return}
+ if(t('[data-wnext]')){WV.pos=Math.min(WV.q.length,WV.pos+1);render();return}
+ if(t('[data-wprev]')){WV.pos=Math.max(0,WV.pos-1);render();return}
+ if(n=t('[data-wa]')){const a=n.dataset.wa,id=n.dataset.id,it=WI.find(x=>x.id===id);wAct(a,id);
+  if(a==='tap'&&it&&wState(it,wNow()).x&&WV.q[WV.pos]===id){WV.pos++;render()}return}
+ if(n=t('[data-we]'))openW(n.dataset.we)}
 const wVals=()=>[$('wT').value,$('wC').value,$('wN').value,$('wR').value].join('|');
 function openW(id){
  wEdit=id||null;const x=id?WI.find(r=>r.id===id):null;
- $('wTitle').textContent=x?'تعديل بند':'بند جديد';$('wT').value=x?x.t:'';$('wC').value=x?x.c:(WF.c||'');$('wN').value=x?x.n:'1';$('wR').value=x?x.r:'d';
+ $('wTitle').textContent=x?'تعديل بند':'بند جديد';$('wT').value=x?x.t:'';$('wC').value=x?x.c:(WV.cat||'');$('wN').value=x?x.n:'1';$('wR').value=x?x.r:'d';
  $('wcd').innerHTML=[...new Set(WCATS.concat(WI.map(r=>r.c)))].map(c=>`<option value="${esc(c)}">`).join('');
  $('wDel').style.display=x?'block':'none';$('mWor').classList.add('on');wSnap=wVals();setTimeout(()=>$('wT').focus(),120)}
 function saveW(){
