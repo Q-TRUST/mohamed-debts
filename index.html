@@ -365,6 +365,9 @@ body.wor .sheetbox{border:0;background:none;max-height:none;overflow:visible;min
 .wt.big{font-size:22px;line-height:2.1;max-height:48vh;overflow:auto;padding:4px 2px}.wbig{font-size:46px}
 .bt.big{font-size:19px;padding:14px 38px}.wnav{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px;border-top:1px solid #eef1f5;padding-top:12px;flex-wrap:wrap}
 .wnav .bt:disabled{opacity:.4}
+
+.wgoal{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:6px 0 12px;text-align:center}.wgoal h3{margin:0;font-size:15px;color:var(--navy)}
+.wgp{font-size:30px;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums;margin:4px 0}.wgoal .wbar{margin:4px 0 6px}
 </style>
 </head>
 <body>
@@ -480,6 +483,8 @@ body.wor .sheetbox{border:0;background:none;max-height:none;overflow:visible;min
 
 <div class="modal" id="mWSet"><div class="sheet">
  <h3>إعدادات العبادات</h3>
+ <label>الهدف العام (عدد الأذكار)</label><input id="wGoal" type="text" inputmode="decimal" autocomplete="off" placeholder="1000000">
+ <div class="hint">الإجمالي (كل مرات الذكر بما فيها اللي من برّه) بيتقارن بالهدف ده.</div>
  <label>ساعة بداية اليوم (بتوقيت القاهرة)</label><input id="wRst" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
  <div class="hint">0 = اليوم الجديد يبدأ 00:00. لو عايزه يبدأ بعد الفجر مثلًا اكتب 4. (من 0 لـ 6)</div>
  <div class="hint">الأسبوع بيبدأ السبت. البنود الأسبوعية بتتقفل مرة في الأسبوع.</div>
@@ -1002,6 +1007,12 @@ function wDayCounts(){const ids=wIds(),m={};WL.forEach(l=>{if(ids.has(l.i))m[l.d
 const wAdd=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
 function wTotal(){let loc=0;WL.forEach(l=>{if(l.i!=='_tasb')loc+=l.c});return(+WC.reps||0)+loc-(+WC.repsLocal||0)}
 function wCats(){return[...new Set(WI.map(x=>x.c))].sort((a,b)=>{const ia=WCATS.indexOf(a),ib=WCATS.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)})}
+const wGoal=()=>Math.max(1,parseInt(WC.goal)||1000000);
+const wNum=n=>Math.round(n).toLocaleString('en-US');
+function wPctTxt(p){return(p>=10?p.toFixed(1):p>=1?p.toFixed(2):p.toFixed(3))+'%'}
+function wGoalCard(){const t=wTotal(),g=wGoal(),p=Math.min(100,t/g*100);
+ return `<div class="wgoal"><h3>🎯 الهدف العام: ${wNum(g)} ذكر</h3><div class="wgp">${wPctTxt(p)}</div><div class="wbar"><i style="width:${Math.max(p>0?1:0,p)}%"></i></div>
+ <div class="hint">حققت <b>${wNum(t)}</b> من ${wNum(g)} · فاضل ${wNum(Math.max(0,g-t))}</div><button class="bt sm" data-wgoal="1">✎ تعديل الهدف</button></div>`}
 function wChart(day){
  const m=wDayCounts(),n=WV.rng,ds=[];for(let i=n-1;i>=0;i--)ds.push(wAdd(day,-i));
  const v=ds.map(d=>m[d]||0),mx=Math.max(1,...v),sum=v.reduce((a,b)=>a+b,0),best=Math.max(...v);
@@ -1018,6 +1029,7 @@ function renderWor(){
  if(WV.cat!==null){renderWSess(day);return}
  const cats=wCats();
  $('view').innerHTML=`<div class="wtop"><div class="wbar"><i style="width:${pct}%"></i></div><div class="wpct">${done} من ${tot} · ${pct}%</div>
+${wGoalCard()}
  <div class="wgrid">${cats.map(c=>{const g=WI.filter(x=>x.c===c),d=g.filter(x=>wState(x,day).x).length,p=g.length?Math.round(d/g.length*100):0;
   return `<button class="wcat${d===g.length?' ok':''}" data-wcat="${esc(c)}"><b>${esc(c||'من غير تصنيف')}</b><span class="wn">${d} / ${g.length}</span><i class="wcb"><u style="width:${p}%"></u></i><small>${d===g.length?'✓ خلصت':'متبقي '+(g.length-d)}</small></button>`}).join('')}</div>
  ${wChart(day)}</div>`}
@@ -1047,6 +1059,7 @@ async function wClick(e){
  if(t('[data-wprev]')){WV.pos=Math.max(0,WV.pos-1);render();return}
  if(n=t('[data-wa]')){const a=n.dataset.wa,id=n.dataset.id,it=WI.find(x=>x.id===id);wAct(a,id);
   if(a==='tap'&&it&&wState(it,wNow()).x&&WV.q[WV.pos]===id){WV.pos++;render()}return}
+ if(t('[data-wgoal]')){openWSet();setTimeout(()=>$('wGoal').focus(),150);return}
  if(n=t('[data-wadd]')){openWAdd(n.dataset.wadd);return}
  if(n=t('[data-we]'))openW(n.dataset.we)}
 const wVals=()=>[$('wT').value,$('wC').value,$('wN').value,$('wR').value].join('|');
@@ -1074,9 +1087,10 @@ function openWAdd(id){const it=WI.find(x=>x.id===id);if(!it)return;wAddId=id;con
 function saveWAdd(){const a=Math.floor(parseFloat(nd($('wAddN').value))||0);if(a<=0){$('wAddN').focus();return}
  const it=WI.find(x=>x.id===wAddId);if(!it)return;const day=wNow(),s=wState(it,day),c=s.c+a;
  wSet(it.id,day,c,s.x||c>=it.n);$('mWAdd').classList.remove('on');render()}
-function openWSet(){$('wRst').value=WC.reset||'0';$('mWSet').classList.add('on')}
+function openWSet(){$('wGoal').value=wGoal();$('wRst').value=WC.reset||'0';$('mWSet').classList.add('on')}
 function saveWSet(){let v=Math.floor(parseFloat(nd($('wRst').value))||0);v=Math.max(0,Math.min(6,v));
- WC.reset=String(v);Q=Q.filter(o=>!(o.a==='wset'&&o.k==='reset'));Q.push({a:'wset',k:'reset',v:String(v)});save();$('mWSet').classList.remove('on');render();sync()}
+ WC.reset=String(v);Q=Q.filter(o=>!(o.a==='wset'&&o.k==='reset'));Q.push({a:'wset',k:'reset',v:String(v)});
+ const gv=Math.floor(parseFloat(nd($('wGoal').value))||0);if(gv>0&&gv!==wGoal()){WC.goal=String(gv);Q=Q.filter(o=>!(o.a==='wset'&&o.k==='goal'));Q.push({a:'wset',k:'goal',v:String(gv)});wTick++}save();$('mWSet').classList.remove('on');render();sync()}
 function openWHist(){
  const by={};WL.forEach(l=>{const o=by[l.d]||(by[l.d]={n:0,t:0,its:[]});if(l.i==='_tasb')return;if(l.x){const it=WI.find(x=>x.id===l.i);if(it){o.n++;o.its.push(it)}}});
  const ds=Object.keys(by).sort().reverse();
