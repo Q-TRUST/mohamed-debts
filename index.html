@@ -368,11 +368,18 @@ body.wor .sheetbox{border:0;background:none;max-height:none;overflow:visible;min
 
 .wgoal{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:6px 0 12px;text-align:center}.wgoal h3{margin:0;font-size:15px;color:var(--navy)}
 .wgp{font-size:30px;font-weight:700;color:var(--g);font-variant-numeric:tabular-nums;margin:4px 0}.wgoal .wbar{margin:4px 0 6px}
+#menu,.menu-bg{display:none!important}#bMenu{display:inline-block!important}
+#home{display:none;flex:1;padding:18px 14px;text-align:center}body.home #home{display:block}body.home .wrap{display:none}
+#home h2{font-size:16px;color:var(--navy);margin:4px 0 14px}
+#home .hg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:900px;margin:0 auto}
+@media(min-width:700px){#home .hg{grid-template-columns:repeat(4,1fr)}}
+#home .ht{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:inherit;cursor:pointer;color:var(--ink)}
+#home .ht:active{background:#eef3f9}#home .ht .ic{font-size:34px}#home .ht b{font-size:15px}#home .ht i{font-style:normal;color:var(--mut);font-size:12px}
 </style>
 </head>
 <body>
 <header><div class="hb"><button class="ib" id="bMenu" title="القائمة">☰</button><h1>محمد عباس<small>دفتر الحسابات</small></h1><span id="st"></span><button class="ib" id="bSync" title="تحديث">⟳</button><button class="ib" id="bSet" title="قفل">🔒</button></div></header>
-<div class="app"><nav id="menu"></nav><div class="menu-bg" id="menuBg"></div>
+<div class="app"><nav id="menu"></nav><div id="home"></div><div class="menu-bg" id="menuBg"></div>
 <div class="wrap">
  <div class="kpi" id="kpi"></div>
  <div class="tools">
@@ -762,9 +769,13 @@ function renderMenu(){
  let last='';$('menu').innerHTML='<div class="mt">القائمة</div>'+SECTIONS.map(s=>{const g=s.g!==last?(last=s.g,`<div class="mg">${s.g}</div>`):'';return g+`<button class="mi${s.is(tab)?' on':''}" data-s="${s.id}"><span class="ic">${s.i}</span><b>${s.t}</b></button>`}).join('');
  const s=SECTIONS.find(x=>x.is(tab));$('sT').dataset.sec=s?s.t:'';
 }
-function openMenu(o){document.body.classList.toggle('menu-open',o)}
-function goSection(id){const s=SECTIONS.find(x=>x.id===id);if(!s)return;if(!s.is(tab))tab=s.tab;cur=null;openMenu(false);render();scrollTo(0,0)}
+let home=true;
+function renderHome(){document.body.classList.add('home');$('home').innerHTML='<h2>اختار الشاشة</h2><div class="hg">'+SECTIONS.map(s=>`<button class="ht" data-s="${s.id}"><span class="ic">${s.i}</span><b>${s.t}</b><i>${s.g}</i></button>`).join('')+'</div>'}
+function goHome(){home=true;cur=null;render();scrollTo(0,0)}
+function openMenu(o){}
+function goSection(id){const s=SECTIONS.find(x=>x.id===id);if(!s)return;if(!s.is(tab))tab=s.tab;cur=null;home=false;document.body.classList.remove('home');render();scrollTo(0,0)}
 function render(){
+ if(home){renderHome();return}
  const q=$('q').value.trim();
  const lb=tab.startsWith('B:');lBook=lb?tab.slice(2):'';
  document.body.classList.toggle('gold',tab==='G'&&!cur);document.body.classList.toggle('led',lb);document.body.classList.toggle('car',tab==='C');document.body.classList.toggle('mem',tab==='M');document.body.classList.toggle('wor',tab==='W');
@@ -1110,7 +1121,7 @@ $('bbSave').onclick=saveBirth;$('bbCancel').onclick=()=>$('mBirth').classList.re
 document.addEventListener('input',e=>{const t=e.target;if(tab==='M'&&t.id&&/^mf[DMYQ]$/.test(t.id)){MF.d=nd($('mfD').value).replace(/\D/g,'');MF.mo=nd($('mfM').value).replace(/\D/g,'');MF.y=nd($('mfY').value).replace(/\D/g,'');MF.q=$('mfQ').value;memRes()}});
 $('bGold').onclick=()=>openG();$('bLD').onclick=()=>openL(null,'d');$('bLC').onclick=()=>openL(null,'c');$('lgSave').onclick=saveL;$('lgCancel').onclick=closeL;$('lgDel').onclick=delL;$('gSave').onclick=saveG;$('gG').oninput=$('gC').oninput=gHint;$('gCancel').onclick=closeG;$('gDel').onclick=delG;
 $('tL').onclick=()=>{tab='L';cur=null;render()};$('tS').onclick=()=>{tab='S';cur=null;render()};
-$('menu').onclick=e=>{const b=e.target.closest('[data-s]');if(b)goSection(b.dataset.s)};$('bMenu').onclick=()=>openMenu(!document.body.classList.contains('menu-open'));$('menuBg').onclick=()=>openMenu(false);
+$('home').onclick=e=>{const b=e.target.closest('[data-s]');if(b)goSection(b.dataset.s)};$('bMenu').onclick=goHome;$('bMenu').textContent='🏠';$('bMenu').title='الرئيسية';$('menuBg').onclick=()=>openMenu(false);
 $('bBack').onclick=()=>{cur=null;render()};$('q').oninput=render;addEventListener('resize',()=>{if(PIN)render()});
 $('bD').onclick=()=>openE(null,'d');$('bC').onclick=()=>openE(null,'c');
 $('bCsv').onclick=csv;
